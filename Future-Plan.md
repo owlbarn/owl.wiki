@@ -17,17 +17,17 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 
 There is a list of things (either well-defined or not) in my mind to push the project forward.
 
-* Extensive tests on Dense matrix module to find out bugs.
+* Extensive tests on Dense matrix module to eliminate bugs.
 * Complete some missing functions in Sparse matrix module.
-* Make Sparse matrix module support using "x.{i,j}" to access the elements.
+* Make Sparse matrix module support "x.{i,j}" to access the elements.
+* re-design Plot module to support more advanced functions such as subplot, multiple lines in one plot, and various types of plots.
 * Complete all the missing functions in Linalg module for dense matrices.
+* automate the document generation using ocamldoc.
+* make a docker image supporting GUI so Plot module can plot in X window.
 * Make Linalg module support sparse matrices.
-* Embed a small probabilistic programming language in Stats module.
 * Implement more optimisation algorithms in Optimise module: e.g., coordinate descent, proximal gradient, and etc.
 * Implement more machine learning algorithms (clustering, deep neural networks, and etc.), may introduce a new separate module in Owl.
 * Include a set of approximate algorithms in Owl as a separate module (e.g., approximate k-means, approximate k-nn, and etc.)
-* automate the document generation using ocamldoc
-* make a docker image supporting GUI so Plot module can plot in X window.
-* re-design Plot module to support more advanced functions such as subplot, multiple lines in one plot, and various types of plots.
 * Improve the documentation and write a series of tutorials (posts) on how to use Owl.
- 
+* Embed a small probabilistic programming language in Stats module.
+* whatever else helpful ...
