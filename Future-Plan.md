@@ -15,7 +15,7 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 
 ## What are the specific TODOs?
 
-There are a list of things (either well-defined or not) in my mind to push the project forward.
+There is a list of things (either well-defined or not) in my mind to push the project forward.
 
 * Extensive tests on Dense matrix module to find out bugs.
 * Complete some missing functions in Sparse matrix module.
@@ -26,3 +26,8 @@ There are a list of things (either well-defined or not) in my mind to push the p
 * Implement more optimisation algorithms in Optimise module: e.g., coordinate descent, proximal gradient, and etc.
 * Implement more machine learning algorithms (clustering, deep neural networks, and etc.), may introduce a new separate module in Owl.
 * Include a set of approximate algorithms in Owl as a separate module (e.g., approximate k-means, approximate k-nn, and etc.)
+* automate the document generation using ocamldoc
+* make a docker image supporting GUI so Plot module can plot in X window.
+* re-design Plot module to support more advanced functions such as subplot, multiple lines in one plot, and various types of plots.
+* Improve the documentation and write a series of tutorials (posts) on how to use Owl.
+ 
