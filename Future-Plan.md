@@ -15,15 +15,15 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 
 ## What are the specific TODOs?
 
-There is a list of things (either well-defined or not) in my mind to push the project forward.
+There is a list of things (either well-defined or not) in my mind to push the project forward. Bold font marks the task I am currently working on.
 
 * Extensive tests on Dense matrix module to eliminate bugs.
 * Complete some missing functions in Sparse matrix module.
 * Make Sparse matrix module support "x.{i,j}" to access the elements.
-* re-design Plot module to support more advanced functions such as subplot, multiple lines in one plot, and various types of plots.
+* **Re-design Plot module to support more advanced functions such as subplot, multiple lines in one plot, and various types of plots.**
 * Complete all the missing functions in Linalg module for dense matrices.
-* automate the document generation using ocamldoc.
-* make a docker image supporting GUI so Plot module can plot in X window.
+* Automate the document generation using ocamldoc.
+* Make a docker image supporting GUI so Plot module can plot in X window.
 * Make Linalg module support sparse matrices.
 * Implement more optimisation algorithms in Optimise module: e.g., coordinate descent, proximal gradient, and etc.
 * Implement more machine learning algorithms (clustering, deep neural networks, and etc.), may introduce a new separate module in Owl.
