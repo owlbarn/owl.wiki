@@ -21,6 +21,7 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 * Complete some missing functions in Sparse matrix module.
 * Make Sparse matrix module support "x.{i,j}" to access the elements.
 * **Re-design Plot module to support more advanced functions such as subplot, multiple lines in one plot, and various types of plots.**
+* Add consistent error management in all modules.
 * Complete all the missing functions in Linalg module for dense matrices.
 * Automate the document generation using ocamldoc.
 * Make a docker image supporting GUI so Plot module can plot in X window.
