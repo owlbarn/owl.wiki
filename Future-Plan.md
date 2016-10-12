@@ -9,7 +9,7 @@ Owl aims to be a general OCaml numerical library for scientific computing. The l
 * Linear algebra                      (30% completed)
 * Regression functions                (30% completed)
 * Machine learning                    (10% completed)
-* Basic Plotting functions            (20% completed)
+* Basic Plotting functions            (50% completed)
 
 As you can see, Owl is still in its infancy phase. I appreciate any comments and look forward to any help from anyone who want to contribute.
 
