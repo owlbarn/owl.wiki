@@ -319,12 +319,29 @@ let _ = Plot.autocorr ~h y1 in
 Plot.output h;;
 ```
 
+Obviously, sine function possesses stronger self-similarity than Gaussian noise.
+
 [[image/plot_014.png]]
 
 
 ### Area Plot
 
+Area plot is similar to line plot but also fills the space between the line and x-axis.
 
+```ocaml
+let h = Plot.create ~m:1 ~n:2 "" in
+let x = Dense.linspace 0. 8. 100 in
+let y = Dense.(Maths.atan @@ x) in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.area ~h ~fill_pattern:1 x y in
+let x = Dense.linspace 0. (2. *. 3.1416) 100 in
+let y = Dense.(Maths.sin @@ x) in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.area ~fill_pattern:2 ~h x y in
+Plot.output h;;
+```
+
+[[image/plot_015.png]]
 
 
 ### 3D Plot
