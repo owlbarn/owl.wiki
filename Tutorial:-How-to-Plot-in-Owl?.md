@@ -25,7 +25,7 @@ The first two parameters `m` and `n` are used for creating subplot, I will talk 
 
 ```ocaml
 let f x = Maths.sin x /. x in
-let h = Plot.create "" in
+let h = Plot.create "plot_003.png" in
 Plot.set_foreground_color h 0 0 0;
 Plot.set_background_color h 255 255 255;
 Plot.set_title h "Function: f(x) = sine x / x";
@@ -37,10 +37,56 @@ Plot.plot_fun ~h f 1. 15.;
 Plot.output h;;
 ```
 
+As we can see, we first create a plot handle `h` and also specified the output file as `plot_003.png` in `create` function. Owl will select the suitable output device driver for you based on the file name suffix. Then we call various functions in the `Plot` module to configure the plot by passing in `h`. These functions are self-explained, and you can read Owl's documentation for details.
+
+There are two thing worth mentioning here. First, you need to pass `h` to the plot function, i.e., `Plot.plot_fun` in this example. Second, the most important step is calling `Plot.output h` will actually write your figure to a file.
+
 [[image/plot_003.png]]
+
+Simple, isn't it? Let's continue to more interesting plots.
 
 
 ## Create Subplot
+
+You use the same `Plot.create` function to start a subplot. E.g., the code below create a `2 x 2` subplot. We leave the output file name as an empty string so `Plplot` later will prompt a list of device drivers you can choose from, when you call `Plot.output`.
+
+```ocaml
+let h = Plot.create ~m:2 ~n:2 "" in
+...
+```
+
+The key concept of subplot is: you need to successively call `Plot.subplot` to "focus" on different individual subplot to work on them. Continue the previous example, let's look at the code below.
+
+```ocaml
+let f p i = match i with
+  | 0 -> Stats.Rnd.gaussian ~sigma:0.5 () +. p.(1)
+  | _ -> Stats.Rnd.gaussian ~sigma:0.1 () *. p.(0)
+in
+let y = Stats.gibbs_sampling f [|0.1;0.1|] 5_000 |> Dense.of_arrays in
+let h = Plot.create ~m:2 ~n:2 "" in
+let _ = Plot.set_background_color h 255 255 255 in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.set_title h "Bivariate model" in
+let _ = Plot.scatter ~h (Dense.col y 0) (Dense.col y 1) in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.set_title h "Distribution of y" in
+let _ = Plot.set_xlabel h "y" in
+let _ = Plot.set_ylabel h "Frequency" in
+let _ = Plot.histogram ~h ~bin:50 (Dense.col y 1) in
+let _ = Plot.subplot h 1 0 in
+let _ = Plot.set_title h "Distribution of x" in
+let _ = Plot.set_ylabel h "Frequency" in
+let _ = Plot.histogram ~h ~bin:50 (Dense.col y 0) in
+let _ = Plot.subplot h 1 1 in
+let _ = Plot.set_foreground_color h 0 50 255 in
+let _ = Plot.set_title h "Sine function" in
+let _ = Plot.plot_fun ~h ~line_style:2 Maths.sin 0. 28. in
+let _ = Plot.autocorr ~h (Dense.sequential 1 28) in
+Plot.output h;;
+```
+
+[[image/plot_004.png]]
+
 
 ## Control Axises
 
