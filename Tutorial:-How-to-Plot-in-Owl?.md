@@ -105,13 +105,15 @@ You can certainly plot multiple lines (or other types of plots) on the same page
 
 ```ocaml
 let h = Plot.create "" in
-let _ = Plot.plot_fun ~h ~color:(0,0,255) ~marker:"#[0x2660]" ~marker_size:5. Maths.sin 0. 9. in
-let _ = Plot.plot_fun ~h ~color:(255,0,0) ~marker:"#[0x0394]" ~marker_size:5. Maths.cos 0. 9. in
+let _ = Plot.plot_fun ~h ~color:(0,0,255) ~marker:"#[0x2299]" ~marker_size:8. Maths.sin 0. 9. in
+let _ = Plot.plot_fun ~h ~color:(255,0,0) ~marker:"#[0x0394]" ~marker_size:8. Maths.cos 0. 9. in
 let _ = Plot.legend_on h [|"Sine function"; "Cosine function"|] in
 Plot.output h;;
 ```
 
 [[image/plot_005.png]]
+
+Here is another example which has both histogram and line plot in one figure.
 
 ```ocaml
 (* generate data *)
@@ -128,6 +130,8 @@ Plot.output h;;
 ```
 
 [[image/plot_006.png]]
+
+So as long as you "hold" the plot without calling `Plot.output`, you can plot many data sets in one figure.
 
 
 ## Legend
