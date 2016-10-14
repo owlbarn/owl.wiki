@@ -266,10 +266,11 @@ Plot.output h;;
 
 ### Box Plot
 
-Box plots here generally refer to histogram, bar chart, and Whiskers plot. You already learnt how to make a histogram plot. In the following, I will show how to make the other two.
+Box plots here generally refer to histogram, bar chart, and Whisker plot. You already learnt how to make a histogram plot. In the following, I will show how to make the other two.
 
-Here is the example for making a bar chart.
+Here is the example for making both bar chart and Whisker box. Just note the input to `Plot.boxplot` is a row-based matrix, each row represents multiple measurements of one variable, which correspond one box in the plot.
 
+```ocaml
 let y1 = Dense.uniform 1 10 in
 let y2 = Dense.uniform 10 100 in
 let h = Plot.create ~m:1 ~n:2 "" in
@@ -278,13 +279,52 @@ let _ = Plot.bar ~h ~color:(0,153,51) ~fill_pattern:3 y1 in
 let _ = Plot.subplot h 0 1 in
 let _ = Plot.boxplot ~h ~color:(0,153,51) y2 in
 Plot.output h;;
+```
 
 [[image/plot_012.png]]
 
 
 ### Stem Plot
 
+Stem plot is simple, as the following code shows.
+
+```ocaml
+let x = Dense.linspace 0.5 2.5 25 in
+let y = Dense.(Stats.Pdf.exponential 0.1 @@ x) in
+let h = Plot.create ~m:1 ~n:2 "" in
+let _ = Plot.set_background_color h 255 255 255 in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.set_foreground_color h 0 0 0 in
+let _ = Plot.stem ~h x y in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.stem ~h ~marker:"#[0x2299]" ~marker_size:5. ~line_style:1 x y in
+Plot.output h;;
+```
+
+[[image/plot_013.png]]
+
+Stem plot is often used to show the autocorrelation of a variable, therefore `Plot` module already includes `autocorr` for your convenience.
+
+```ocaml
+let x = Dense.linspace 0. 8. 30 in
+let y0 = Dense.(Maths.sin @@ x) in
+let y1 = Dense.uniform 1 30 in
+let h = Plot.create ~m:1 ~n:2 "" in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.set_title h "Sine" in
+let _ = Plot.autocorr ~h y0 in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.set_title h "Gaussian" in
+let _ = Plot.autocorr ~h y1 in
+Plot.output h;;
+```
+
+[[image/plot_014.png]]
+
+
 ### Area Plot
+
+
 
 
 ### 3D Plot
