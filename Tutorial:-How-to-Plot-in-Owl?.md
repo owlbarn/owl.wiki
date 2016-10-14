@@ -65,27 +65,38 @@ in
 let y = Stats.gibbs_sampling f [|0.1;0.1|] 5_000 |> Dense.of_arrays in
 let h = Plot.create ~m:2 ~n:2 "" in
 let _ = Plot.set_background_color h 255 255 255 in
+(* focus on the subplot at 0,0 *)
 let _ = Plot.subplot h 0 0 in
 let _ = Plot.set_title h "Bivariate model" in
 let _ = Plot.scatter ~h (Dense.col y 0) (Dense.col y 1) in
+(* focus on the subplot at 0,1 *)
 let _ = Plot.subplot h 0 1 in
 let _ = Plot.set_title h "Distribution of y" in
 let _ = Plot.set_xlabel h "y" in
 let _ = Plot.set_ylabel h "Frequency" in
 let _ = Plot.histogram ~h ~bin:50 (Dense.col y 1) in
+(* focus on the subplot at 1,0 *)
 let _ = Plot.subplot h 1 0 in
 let _ = Plot.set_title h "Distribution of x" in
 let _ = Plot.set_ylabel h "Frequency" in
 let _ = Plot.histogram ~h ~bin:50 (Dense.col y 0) in
+(* focus on the subplot at 1,1 *)
 let _ = Plot.subplot h 1 1 in
 let _ = Plot.set_foreground_color h 0 50 255 in
 let _ = Plot.set_title h "Sine function" in
 let _ = Plot.plot_fun ~h ~line_style:2 Maths.sin 0. 28. in
 let _ = Plot.autocorr ~h (Dense.sequential 1 28) in
+(* output your final plot *)
 Plot.output h;;
 ```
 
+The code will generate the following plot. You can control the configuration of each individual subplot once you have "focused" on it by calling `Plot.subplot`. Besides teh figure handle `h`, `Plot.subplot` uses the two-dimensional index you pass in to locate the subplot.
+
 [[image/plot_004.png]]
+
+`Plot` module automatically calculates the suitable page size for your subplot. If you are not happy with the calculated size, you can also specify the page size by calling `Plot.set_page_size` function.
+
+Subplot is quite straightforward, right?
 
 
 ## Control Axises
