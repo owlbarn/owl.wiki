@@ -211,11 +211,72 @@ Plot.output h;;
 
 ## Various Plots
 
+In the following, I will use several examples to illustrate how to use the basic plotting functions in Owl.
+
 ### Line Plot
+
+Line plot is the most basic function. You can specify the colour, marker, and line style in the function.
+
+```ocaml
+let x = Dense.linspace 0. 2. 100 in
+let y0 = Dense.sigmoid x in
+let y1 = Dense.(Maths.sin @@ x) in
+let h = Plot.create "" in
+let _ = Plot.plot ~h ~color:(255,0,0) ~line_style:1 ~marker:"#[0x2299]" ~marker_size:8. x y0 in
+let _ = Plot.plot ~h ~color:(0,255,0) ~line_style:2 ~marker:"#[0x0394]" ~marker_size:8. x y1 in
+let _ = Plot.(legend_on h ~position:SouthEast [|"sigmoid"; "sine"|]) in
+Plot.output h;;
+```
+
+[[image/plot_010.png]]
+
 
 ### Scatter Plot
 
+For scatter plot, the most important thing is the markers. You can check all the possible marker symbols on [this page](http://plplot.sourceforge.net/examples.php?demo=23), they can be passed in as a parameter to `Plot.scatter` function.
+
+```ocaml
+let x = Dense.uniform 1 30 in
+let y = Dense.uniform 1 30 in
+let h = Plot.create ~m:3 ~n:3 "" in
+let _ = Plot.set_background_color h 255 255 255 in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.scatter ~h ~marker:"#[0x2295]" ~marker_size:5. x y in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.scatter ~h ~marker:"#[0x229a]" ~marker_size:5. x y in
+let _ = Plot.subplot h 0 2 in
+let _ = Plot.scatter ~h ~marker:"#[0x2206]" ~marker_size:5. x y in
+let _ = Plot.subplot h 1 0 in
+let _ = Plot.scatter ~h ~marker:"#[0x229e]" ~marker_size:5. x y in
+let _ = Plot.subplot h 1 1 in
+let _ = Plot.scatter ~h ~marker:"#[0x2217]" ~marker_size:5. x y in
+let _ = Plot.subplot h 1 2 in
+let _ = Plot.scatter ~h ~marker:"#[0x2296]" ~marker_size:5. x y in
+let _ = Plot.subplot h 2 0 in
+let _ = Plot.scatter ~h ~marker:"#[0x2666]" ~marker_size:5. x y in
+let _ = Plot.subplot h 2 1 in
+let _ = Plot.scatter ~h ~marker:"#[0x22a1]" ~marker_size:5. x y in
+let _ = Plot.subplot h 2 2 in
+let _ = Plot.scatter ~h ~marker:"#[0x22b9]" ~marker_size:5. x y in
+Plot.output h;;
+```
+
+[[image/plot_011.png]]
+
+
 ### Box Plot
+
+Box plots here generally refer to histogram, bar chart, and Whiskers plot. You already learnt how to make a histogram plot. In the following, I will show how to make the other two.
+
+Here is the example for making a bar chart.
+
+ 
+
+
+### Stem Plot
+
+### Area Plot
+
 
 ### 3D Plot
 
