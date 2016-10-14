@@ -6,13 +6,15 @@
 
 # Legend
 
-Line Plot
+# Various Plots
 
-Scatter Plot
+## Line Plot
 
-Box Plot
+## Scatter Plot
 
-3D Plot
+## Box Plot
+
+## 3D Plot
 
 
 [[image/plot_001.png]]
