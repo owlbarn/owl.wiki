@@ -136,19 +136,78 @@ So as long as you "hold" the plot without calling `Plot.output`, you can plot ma
 
 ## Legend
 
-Legend can be turned on and off by calling `Plot.legend_on` and `Plot.legend_off` respectively. When you call `Plot.legend_on`, you also need to provide an array of legend names and the position of legend.
+Legend can be turned on and off by calling `Plot.legend_on` and `Plot.legend_off` respectively. When you call `Plot.legend_on`, you also need to provide an array of legend names and the position of legend. There are eight default positions in `Plot`.
+
+```ocaml
+type legend_position =
+  North | South | West | East | NorthWest | NorthEast | SouthWest | SouthEast
+```
 
 Despite of its messy looking, the following example shows how to use legend in Owl's plot module.
 
 ```ocaml
-
+(* generate data *)
+let x = Dense.(uniform 1 20 *$ 10.) in
+let y = Dense.(uniform 1 20) in
+let z = Dense.gaussian 1 20 in
+(* plot multiple data sets *)
+let h = Plot.create "" in
+let _ = Plot.plot_fun ~h ~line_style:1 ~color:(0,0,255) ~marker:"*" Maths.sin 1. 8. in
+let _ = Plot.plot_fun ~h ~line_style:2 ~color:(0,255,0) ~marker:"+"  Maths.cos 1. 8. in
+let _ = Plot.scatter ~h x y in
+let _ = Plot.stem ~h x z in
+let u = Dense.(abs(gaussian 1 10 *$ 0.3)) in
+let _ = Plot.bar ~h ~color:(255,255,0) ~fill_pattern:3 u in
+let v = Dense.(neg u *$ 0.3) in
+let u = Dense.sequential 1 10 in
+let _ = Plot.area ~h ~color:(0,255,0) ~fill_pattern:4 u v in
+(* set up legend *)
+let _ = Plot.(legend_on h ~position:NorthEast [|"test 1"; "test 2"; "scatter"; "stem"; "bar"; "area"|]) in
+Plot.output h;;
 ```
 
 [[image/plot_007.png]]
 
 
-
 ## Drawing
+
+You can draw lines and rectangles in the plot. The first example actually shows different line styles in `Plot` by drawing multiple lines.
+
+```ocaml
+let h = Plot.create "" in
+let _ = Plot.set_background_color h 255 255 255 in
+let _ = Plot.set_pen_size h 2. in
+let _ = Plot.draw_line ~h ~line_style:1 1. 1. 9. 1. in
+let _ = Plot.draw_line ~h ~line_style:2 1. 2. 9. 2. in
+let _ = Plot.draw_line ~h ~line_style:3 1. 3. 9. 3. in
+let _ = Plot.draw_line ~h ~line_style:4 1. 4. 9. 4. in
+let _ = Plot.draw_line ~h ~line_style:5 1. 5. 9. 5. in
+let _ = Plot.draw_line ~h ~line_style:6 1. 6. 9. 6. in
+let _ = Plot.draw_line ~h ~line_style:7 1. 7. 9. 7. in
+let _ = Plot.draw_line ~h ~line_style:8 1. 8. 9. 8. in
+let _ = Plot.set_xrange h 0. 10. in
+let _ = Plot.set_yrange h 0. 9. in
+Plot.output h;;
+```
+
+[[image/plot_008.png]]
+
+
+Similarly, the next example shows the filling patterns in `Plot` by drawing rectangles.
+
+```ocaml
+let h = Plot.create "" in
+Array.init 9 (fun i ->
+  let x0, y0 = 0.5, float_of_int i +. 1.0 in
+  let x1, y1 = 4.5, float_of_int i +. 0.5 in
+  Plot.draw_rect ~h ~fill_pattern:i x0 y0 x1 y1;
+  Plot.text ~h ~color:(0,255,0) 2.3 (y0-.0.2) ("patter: " ^ (string_of_int i));
+);
+Plot.output h;;
+```
+
+[[image/plot_009.png]]
+
 
 ## Various Plots
 
