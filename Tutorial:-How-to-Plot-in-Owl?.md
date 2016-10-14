@@ -136,6 +136,18 @@ So as long as you "hold" the plot without calling `Plot.output`, you can plot ma
 
 ## Legend
 
+Legend can be turned on and off by calling `Plot.legend_on` and `Plot.legend_off` respectively. When you call `Plot.legend_on`, you also need to provide an array of legend names and the position of legend.
+
+Despite of its messy looking, the following example shows how to use legend in Owl's plot module.
+
+```ocaml
+
+```
+
+[[image/plot_007.png]]
+
+
+
 ## Drawing
 
 ## Various Plots
