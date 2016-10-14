@@ -297,7 +297,7 @@ let _ = Plot.subplot h 0 0 in
 let _ = Plot.set_foreground_color h 0 0 0 in
 let _ = Plot.stem ~h x y in
 let _ = Plot.subplot h 0 1 in
-let _ = Plot.stem ~h ~marker:"#[0x2299]" ~marker_size:5. ~line_style:1 x y in
+let _ = Plot.stem ~h ~marker:"#[0x2295]" ~marker_size:5. ~line_style:1 x y in
 Plot.output h;;
 ```
 
@@ -346,7 +346,26 @@ Plot.output h;;
 
 ### 3D Plot
 
+There are four functions in `Plot` module related to 3D plot. They are `surf`, `mesh`, `heatmap`, and `contour` functions. Again, I will illustrate them with examples.
 
-[[image/plot_001.png]]
+First, let's look at `mesh` and `surf` functions.
 
-Welcome to the owl wiki!
+```ocaml
+let x, y = Dense.meshgrid (-2.5) 2.5 (-2.5) 2.5 100 100 in
+let z0 = Dense.(Maths.sin @@ ((x **@ 2.) +@ (y **@ 2.))) in
+let z1 = Dense.(Maths.cos @@ ((x **@ 2.) +@ (y **@ 2.))) in
+let h = Plot.create ~m:2 ~n:2 "" in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.surf ~h x y z0 in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.mesh ~h x y z0 in
+let _ = Plot.subplot h 1 0 in
+let _ = Plot.surf ~h x y z1 in
+let _ = Plot.subplot h 1 1 in
+let _ = Plot.mesh ~h x y z1 in
+Plot.output h;;
+```
+
+[[image/plot_016.png]]
+
+Second,
