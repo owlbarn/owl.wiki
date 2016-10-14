@@ -1,10 +1,14 @@
 ## General Concepts
 
+## Create & Configure
+
 ## Create Subplot
 
 ## Control Axises
 
 ## Legend
+
+## Drawing
 
 ## Various Plots
 
