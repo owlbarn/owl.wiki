@@ -270,7 +270,16 @@ Box plots here generally refer to histogram, bar chart, and Whiskers plot. You a
 
 Here is the example for making a bar chart.
 
- 
+let y1 = Dense.uniform 1 10 in
+let y2 = Dense.uniform 10 100 in
+let h = Plot.create ~m:1 ~n:2 "" in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.bar ~h ~color:(0,153,51) ~fill_pattern:3 y1 in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.boxplot ~h ~color:(0,153,51) y2 in
+Plot.output h;;
+
+[[image/plot_012.png]]
 
 
 ### Stem Plot
