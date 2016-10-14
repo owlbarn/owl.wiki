@@ -1,20 +1,20 @@
-# General Concepts
+## General Concepts
 
-# Create Subplot
+## Create Subplot
 
-# Control Axises
+## Control Axises
 
-# Legend
+## Legend
 
-# Various Plots
+## Various Plots
 
-## Line Plot
+### Line Plot
 
-## Scatter Plot
+### Scatter Plot
 
-## Box Plot
+### Box Plot
 
-## 3D Plot
+### 3D Plot
 
 
 [[image/plot_001.png]]
