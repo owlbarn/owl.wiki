@@ -99,7 +99,36 @@ The code will generate the following plot. You can control the configuration of 
 Subplot is quite straightforward, right?
 
 
-## Control Axises
+## Multiple (Lines)
+
+You can certainly plot multiple lines (or other types of plots) on the same page. Once you call `Plot.output`, the plot will be `sealed` and written into the final file. Here is one example with both sine and cosine lines in one plot.
+
+```ocaml
+let h = Plot.create "" in
+let _ = Plot.plot_fun ~h ~color:(0,0,255) ~marker:"#[0x2660]" ~marker_size:5. Maths.sin 0. 9. in
+let _ = Plot.plot_fun ~h ~color:(255,0,0) ~marker:"#[0x0394]" ~marker_size:5. Maths.cos 0. 9. in
+let _ = Plot.legend_on h [|"Sine function"; "Cosine function"|] in
+Plot.output h;;
+```
+
+[[image/plot_005.png]]
+
+```ocaml
+(* generate data *)
+let f p = Stats.Pdf.gaussian p.(0) 0.5 in
+let g x = Stats.Pdf.gaussian x 0.5 *. 4000. in
+let y = Stats.metropolis_hastings f [|0.1|] 100_000 |>  Dense.of_arrays in
+(* plot multiple data sets *)
+let h = Plot.create "" in
+let _ = Plot.set_background_color h 255 255 255 in
+let _ = Plot.histogram ~h ~color:(255,0,50) ~bin:100 y in
+let _ = Plot.plot_fun ~h ~color:(0,0,255) ~line_width:2. g (-2.) 2. in
+let _ = Plot.legend_on h [|"data"; "model"|] in
+Plot.output h;;
+```
+
+[[image/plot_006.png]]
+
 
 ## Legend
 
