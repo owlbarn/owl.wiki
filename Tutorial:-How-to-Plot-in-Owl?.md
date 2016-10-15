@@ -368,4 +368,48 @@ Plot.output h;;
 
 [[image/plot_016.png]]
 
-Second,
+Here is another similar example with different data set.
+
+```ocaml
+let x, y = Dense.meshgrid (-3.) 3. (-3.) 3. 100 100 in
+let z = Dense.(
+  3. $* ((1. $- x) **@ 2.) *@ exp (neg (x **@ 2.) -@ ((y +$ 1.) **@ 2.)) -@
+  (10. $* (x /$ 5. -@ (x **@ 3.) -@ (y **@ 5.)) *@ (exp (neg (x **@ 2.) -@ (y **@ 2.)))) -@
+  ((1./.3.) $* exp (neg ((x +$ 1.) **@ 2.) -@ (y **@ 2.)))
+  ) in
+let h = Plot.create ~m:2 ~n:2 "" in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.surf ~h x y z in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.mesh ~h x y z in
+let _ = Plot.subplot h 1 0 in
+let _ = Plot.surf ~h ~contour:true x y z in
+let _ = Plot.subplot h 1 1 in
+let _ = Plot.mesh ~h ~contour:true x y z in
+Plot.output h;;
+```
+
+[[image/plot_017.png]]
+
+Finally, let's look at how heatmap and contour look like.
+
+```ocaml
+let x, y = Dense.meshgrid (-3.) 3. (-3.) 3. 100 100 in
+let z = Dense.(
+  3. $* ((1. $- x) **@ 2.) *@ exp (neg (x **@ 2.) -@ ((y +$ 1.) **@ 2.)) -@
+  (10. $* (x /$ 5. -@ (x **@ 3.) -@ (y **@ 5.)) *@ (exp (neg (x **@ 2.) -@ (y **@ 2.)))) -@
+  ((1./.3.) $* exp (neg ((x +$ 1.) **@ 2.) -@ (y **@ 2.)))
+  ) in
+let h = Plot.create ~m:2 ~n:2 "" in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.heatmap ~h x y z in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.mesh ~h x y z in
+let _ = Plot.subplot h 1 0 in
+let _ = Plot.heatmap ~h x y z in
+let _ = Plot.subplot h 1 1 in
+let _ = Plot.mesh ~h ~contour:true x y z in
+Plot.output h;;
+```
+
+[[image/plot_017.png]]
