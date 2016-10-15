@@ -1,4 +1,4 @@
-Owl's `Plot` module is designed to help you make fairly complicated plots with minimal coding efforts. It is built atop of [`Plplot`](http://plplot.sourceforge.net/index.php) but hides its complexity from users.
+Owl is an OCaml numerical library. Besides its extensive supports to matrix operations, it also has flexible plotting module. Owl's `Plot` module is designed to help you in making fairly complicated plots with minimal coding efforts. It is built atop of [`Plplot`](http://plplot.sourceforge.net/index.php) but hides its complexity from users.
 
 The module is cross-platform since `Plplot` calls the underlying graphics device driver to plot. However, based on my experience, the [Cairo Package](https://cran.r-project.org/web/packages/Cairo/index.html) provides the best quality and most accurate figure so I recommend installing Cairo.
 
@@ -402,14 +402,14 @@ let z = Dense.(
   ) in
 let h = Plot.create ~m:2 ~n:2 "" in
 let _ = Plot.subplot h 0 0 in
-let _ = Plot.heatmap ~h x y z in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.mesh ~h x y z in
-let _ = Plot.subplot h 1 0 in
-let _ = Plot.heatmap ~h x y z in
-let _ = Plot.subplot h 1 1 in
 let _ = Plot.mesh ~h ~contour:true x y z in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.heatmap ~h x y z in
+let _ = Plot.subplot h 1 0 in
+let _ = Plot.mesh ~h x y z in
+let _ = Plot.subplot h 1 1 in
+let _ = Plot.contour ~h x y z in
 Plot.output h;;
 ```
 
-[[image/plot_017.png]]
+[[image/plot_018.png]]
