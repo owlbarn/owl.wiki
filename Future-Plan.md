@@ -9,7 +9,7 @@ Owl aims to be a general OCaml numerical library for scientific computing. The l
 * Linear algebra                      (30% completed)
 * Regression functions                (30% completed)
 * Machine learning                    (10% completed)
-* Basic Plotting functions            (50% completed)
+* Basic Plotting functions            (75% completed)
 
 As you can see, Owl is still in its infancy phase. I appreciate any comments and look forward to any help from anyone who want to contribute.
 
@@ -17,10 +17,11 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 
 There is a list of things (either well-defined or not) in my mind to push the project forward. Bold font marks the task I am currently working on.
 
+* **Add hypothesis tests in Stats module.**
 * Extensive tests on Dense matrix module to eliminate bugs.
 * Complete some missing functions in Sparse matrix module.
 * Make Sparse matrix module support "x.{i,j}" to access the elements.
-* **Re-design Plot module to support more advanced functions such as subplot, multiple lines in one plot, and various types of plots.**
+* Add more types of plots in Plot module.
 * Add consistent error management in all modules.
 * Complete all the missing functions in Linalg module for dense matrices.
 * Automate the document generation using ocamldoc.
