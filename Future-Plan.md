@@ -20,7 +20,8 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 * **Add hypothesis tests in Stats module.**
 * **Finalise the Constants module by adding CODATA2014.**
 * Add FFT functions.
-* ADD integration and ODE functions.
+* Add integration and ODE functions.
+* Add Graph module (build atop of ocamlgraph).
 * Extensive tests on Dense matrix module to eliminate bugs.
 * Complete some missing functions in Sparse matrix module.
 * Make Sparse matrix module support "x.{i,j}" to access the elements.
