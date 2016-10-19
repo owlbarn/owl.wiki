@@ -18,6 +18,9 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 There is a list of things (either well-defined or not) in my mind to push the project forward. Bold font marks the task I am currently working on.
 
 * **Add hypothesis tests in Stats module.**
+* ***Finalise the Constants module by adding CODATA2014.**
+* Add FFT functions.
+* ADD integration and ODE functions.
 * Extensive tests on Dense matrix module to eliminate bugs.
 * Complete some missing functions in Sparse matrix module.
 * Make Sparse matrix module support "x.{i,j}" to access the elements.
