@@ -36,6 +36,6 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 * Include a set of approximate algorithms in Owl as a separate module (e.g., approximate k-means, approximate k-nn, and etc.)
 * Improve the documentation and write a series of tutorials (posts) on how to use Owl.
 * Embed a small probabilistic programming language in Stats module.
-* Add widely used constants to the module, e.g., pi, speed of light, natural number, gravity constant, and etc.
+* ~~Add widely used constants to the module, e.g., pi, speed of light, natural number, gravity constant, and etc.~~
 * Add a web interface so that the plot can be dynamically updated on the fly.
 * whatever else helpful ...
