@@ -264,6 +264,27 @@ Plot.output h;;
 [[image/plot_011.png]]
 
 
+### Stairs Plot
+
+Instead of drawing a straight line between two points, stairs plot first moves along the x-axis then y-axis while plotting the data. The following example is self-explained.
+
+```ocaml
+let x = Dense.linspace 0. 6.5 20 in
+let y = Dense.(Maths.sin @@ x) in
+let h = Plot.create ~m:1 ~n:2 "" in
+let _ = Plot.set_background_color h 255 255 255 in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.plot_fun ~h Maths.sin 0. 6.5 in
+let _ = Plot.stairs ~h ~color:(0,128,255) x y in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.plot ~h ~color:(0,0,0) x y in
+let _ = Plot.stairs ~h ~color:(0,128,255) x y in
+Plot.output h;;
+```
+
+[[image/plot_019.png]]
+
+
 ### Box Plot
 
 Box plots here generally refer to histogram, bar chart, and Whisker plot. You already learnt how to make a histogram plot. In the following, I will show how to make the other two.
@@ -342,6 +363,25 @@ Plot.output h;;
 ```
 
 [[image/plot_015.png]]
+
+
+### Histogram & CDF Plot
+
+Given a series of measurements, you can easily plot the histogram and empirical cumulative distribution of the data.
+
+```ocaml
+let x = Dense.gaussian 200 1 in
+let h = Plot.create ~m:1 ~n:2 "" in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.set_title h "histogram" in
+let _ = Plot.histogram ~h ~bin:25 x in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.set_title h "empirical cdf" in
+let _ = Plot.ecdf ~h x in
+Plot.output h;;
+```
+
+[[image/plot_020.png]]
 
 
 ### 3D Plot
