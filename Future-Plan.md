@@ -21,7 +21,7 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 * **Finalise the Constants module by adding CODATA2014.**
 * Support Complex matrices.
 * Support N-dimensional array.
-* Serialise matrices the format that numpy can recognise.
+* Serialise matrices to standard formats such as HDF5.
 * Add FFT functions.
 * Add integration and ODE functions.
 * Add Graph module (build atop of ocamlgraph).
