@@ -19,6 +19,9 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 
 * **Add hypothesis tests in Stats module.**
 * **Finalise the Constants module by adding CODATA2014.**
+* Support Complex matrices.
+* Support N-dimensional array.
+* Serialise matrices the format that numpy can recognise.
 * Add FFT functions.
 * Add integration and ODE functions.
 * Add Graph module (build atop of ocamlgraph).
