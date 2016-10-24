@@ -17,9 +17,9 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 
 There is a list of things (either well-defined or not) in my mind to push the project forward. Bold font marks the task I am currently working on.
 
-* **Add hypothesis tests in Stats module.**
-* **Finalise the Constants module by adding CODATA2014.**
-* Support Complex matrices.
+* **Add the supports of dense complex matrices.**
+* Add hypothesis tests in Stats module.
+* Finalise the Constants module by adding CODATA2014.
 * Support N-dimensional array.
 * Serialise matrices to standard formats such as HDF5.
 * Add FFT functions.
