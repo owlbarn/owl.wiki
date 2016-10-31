@@ -2,8 +2,8 @@
 
 Owl aims to be a general OCaml numerical library for scientific computing. The library focuses on the following perspective:
 
-* Dense matrix operations             (90% completed)
-* Sparse matrix operations            (70% completed)
+* Dense matrix operations             (95% completed)
+* Sparse matrix operations            (90% completed)
 * Advanced mathematical functions     (90% completed)
 * Advanced statistical functions      (70% completed)
 * Linear algebra                      (30% completed)
@@ -44,6 +44,7 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 
 ## What have been DONE?
 
+* ~~Add the supports of sparse complex matrices.~~
 * ~~Add the supports of dense complex matrices.~~
 * ~~Get rid of ctypes.foreign, use stub generation to interface with GSL~~
 * ~~Add widely used constants to the module, e.g., pi, speed of light, natural number, gravity constant, and etc.~~
