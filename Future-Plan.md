@@ -17,6 +17,7 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 
 There is a list of things (either well-defined or not) in my mind to push the project forward. Bold font marks the task I am currently working on.
 
+* Improve the documentation and write a series of tutorials (posts) for Owl.
 * **Enhance sparse real matrices.**
 * **Add FFT functions.**
 * Support dense and sparse N-dimensional array.
@@ -38,7 +39,6 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 * Implement more optimisation algorithms in Optimise module: e.g., coordinate descent, proximal gradient, and etc.
 * Implement more machine learning algorithms (clustering, deep neural networks, and etc.), may introduce a new separate module in Owl.
 * Include a set of approximate algorithms in Owl as a separate module (e.g., approximate k-means, approximate k-nn, and etc.)
-* Improve the documentation and write a series of tutorials (posts) on how to use Owl.
 * Embed a small probabilistic programming language in Stats module.
 * Add a web interface so that the plot can be dynamically updated on the fly.
 * whatever else helpful ...
