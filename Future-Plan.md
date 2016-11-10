@@ -21,6 +21,7 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 * **Add FFT functions.**
 * Support dense and sparse N-dimensional array.
 * Add hypothesis tests in Stats module.
+* A Core module for matrix without dependency on GSL.
 * Finalise the Constants module by adding CODATA2014.
 * Serialise matrices to standard formats such as HDF5.
 * Add integration and ODE functions.
@@ -44,6 +45,7 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 
 ## What have been DONE?
 
+* ~~Add the library to OPAM repository.~~
 * ~~Add the supports of sparse complex matrices.~~
 * ~~Add the supports of dense complex matrices.~~
 * ~~Get rid of ctypes.foreign, use stub generation to interface with GSL~~
