@@ -85,9 +85,16 @@ R0  1  2  3  4  5  6
 R1  7  8  9 10 11 12
 R2 13 14 15 16 17 18
 R3 19 20 21 22 23 24
-val x : Owl_dense_real.mat = 
 ```
 
+We can take some rows out of `x` by calling `rows` function. The selected rows will be used to assemble a new matrix.
+
+```ocaml
+Dense.Real.rows x [|0;2|];;
+R0  1  2  3  4  5  6
+R1 13 14 15 16 17 18
+- : Owl_dense_real.mat = 
+```
 
 
 
