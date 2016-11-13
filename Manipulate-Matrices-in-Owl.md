@@ -197,6 +197,92 @@ Dense.Real.(x <=@ y);;   (* is x not greater to y *)
 All aforementioned infix have their corresponding functions in the module, e.g., `=@` has `Dense.Real.is_equal`. Please refer to the documentation.
 
 
+## Matrix Arithmetics
+
+The arithmetic operation also heavily uses infix. Similar to matrix comparison, each infix has its corresponding function in the module.
+
+```ocaml
+Dense.Real.(x +@ y);;    (* add two matrices *)
+Dense.Real.(x -@ y);;    (* subtract y from x *)
+Dense.Real.(x *@ y);;    (* element-wise multiplication *)
+Dense.Real.(x /@ y);;    (* element-wise division *)
+Dense.Real.(x $@ y);;    (* dot product of x and y *)
+```
+
+If you do match between a matrix and a scalar value, you need to be careful about their order. Please see the examples below. In the following examples, `x` is a matrix as we used before, and `a` is a `float` scalar value.
+
+```ocaml
+Dense.Real.(x +$ a);;    (* add a to every element in x *)
+Dense.Real.(a $+ x);;    (* add a to every element in x *)
+```
+
+Similarly, we have the following examples for other math operations.
+
+```ocaml
+Dense.Real.(x -$ a);;    (* sub a from every element in x *)
+Dense.Real.(a $- x);;
+Dense.Real.(x *$ a);;    (* mul a with every element in x *)
+Dense.Real.(a $* x);;
+Dense.Real.(x /$ a);;    (* div a to every element in x *)
+Dense.Real.(a $/ x);;
+Dense.Real.(x **@ a);;   (* power of every element in x *)
+```
+
+There are some ready-made functions to ease your life when operating matrices.
+
+```ocaml
+Dense.Real.log10 x;;     (* logarithm of every element in x *)
+Dense.Real.abs x;;       (* absolute value of every element in x *)
+Dense.Real.neg x;;       (* negation of every element in x *)
+...
+```
+
+They are actually equivalent to
+
+```ocaml
+Dense.Real.(Maths.log10 @@ x);;
+Dense.Real.(Maths.abs @@ x);;
+...
+```
+
+For more advanced operations such as `svd` and `qr` operations, you need to use `Linalg` module. Currently, `Linalg` only works on dense matrices of real numbers. I will provide more supports for other types of matrices in future.
+
+```ocaml
+Linalg.svd x;;  (* svd of x *)
+Linalg.qr x;;   (* QR decomposition of x *)
+Linalg.inv x;;  (* inverse of x *)
+Linalg.det x;;  (* determinant of x *)
+```
+
+
+## Save & Load Matrices
+
+All matrices can be serialised to storage by using `save`. Later, you can load a matrix using `load` function.
+
+```ocaml
+Dense.Real.save x "m0.mat";;    (* save x to m0.mat file *)
+Dense.Real.load "m0.mat";;      (* load m0.mat back to the memory *)
+```
+
+I also made corresponding `save_txt` and `load_txt` two functions for human-reading format. Note the performance is much worse than the corresponding `save` and `load`.
+
+
+## Other Operations
+
+I will use another set of examples to finish this tutorial. I must say this tutorial has not presented all the operations provided by Owl's matrix modules. There are much more operations you can explore by reading its documents.
+
+```ocaml
+Dense.Real.(x @= y);;    (* concatenate x and y vertically *)
+Dense.Real.(x @|| y);;   (* concatenate x and y horizontally *)
+```
+
+```ocaml
+Sparse.Real.map_nz ((+.) 1.) x;;    (* add one to non-zero elements in a sparse matrix *)
+Sparse.Real.density x;;             (* show the density of a sparse matrix *)
+```
+
+Enjoy Owl and happy coding!
+
 
 
 
