@@ -80,7 +80,7 @@ let x = Dense.Real.sequential 4 6;;
 You should be able to see the following output in your `utop`.
 
 ```ocaml
-C0 C1 C2 C3 C4 C5
+    C0 C1 C2 C3 C4 C5
 R0  1  2  3  4  5  6
 R1  7  8  9 10 11 12
 R2 13 14 15 16 17 18
@@ -112,7 +112,7 @@ Similarly, we can also select some columns as below.
 
 ```ocaml
 Dense.Real.cols x [|3;2;1|];;
-C0 C1 C2
+    C0 C1 C2
 R0  4  3  2
 R1 10  9  8
 R2 16 15 14
