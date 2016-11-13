@@ -282,9 +282,3 @@ Sparse.Real.density x;;             (* show the density of a sparse matrix *)
 ```
 
 Enjoy Owl and happy coding!
-
-
-
-
-
-(ends here)
