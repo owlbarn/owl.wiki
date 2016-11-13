@@ -96,7 +96,7 @@ Dense.Real.iteri (fun i j a -> Printf.printf "(%i,%i) %.1f\n" i j a) x;;
 If you want to create a new matrix out of the existing one, you need `mapi` and `map` function. E.g., we create a new matrix by adding one to each element in `x`.
 
 ```ocaml
-Dense.Real.map (fun a -> a +. 1.) x;;
+Dense.Real.map ((+.) 1.) x;;
 ```
 
 We can take some rows out of `x` by calling `rows` function. The selected rows will be used to assemble a new matrix.
@@ -125,7 +125,7 @@ Iterating rows and columns are similar to iterating elements, by using `iteri_ro
 ```ocaml
 Dense.Real.iteri_rows (fun i r ->
   Printf.printf "row %i: %.1f\n" i (Dense.Real.sum r)
-  ) x;;
+) x;;
 ```
 
 You can also fold elements, rows, and columns. Let's first calculate the summation of all elements.
@@ -149,6 +149,55 @@ Dense.Real.map_at_row (fun _ -> 0.) x 2;;
 
 
 ## Filter / Examine Elements, Rows, Columns
+
+To continue use the previous sequential matrix, I will make some examples to show how to examine and filter elements in a matrix. The first one is to filter out the elements in `x` greater than `20`.
+
+```ocaml
+Dense.Real.filter ((<) 20.) x;;
+```
+
+The second example is to filter out the rows whose summation is less than `22`.
+
+```ocaml
+Dense.Real.filter_rows (fun r -> Dense.Real.sum r < 22.) x;;
+```
+
+If we want to check whether there is or (or all) element in `x` satisfying some condition, then
+
+```ocaml
+Dense.Real.filter_rows (fun r -> Dense.Real.sum r < 22.) x;;
+```
+
+```ocaml
+Dense.Real.exists ((>) 5.) x;;      (* is there someone smaller than 5. *)
+Dense.Real.not_exists ((>) 5.) x;;  (* is no one smaller than 5. *)
+Dense.Real.for_all ((>) 5.) x;;     (* is everyone smaller than 5. *)
+```
+
+
+## Compare Two Matrices
+
+Comparing two matrices is just so easy by using module infix `=@`, `<>@`, `>@`, and etc. Let's first create another matrix `y` by multiplying two to every elements in `x`.
+
+```ocaml
+let y = Dense.Real.map (( *. ) 2.) x;;
+```
+
+Then we can compare the relationship of `x` and `y` as below. Note, the relationship is derived by checking every elements in both matrices. E.g., `x` is equal to `y` means every element in `x` is equal the corresponding element in `y`.
+
+```ocaml
+Dense.Real.(x =@ y);;    (* is x equal to y *)
+Dense.Real.(x <>@ y);;   (* is x unequal to y *)
+Dense.Real.(x >@ y);;    (* is x greater to y *)
+Dense.Real.(x <@ y);;    (* is x smaller to y *)
+Dense.Real.(x >=@ y);;   (* is x not smaller to y *)
+Dense.Real.(x <=@ y);;   (* is x not greater to y *)
+```
+
+All aforementioned infix have their corresponding functions in the module, e.g., `=@` has `Dense.Real.is_equal`. Please refer to the documentation.
+
+
+
 
 
 
