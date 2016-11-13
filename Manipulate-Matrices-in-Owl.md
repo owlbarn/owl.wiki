@@ -87,15 +87,68 @@ R2 13 14 15 16 17 18
 R3 19 20 21 22 23 24
 ```
 
+Iterating all the elements can be done by using `iteri` function. The following example prints out all the elements on the screen.
+
+```ocaml
+Dense.Real.iteri (fun i j a -> Printf.printf "(%i,%i) %.1f\n" i j a) x;;
+```
+
+If you want to create a new matrix out of the existing one, you need `mapi` and `map` function. E.g., we create a new matrix by adding one to each element in `x`.
+
+```ocaml
+Dense.Real.map (fun a -> a +. 1.) x;;
+```
+
 We can take some rows out of `x` by calling `rows` function. The selected rows will be used to assemble a new matrix.
 
 ```ocaml
 Dense.Real.rows x [|0;2|];;
 R0  1  2  3  4  5  6
 R1 13 14 15 16 17 18
-- : Owl_dense_real.mat = 
+- : Owl_dense_real.mat =
 ```
 
+Similarly, we can also select some columns as below.
+
+```ocaml
+Dense.Real.cols x [|3;2;1|];;
+C0 C1 C2
+R0  4  3  2
+R1 10  9  8
+R2 16 15 14
+R3 22 21 20
+- : Owl_dense_real.mat =
+```
+
+Iterating rows and columns are similar to iterating elements, by using `iteri_rows`, `mapi_rows`, and etc. The following example prints the sum of each row.
+
+```ocaml
+Dense.Real.iteri_rows (fun i r ->
+  Printf.printf "row %i: %.1f\n" i (Dense.Real.sum r)
+  ) x;;
+```
+
+You can also fold elements, rows, and columns. Let's first calculate the summation of all elements.
+
+```ocaml
+Dense.Real.fold (+.) 0. x;;
+```
+
+Now, we calculate the summation of all column vectors by using `fold_cols` fucntion.
+
+```ocaml
+let v = Dense.Real.(zeros (row_num x) 1) in
+Dense.Real.(fold_cols add v x);;
+```
+
+It is also possible to change a specific row or column. E.g., we make a new matrix out of `x` by setting row `2` to zero vector.
+
+```ocaml
+Dense.Real.map_at_row (fun _ -> 0.) x 2;;
+```
+
+
+## Filter / Examine Elements, Rows, Columns
 
 
 
