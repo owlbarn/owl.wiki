@@ -1,9 +1,9 @@
 Owl supports four kinds of matrices as blow, all the elements in a matrix are `float` (real/complex) numbers.
 
-* `Dense.Real` : Dense matrices of real numbers. [[api doc]](http://www.cl.cam.ac.uk/~lw525/owl/Owl_dense_real.html)
-* `Dense.Complex` : Dense matrices of complex numbers. [[api doc]](http://www.cl.cam.ac.uk/~lw525/owl/Owl_dense_complex.html)
-* `Sparse.Real` : Sparse matrices of real numbers. [[api doc]](http://www.cl.cam.ac.uk/~lw525/owl/Owl_sparse_real.html)
-* `Sparse.Complex` : Sparse matrices of real numbers. [[api doc]](http://www.cl.cam.ac.uk/~lw525/owl/Owl_sparse_complex.html)
+* `Dense.Real` : Dense matrices of real numbers. [`api doc`](http://www.cl.cam.ac.uk/~lw525/owl/Owl_dense_real.html)
+* `Dense.Complex` : Dense matrices of complex numbers. [`api doc`](http://www.cl.cam.ac.uk/~lw525/owl/Owl_dense_complex.html)
+* `Sparse.Real` : Sparse matrices of real numbers. [`api doc`](http://www.cl.cam.ac.uk/~lw525/owl/Owl_sparse_real.html)
+* `Sparse.Complex` : Sparse matrices of real numbers. [`api doc`](http://www.cl.cam.ac.uk/~lw525/owl/Owl_sparse_complex.html)
 
 There are many common functions shared by these four modules, therefore I will use `Dense.Real` in the following examples. These examples should be able to applied to other modules without too much changes, but note some modules do have its own specific functions such as `Dense.Complex.re`.
 
@@ -20,6 +20,7 @@ There are multiple functions to help you in creating an initial matrix to start 
 
 ```ocaml
 Dense.Real.empty 5 5;;        (* create a 5 x 5 matrix with initialising elements *)
+Dense.Real.create 5 5 2.;;    (* create a 5 x 5 matrix and initialise all to 2. *)
 Dense.Real.zeros 5 5;;        (* create a 5 x 5 matrix of all zeros *)
 Dense.Real.ones 5 5;;         (* create a 5 x 5 matrix of all ones *)
 Dense.Real.eye 5;;            (* create a 5 x 5 identify matrix *)
@@ -29,3 +30,66 @@ Dense.Real.sequential 5 5;;   (* create a 5 x 5 matrix of sequential integers *)
 Dense.Real.semidef 5;;        (* create a 5 x 5 random semi-definite matrix *)
 Dense.Real.gaussian 5 5;;     (* create a 5 x 5 random Gaussian matrix *)
 ```
+
+As you noticed, the last example is to create a random matrix where the elements follow a Gaussian distribution. What about creating another matrix where the element follow another distribution, e.g., `t-distribution`? Easy!
+
+```ocaml
+Dense.Real.(empty 5 5 |> map (fun _ -> Stats.Rnd.tdist 1.));;
+```
+
+So, what we did is first creating an empty `5 x 5` matrix, then mapping each element to a random number following `t-distribution`. The example utilises Owl's `Stats` module which I will introduce in another tutorial.
+
+Alternatively, you can apply the infix `@@` defined in all four matrix module to have terser expression, as below.
+
+```ocaml
+Dense.Real.(Stats.Rnd.tdist @@ ones 5 5);;
+Dense.Real.(Stats.Rnd.gamma 1. @@ ones 5 5);;
+...
+```
+
+## Access Elements
+
+All four matrix modules support `set` and `get` to access and modify matrix elements.
+
+```ocaml
+let x = Dense.Real.uniform_int 5 5;;
+Dense.Real.set x 1 2 0.;;             (* set the element at (1,2) to 0. *)
+Dense.Real.get x 0 3;;                (* get the value of the element at (0,3) *)
+```
+
+For dense matrices, i.e., `Dense.Real` and `Dense.Complex`, you can also use shorthand `{i,j}` to access elements.
+
+```ocaml
+x.{1,2} <- 0.;;         (* set the element at (1,2) to 0. *)
+let a = x.{0,3};;       (* get the value of the element at (0,3) *)
+```
+
+The modifications to a matrix using `set` are in-place. This is always true for dense matrices. For sparse matrices, the thing can be complicated because of performance issues. I will discuss about sparse matrices separately in a separate post.
+
+
+## Iterate Elements, Rows, Columns
+
+In reality, a matrix usually represents a collections of measurements (or points). We often need to go through these data again and again for various reasons. Owl provides very convenient functions to help you to iterate these elements. There is one thing I want to emphasise: Owl uses row-major matrix for storage format in the memory, which means accessing rows are much faster than those column operations.
+
+Let's first create a `4 x 6` matrix of sequential numbers as below.
+
+```ocaml
+let x = Dense.Real.sequential 4 6;;
+```
+
+You should be able to see the following output in your `utop`.
+
+```ocaml
+C0 C1 C2 C3 C4 C5
+R0  1  2  3  4  5  6
+R1  7  8  9 10 11 12
+R2 13 14 15 16 17 18
+R3 19 20 21 22 23 24
+val x : Owl_dense_real.mat = 
+```
+
+
+
+
+
+(ends here)
