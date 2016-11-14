@@ -162,11 +162,7 @@ The second example is to filter out the rows whose summation is less than `22`.
 Dense.Real.filter_rows (fun r -> Dense.Real.sum r < 22.) x;;
 ```
 
-If we want to check whether there is or (or all) element in `x` satisfying some condition, then
-
-```ocaml
-Dense.Real.filter_rows (fun r -> Dense.Real.sum r < 22.) x;;
-```
+If we want to check whether there is one or (or all) element in `x` satisfying some condition, then
 
 ```ocaml
 Dense.Real.exists ((>) 5.) x;;      (* is there someone smaller than 5. *)
