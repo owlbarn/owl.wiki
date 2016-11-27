@@ -18,9 +18,7 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 There is a list of things (either well-defined or not) in my mind to push the project forward. Bold font marks the task I am currently working on.
 
 * Improve the documentation and write a series of tutorials (posts) for Owl.
-* **Enhance sparse real matrices.**
-* **Add FFT functions.**
-* Support dense and sparse N-dimensional array.
+* **Support dense and sparse N-dimensional array.**
 * Add hypothesis tests in Stats module.
 * A Core module for matrix without dependency on GSL.
 * Finalise the Constants module by adding CODATA2014.
@@ -45,6 +43,8 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 
 ## What have been DONE?
 
+* ~~Add FFT functions.~~
+* ~~Enhance sparse real matrices.~~
 * ~~Add the library to OPAM repository.~~
 * ~~Add the supports of sparse complex matrices.~~
 * ~~Add the supports of dense complex matrices.~~
