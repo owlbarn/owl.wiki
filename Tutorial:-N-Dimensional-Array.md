@@ -1,8 +1,15 @@
 ## N-dimensional Array
 
-Owl has two very powerful modules to manipulate dense N-dimensional arrays. One is Ndarray, and the other is Ndview. Ndarray is very similar to the corresponding modules in Numpy and Julia, whereas Ndview is optimised for pipelining the operations on the ndarray.
+Multi-dimensional array (i.e., n-dimensional array) is extremely useful in scientific computing, e.g., computer vision, image processing, and etc. Therefore, n-dimensional array support is necessary in modern numerical libraries.
 
-In the following, I will present a couple of examples using Ndarray module. First, we can create empty ndarrays of shape `[|3;4;5|]`. Owl supports four types of ndarrays: `Float32`, `Float64`, `Complex32`, and `Complex64`.
+Owl has two very powerful modules to manipulate dense n-dimensional arrays. One is `Ndarray`, and the other is `Ndview`. `Ndarray` is very similar to the corresponding modules in Numpy and Julia, whereas `Ndview` is specifically optimised for pipelining the operations on the ndarray.
+
+In this tutorial, I will only focus on the `Ndarray` module, and I will present a series of examples to walk you through the functionality in the module.
+
+
+## Create N-dimensional Arrays
+
+First, we can create empty ndarrays of shape `[|3;4;5|]`. Owl supports four types of ndarrays: `Float32`, `Float64`, `Complex32`, and `Complex64`.
 
 ```ocaml
 let x0 = Dense.Ndarray.empty Bigarray.Float32 [|3;4;5|];;
@@ -30,6 +37,13 @@ let z = Dense.Ndarray.add x y;;
 Dense.Ndarray.print z;;
 ```
 
+
+## Obtain Ndarray Properties
+
+
+
+## Basic Maths Functions
+
 Owl supports many math operations and these operations have been well vectorised so they are very fast.
 
 ```ocaml
@@ -42,6 +56,9 @@ Dense.Ndarray.add_scalar x 2.;;
 Dense.Ndarray.mul_scalar x 2.;;
 ...
 ```
+
+
+## Examine Elements and Compare Ndarrays
 
 Examining elements and comparing two ndarrays are also very easy.
 
@@ -56,13 +73,16 @@ Dense.Ndarray.equal_or_smaller x y;;
 ...
 ```
 
-You can certainly plugin your own functions to check each elelments.
+You can certainly plugin your own functions to check each elements.
 
 ```ocaml
 Dense.Ndarray.exists ((>) 2.) x;;
 Dense.Ndarray.not_exists ((<) 2.) x;;
 Dense.Ndarray.for_all ((=) 2.) x;;
 ```
+
+
+## Define a Slice in Ndarray
 
 Most importantly, you can use Owl to iterate a ndarray in various ways. Owl provides a simple but flexible and powerful way to define a "slice" in ndarray. Comparing to the "`Bigarray.slice_left`" function, the slice in Owl does not have to start from the left-most axis. E.g., for the previously defined `[|3;4;5|]` ndarray, you can define a slice in the following ways:
 
@@ -74,6 +94,9 @@ let s3 = [|None; None; Some 1|]    (* (*,*,1) *)
 let s4 = [|Some 1; None; Some 2|]  (* (1,*,2) *)
 ...
 ```
+
+
+## Iterate Elements in a Slice
 
 With the slice definition above, we can iterate and map the elements in a slice. E.g., we add one to all the elements in slice `(0,*,*)`.
 
