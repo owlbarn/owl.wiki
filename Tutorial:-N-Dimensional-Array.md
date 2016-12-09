@@ -97,7 +97,7 @@ let z = Dense.Ndarray.reshape x [|5;4;3|];;
 You can transpose a ndarray along multiple axises by calling `transpose` function. The parameter passed to `transpose` must be a valid permutation of axis indices. E.g., for the previously created three-dimensional ndarray `x`, it can be
 
 ```ocaml
-let y = Dense.Ndarray.transpose ~axis:[|0;1;2|] x;;        (* no changes actually *)
+let y = Dense.Ndarray.transpose ~axis:[|0;1;2|] x;;  (* no changes actually *)
 let y = Dense.Ndarray.transpose ~axis:[|0;2;1|] x;;
 let y = Dense.Ndarray.transpose ~axis:[|1;0;2|] x;;
 let y = Dense.Ndarray.transpose ~axis:[|1;2;0|] x;;
@@ -112,6 +112,36 @@ let y = Dense.Ndarray.swap 0 1 x;;
 let y = Dense.Ndarray.transpose ~axis:[|1;0;2|] x;;
 ```
 
+
+## Define a Slice in Ndarray
+
+It is possible to iterate a ndarray in various ways. However, before we introduce these iteration function, I want to spend some efforts in explaining the "slice definition" in `Ndarray`.
+
+Owl provides a simple yet flexible and powerful way to define a "slice". Logically, a slice of data in a ndarray is those elements whose indices with some fixed axises. E.g., using the previously defined `x` of dimension `[|3;4;5|]`, a slice can be logically defined as `(0;*;*)`, which refers to the data of the following indices: `(0;0;0)`; `(0;0;1)`; `(0;0;2)`; `(0;0;3)` ... `(0;1;0)`; `(0;1;1)`; `(0;1;2)` ... `(0;3;3)`; `(0;3;4)`.
+
+With `Bigarray` module, you can take a slice out by fixing some of the left-most axises if you use `c-layout`, or fixing right-most axises if you use `fortran-layout`. However, no matter which layout, the fixed axises need to be continuous. That means you cannot define a slice like this `(*;1;*)`, which only takes `(0;1;0)`; `(0;1;1)`; `(0;1;2)` ... `(2;1;0)`; `(2;1;1)`; `(2;1;2)` ...
+
+Comparing to the "`Bigarray.slice_left`" function, the slice in Owl's `Ndarray` does not have to start from the left-most or right-most axises and they are not necessarily continuous. E.g., for the previously defined `[|3;4;5|]` ndarray `x`, you can define a slice in the following ways:
+
+```ocaml
+let s0 = [|None; None; None|]      (* \(*,*,*\), essentially the whole ndarray as one slice *)
+let s1 = [|Some 0; None; None|]    (* \(0,*,*\) *)
+let s2 = [|None; Some 2; None|]    (* \(*,2,*\) *)
+let s3 = [|None; None; Some 1|]    (* \(*,*,1\) *)
+let s4 = [|Some 1; None; Some 2|]  (* \(1,*,2\) *)
+...
+```
+
+
+## Iterate Elements in a Slice
+
+With the slice definition above, we can iterate and map the elements in a slice. E.g., we add one to all the elements in slice `(0,*,*)`.
+
+```ocaml
+Dense.Ndarray.map ~axis:[|Some 0; None; None|] (fun a -> a +. 1.) x;;
+```
+
+There are more functions to help you to iterate elements and slices in a ndarray: `iteri`, `iter`, `mapi`, `map`, `filteri`, `filter`, `foldi`, `fold`, `iteri_slice`, `iter_slice`, `iter2i`, `iter2`. Please refer to the documentation for their details.
 
 ## Basic Maths Functions
 
@@ -160,28 +190,3 @@ Dense.Ndarray.exists ((>) 2.) x;;
 Dense.Ndarray.not_exists ((<) 2.) x;;
 Dense.Ndarray.for_all ((=) 2.) x;;
 ```
-
-
-## Define a Slice in Ndarray
-
-Most importantly, you can use Owl to iterate a ndarray in various ways. Owl provides a simple but flexible and powerful way to define a "slice" in ndarray. Comparing to the "`Bigarray.slice_left`" function, the slice in Owl does not have to start from the left-most axis. E.g., for the previously defined `[|3;4;5|]` ndarray, you can define a slice in the following ways:
-
-```ocaml
-let s0 = [|None; None; None|]      (* (*,*,*), essentially the whole ndarray as one slice *)
-let s1 = [|Some 0; None; None|]    (* (0,*,*) *)
-let s2 = [|None; Some 2; None|]    (* (*,2,*) *)
-let s3 = [|None; None; Some 1|]    (* (*,*,1) *)
-let s4 = [|Some 1; None; Some 2|]  (* (1,*,2) *)
-...
-```
-
-
-## Iterate Elements in a Slice
-
-With the slice definition above, we can iterate and map the elements in a slice. E.g., we add one to all the elements in slice `(0,*,*)`.
-
-```ocaml
-Dense.Ndarray.map ~axis:[|Some 0; None; None|] (fun a -> a +. 1.) x;;
-```
-
-There are more functions to help you to iterate elements and slices in a ndarray: `iteri`, `iter`, `mapi`, `map`, `filteri`, `filter`, `foldi`, `fold`, `iteri_slice`, `iter_slice`, `iter2i`, `iter2`. Please refer to the documentation for their details.
