@@ -9,7 +9,9 @@ In this tutorial, I will only focus on the `Ndarray` module, and I will present 
 
 ## Create N-dimensional Arrays
 
-First, we can create empty ndarrays of shape `[|3;4;5|]`. Owl supports four types of ndarrays: `Float32`, `Float64`, `Complex32`, and `Complex64`.
+With `Ndarray` module, you can create four types of n-dimensional arrays, and these types are borrowed directly from OCaml's `Bigarray` module. They are: `Float32`, `Float64`, `Complex32`, and `Complex64`.
+
+First, we can create empty ndarrays of shape `[|3;4;5|]` with the following code. Because `Ndarray` is built atop of `Bigarray`, it supports maximum 16 dimensions. For even higher dimensions, Owl will provides a separate module to support high-dimensional sparse ndarrays in the future.
 
 ```ocaml
 let x0 = Dense.Ndarray.empty Bigarray.Float32 [|3;4;5|];;
@@ -18,7 +20,7 @@ let x2 = Dense.Ndarray.empty Bigarray.Complex32 [|3;4;5|];;
 let x3 = Dense.Ndarray.empty Bigarray.Complex64 [|3;4;5|];;
 ```
 
-You can also assign the initial values to the elements, generate a zero/one ndarray, or even a random ndarray.
+The elements in a ndarray are not initialised by calling `empty` function. You can certainly assign the initial values to the elements by calling `create`, generate a zero/one ndarray by calling `zeros` or `ones`, or even create a random ndarray by calling `uniform`.
 
 ```ocaml
 Dense.Ndarray.zeros Bigarray.Complex32 [|3;4;5|];;
@@ -28,6 +30,91 @@ Dense.Ndarray.create Bigarray.Complex32 [|3;4;5|] Complex.({im=1.5; re=2.5});;
 Dense.Ndarray.uniform Bigarray.Float64 [|3;4;5|];;
 ```
 
+If you want to assign the initial values in a more complicated way. You can first create an empty ndarray, then call the `map` function in Ndarray module. The following example calls Owl's `Stats.Rnd.gaussian` function to initialised each element in `x`.
+
+```ocaml
+let x = Dense.Ndarray.zeros Bigarray.Float64 [|3;4;5|]
+  |> Dense.Ndarray.map (fun _ -> Stats.Rnd.gaussian ());;
+```
+
+Then you can print `x` out using `` function to check the element values.
+
+```ocaml
+Dense.Ndarray.print x;;
+```
+
+
+## Obtain Ndarray Properties
+
+There are a set of functions you can call to obtain the basic properties of a n-dimensional array.
+
+```ocaml
+Dense.Ndarray.shape x;;       (* return the shape of the ndarray *)
+Dense.Ndarray.num_dims x;;    (* return the number of dimensions *)
+Dense.Ndarray.nth_dim x 0;;   (* return the size of first dimension *)
+Dense.Ndarray.numel x;;       (* return the number of elements *)
+Dense.Ndarray.nnz x;;         (* return the number of non-zero elements *)
+Dense.Ndarray.density x;;     (* return the percent of non-zero elements *)
+Dense.Ndarray.kind x;;        (* return the number of elements *)
+```
+
+You can check whether two ndarrays have the same shape by `same_shape` function.
+
+```ocaml
+Dense.Ndarray.same_shape x y;;
+```
+
+## Access and Manipulate Ndarrays
+
+The standard way of accessing and modifying the elements in a ndarray is `get` and `set` functions. You need to pass in the index of the element to indicate which element you want to access. Moreover, the modification by calling `set` is in place.
+
+```ocaml
+Dense.Ndarray.get x [|0;1;1|];;
+Dense.Ndarray.set x [|0;1;1|] 2.;;
+```
+
+Using `fill`, you can set all the elements to one value at once instead of calling `set` in a loop.
+
+```ocaml
+Dense.Ndarray.fill x 5.;;
+```
+
+You can make a copy of a ndarray using `clone`, or copy the elements in one ndarray to another using `copy`.
+
+```ocaml
+let y = Dense.Ndarray.clone x;;
+let z = Dense.Ndarray.(empty (kind x) (shape x));;
+Dense.Ndarray.copy x z;;
+```
+
+A ndarray can be flattened or reshaped, but you need to make sure the total number of elements is the same before and after reshaping. Reshaping will not modify the original data but make a copy of the ndarray.
+
+```ocaml
+let y = Dense.Ndarray.flatten x;;
+let z = Dense.Ndarray.reshape x [|5;4;3|];;
+```
+
+You can transpose a ndarray along multiple axises by calling `transpose` function. The parameter passed to `transpose` must be a valid permutation of axis indices. E.g., for the previously created three-dimensional ndarray `x`, it can be
+
+```ocaml
+let y = Dense.Ndarray.transpose ~axis:[|0;1;2|] x;;        (* no changes actually *)
+let y = Dense.Ndarray.transpose ~axis:[|0;2;1|] x;;
+let y = Dense.Ndarray.transpose ~axis:[|1;0;2|] x;;
+let y = Dense.Ndarray.transpose ~axis:[|1;2;0|] x;;
+let y = Dense.Ndarray.transpose ~axis:[|2;0;1|] x;;
+let y = Dense.Ndarray.transpose ~axis:[|2;1;0|] x;;
+```
+
+If you only want to swap two axises, you can call `swap` instead of `transpose`. The following two lines of code are equivalent.
+
+```ocaml
+let y = Dense.Ndarray.swap 0 1 x;;
+let y = Dense.Ndarray.transpose ~axis:[|1;0;2|] x;;
+```
+
+
+## Basic Maths Functions
+
 With these created ndarray, you can do some math operation as below.
 
 ```ocaml
@@ -36,13 +123,6 @@ let y = Dense.Ndarray.uniform Bigarray.Float64 [|3;4;5|];;
 let z = Dense.Ndarray.add x y;;
 Dense.Ndarray.print z;;
 ```
-
-
-## Obtain Ndarray Properties
-
-
-
-## Basic Maths Functions
 
 Owl supports many math operations and these operations have been well vectorised so they are very fast.
 
@@ -73,7 +153,7 @@ Dense.Ndarray.equal_or_smaller x y;;
 ...
 ```
 
-You can certainly plugin your own functions to check each elements.
+You can certainly plug in your own functions to check each elements.
 
 ```ocaml
 Dense.Ndarray.exists ((>) 2.) x;;
