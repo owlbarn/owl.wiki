@@ -124,13 +124,15 @@ With `Bigarray` module, you can take a slice out by fixing some of the left-most
 Comparing to the "`Bigarray.slice_left`" function, the slice in Owl's `Ndarray` does not have to start from the left-most or right-most axises and they are not necessarily continuous. E.g., for the previously defined `[|3;4;5|]` ndarray `x`, you can define a slice in the following ways:
 
 ```ocaml
-let s0 = [|None; None; None|]      (* \(*,*,*\), essentially the whole ndarray as one slice *)
-let s1 = [|Some 0; None; None|]    (* \(0,*,*\) *)
-let s2 = [|None; Some 2; None|]    (* \(*,2,*\) *)
-let s3 = [|None; None; Some 1|]    (* \(*,*,1\) *)
-let s4 = [|Some 1; None; Some 2|]  (* \(1,*,2\) *)
+let s0 = [|None; None; None|]      (* (*,*,*), essentially the whole ndarray as one slice *)
+let s1 = [|Some 0; None; None|]    (* (0,*,*) *)
+let s2 = [|None; Some 2; None|]    (* (*,2,*) *)
+let s3 = [|None; None; Some 1|]    (* (*,*,1) *)
+let s4 = [|Some 1; None; Some 2|]  (* (1,*,2) *)
 ...
 ```
+
+However, as you move towards the right-most axises, the size of a continuous block in the memory becomes smaller and smaller (due to the default `c-layout` used in Owl). In the extreme case, you fix the right-most axises like `[|None; None; Some 1|]` which has continuous block size 1.
 
 
 ## Iterate Elements in a Slice
@@ -143,9 +145,10 @@ Dense.Ndarray.map ~axis:[|Some 0; None; None|] (fun a -> a +. 1.) x;;
 
 There are more functions to help you to iterate elements and slices in a ndarray: `iteri`, `iter`, `mapi`, `map`, `filteri`, `filter`, `foldi`, `fold`, `iteri_slice`, `iter_slice`, `iter2i`, `iter2`. Please refer to the documentation for their details.
 
+
 ## Basic Maths Functions
 
-With these created ndarray, you can do some math operation as below.
+With those created ndarrays, you can do some math operations as below.
 
 ```ocaml
 let x = Dense.Ndarray.uniform Bigarray.Float64 [|3;4;5|];;
@@ -154,7 +157,7 @@ let z = Dense.Ndarray.add x y;;
 Dense.Ndarray.print z;;
 ```
 
-Owl supports many math operations and these operations have been well vectorised so they are very fast.
+Owl supports many math operations and these operations have been well vectorised (by underlying BLAS and LAPACK libraries) so they are very fast.
 
 ```ocaml
 Dense.Ndarray.sin x;;
@@ -167,6 +170,8 @@ Dense.Ndarray.mul_scalar x 2.;;
 ...
 ```
 
+For the complete list of maths functions, please refer to the [Ndarray documentation] (https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_ndarray.mli). You can certainly implement your own functions then apply it to the ndarray elements by calling `map` function.
+
 
 ## Examine Elements and Compare Ndarrays
 
@@ -175,10 +180,15 @@ Examining elements and comparing two ndarrays are also very easy.
 ```ocaml
 Dense.Ndarray.is_zero x;;
 Dense.Ndarray.is_positive x;;
+Dense.Ndarray.is_negative x;;
+Dense.Ndarray.is_nonpositive x;;
 Dense.Ndarray.is_nonnegative x;;
 ...
 Dense.Ndarray.is_equal x y;;
+Dense.Ndarray.is_unequal x y;;
 Dense.Ndarray.is_greater x y;;
+Dense.Ndarray.is_smaller x y;;
+Dense.Ndarray.equal_or_greater x y;;
 Dense.Ndarray.equal_or_smaller x y;;
 ...
 ```
@@ -190,3 +200,5 @@ Dense.Ndarray.exists ((>) 2.) x;;
 Dense.Ndarray.not_exists ((<) 2.) x;;
 Dense.Ndarray.for_all ((=) 2.) x;;
 ```
+
+Similar to matrix operations, `Ndarray` also provide a set of shorthand infix operators to simplify your code.
