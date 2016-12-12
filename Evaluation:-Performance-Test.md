@@ -1,6 +1,8 @@
 compare ...
 
-|            | Owl (OCaml)       | Numpy (Python)    | Julia (Julia) |
+|            | Owl (OCaml)       | Numpy (Python)    | Julia (Julia)  |
 |:----------:|:-----------------:|:-----------------:|:--------------:|
-|  ones      |       69.2%       |       48.8%       |      70.1%     |
-| Index Size |       8.6 MB      |       20 MB       |      8.6 MB    |
+| empty      | 0.440             | 0.994             |      70.1%     |
+| zeros      | 0.440             | 0.994             |      70.1%     |
+| ones       | 0.440             | 0.994             |      70.1%     |
+| x + y      |       8.6 MB      |       20 MB       |      8.6 MB    |
