@@ -21,7 +21,6 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 * **Support sparse N-dimensional array.**
 * Add hypothesis tests in Stats module.
 * A Core module for matrix without dependency on GSL.
-* Finalise the Constants module by adding CODATA2014.
 * Serialise matrices to standard formats such as HDF5.
 * Add integration and ODE functions.
 * Add Graph module (build atop of ocamlgraph).
