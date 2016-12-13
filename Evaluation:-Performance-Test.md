@@ -34,7 +34,9 @@ The table below presents the evaluation results. Simply put, Owl is the fastest 
 | map x      | 2.2181            | 51.4562           | 2.2582         |
 | iter x     | 0.4429            | 37.6902           | 6.4385         |
 
-Some things worth pointing out here are: Julia does not actually allocate the space for an empty ndarray whereas Owl and Numpy do. For operations like `x + y`, `x * y`, `x + y`, and etc., all three libraries (Owl, Numpy, and Julia) call the underlying BLAS/LAPACK functions, however you can still notice their performance difference. For `map` operation, Julia performs much better than Numpy because of its highly optimised vectorisation operation.
+Some things worth pointing out here are: Julia does not actually allocate the space for an empty ndarray whereas Owl and Numpy do. For operations like `x + y`, `x * y`, `x + y`, and etc., all three libraries (Owl, Numpy, and Julia) call the underlying BLAS/LAPACK functions, however you can still notice their performance difference. 
+
+For `map` operation, it is essentially implemented using `for` loops in Python. Julia performs much better than Numpy in `map` evaluation because of its highly optimised vectorisation operation.
 
 
 ## Caveats & Further Investigation
