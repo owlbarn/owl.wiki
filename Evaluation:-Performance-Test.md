@@ -21,7 +21,7 @@ Note that most operations will generate a new ndarray for saving the results exc
 
 ## Evaluation Results
 
-The table below presents the evaluation results, i.e., the average time needed to finish the tested operation (in second). Simply put, Owl is the fastest regarding the operations tested. Hmm, not bad!
+The table below presents the evaluation results, i.e., the average time needed to finish the tested operation (in seconds). Simply put, Owl is the fastest regarding the operations tested. Hmm, not bad!
 
 |            | Owl (OCaml)       | Numpy (Python)    | Julia (Julia)  |
 |:----------:|:-----------------:|:-----------------:|:--------------:|
