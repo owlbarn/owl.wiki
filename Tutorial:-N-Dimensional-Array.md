@@ -94,7 +94,7 @@ let y = Dense.Ndarray.flatten x;;
 let z = Dense.Ndarray.reshape x [|5;4;3|];;
 ```
 
-You can transpose a ndarray along multiple axises by calling `transpose` function. The parameter passed to `transpose` must be a valid permutation of axis indices. E.g., for the previously created three-dimensional ndarray `x`, it can be
+You can transpose a ndarray along multiple axes by calling `transpose` function. The parameter passed to `transpose` must be a valid permutation of axis indices. E.g., for the previously created three-dimensional ndarray `x`, it can be
 
 ```ocaml
 let y = Dense.Ndarray.transpose ~axis:[|0;1;2|] x;;  (* no changes actually *)
@@ -105,7 +105,7 @@ let y = Dense.Ndarray.transpose ~axis:[|2;0;1|] x;;
 let y = Dense.Ndarray.transpose ~axis:[|2;1;0|] x;;
 ```
 
-If you only want to swap two axises, you can call `swap` instead of `transpose`. The following two lines of code are equivalent.
+If you only want to swap two axes, you can call `swap` instead of `transpose`. The following two lines of code are equivalent.
 
 ```ocaml
 let y = Dense.Ndarray.swap 0 1 x;;
@@ -117,11 +117,11 @@ let y = Dense.Ndarray.transpose ~axis:[|1;0;2|] x;;
 
 It is possible to iterate a ndarray in various ways. However, before we introduce these iteration function, I want to spend some efforts in explaining the "slice definition" in `Ndarray`.
 
-Owl provides a simple yet flexible and powerful way to define a "slice". Logically, a slice of data in a ndarray is those elements whose indices with some fixed axises. E.g., using the previously defined `x` of dimension `[|3;4;5|]`, a slice can be logically defined as `(0;*;*)`, which refers to the data of the following indices: `(0;0;0)`; `(0;0;1)`; `(0;0;2)`; `(0;0;3)` ... `(0;1;0)`; `(0;1;1)`; `(0;1;2)` ... `(0;3;3)`; `(0;3;4)`.
+Owl provides a simple yet flexible and powerful way to define a "slice". Logically, a slice of data in a ndarray is those elements whose indices with some fixed axes. E.g., using the previously defined `x` of dimension `[|3;4;5|]`, a slice can be logically defined as `(0;*;*)`, which refers to the data of the following indices: `(0;0;0)`; `(0;0;1)`; `(0;0;2)`; `(0;0;3)` ... `(0;1;0)`; `(0;1;1)`; `(0;1;2)` ... `(0;3;3)`; `(0;3;4)`.
 
-With `Bigarray` module, you can take a slice out by fixing some of the left-most axises if you use `c-layout`, or fixing right-most axises if you use `fortran-layout`. However, no matter which layout, the fixed axises need to be continuous. That means you cannot define a slice like this `(*;1;*)`, which only takes `(0;1;0)`; `(0;1;1)`; `(0;1;2)` ... `(2;1;0)`; `(2;1;1)`; `(2;1;2)` ...
+With `Bigarray` module, you can take a slice out by fixing some of the left-most axes if you use `c-layout`, or fixing right-most axes if you use `fortran-layout`. However, no matter which layout, the fixed axes need to be continuous. That means you cannot define a slice like this `(*;1;*)`, which only takes `(0;1;0)`; `(0;1;1)`; `(0;1;2)` ... `(2;1;0)`; `(2;1;1)`; `(2;1;2)` ...
 
-Comparing to the "`Bigarray.slice_left`" function, the slice in Owl's `Ndarray` does not have to start from the left-most or right-most axises and they are not necessarily continuous. E.g., for the previously defined `[|3;4;5|]` ndarray `x`, you can define a slice in the following ways:
+Comparing to the "`Bigarray.slice_left`" function, the slice in Owl's `Ndarray` does not have to start from the left-most or right-most axes and they are not necessarily continuous. E.g., for the previously defined `[|3;4;5|]` ndarray `x`, you can define a slice in the following ways:
 
 ```ocaml
 let s0 = [|None; None; None|]      (* (*,*,*), essentially the whole ndarray as one slice *)
@@ -132,7 +132,7 @@ let s4 = [|Some 1; None; Some 2|]  (* (1,*,2) *)
 ...
 ```
 
-However, as you move towards the right-most axises, the size of a continuous block in the memory becomes smaller and smaller (due to the default `c-layout` used in Owl). In the extreme case, you fix the right-most axises like `[|None; None; Some 1|]` which has continuous block size 1.
+However, as you move towards the right-most axes, the size of a continuous block in the memory becomes smaller and smaller (due to the default `c-layout` used in Owl). In the extreme case, you fix the right-most axes like `[|None; None; Some 1|]` which has continuous block size 1.
 
 
 ## Iterate Elements in a Slice
