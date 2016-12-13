@@ -7,7 +7,16 @@ In the evaluation, I focus on the performance of operations on n-dimensional arr
 
 I evaluate eight operations with the detailed information listed as below. Each operation is performed 10 times and the average time is reported. All the ndarrays used in the evluation are of the shape 10 x 1000 x 10000, therefore 100 million elements in each.
 
-* `empty`
+* `empty` : create an empty ndarray of the shape 10 x 1000 x 10000 without initialising the elements.
+* `create` : create an empty ndarray then initialise all the elements to 3.5
+* `x + y` : add two ndarrays element-wise (both have the same shape mentioned before).
+* `x * y` : multiply two ndarrays element-wise.
+* `x + 2` : add a constant 2 to all the elements in a ndarray.
+* `abs x` : calculate the absolute value of each element in a ndarray.
+* `map x` : apply a user-defined `f` function to each element and save the result in a new ndarray. In our case, `f(x) = sin(x) + 1`.
+* `iter x` : iterate each element in a ndarray and some operation. Herein, we only check if the element is positive or negative.
+
+Note that most operations will generate a new ndarray for saving the results except `iter x`.
 
 
 ## Evaluation Results
