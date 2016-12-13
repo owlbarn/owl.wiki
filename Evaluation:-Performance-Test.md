@@ -1,4 +1,4 @@
-compare ...
+OCaml can be 
 
 10 x 1000 x 10000
 
