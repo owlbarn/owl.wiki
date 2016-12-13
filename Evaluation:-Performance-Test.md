@@ -16,7 +16,7 @@ I evaluate eight operations with the detailed information listed as below. Each 
 * `map x` : apply a user-defined `f` function to each element and save the result in a new ndarray. In our case, `f(x) = sin(x) + 1`.
 * `iter x` : iterate each element in a ndarray and perform some operations. Herein, we only check if the element is positive or negative.
 
-Note that most operations will generate a new ndarray for saving the results except `iter x`.
+Note that most operations will generate a new ndarray for saving the results except `iter x`. The code used in the evaluation can be downloaded from here: [[owl](https://gist.github.com/ryanrhymes/26fbb3c6bd1aeded9c69e0834df88b22)], [[numpy](https://gist.github.com/ryanrhymes/98b8262eaf9b851330976e2ab2f75bc2)], [[julia](https://gist.github.com/ryanrhymes/b8bf0d3df8e99d36896cc4a1ceefaefc)].
 
 
 ## Evaluation Results
