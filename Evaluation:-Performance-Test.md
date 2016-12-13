@@ -21,7 +21,7 @@ Note that most operations will generate a new ndarray for saving the results exc
 
 ## Evaluation Results
 
-The table below presents the evaluation results. Simply put, Owl is the fastest regarding the operation tested.
+The table below presents the evaluation results. Simply put, Owl is the fastest regarding the operations tested. Hmm, not bad!
 
 |            | Owl (OCaml)       | Numpy (Python)    | Julia (Julia)  |
 |:----------:|:-----------------:|:-----------------:|:--------------:|
@@ -43,7 +43,7 @@ Before we conclude, I need to emphasise some caveats. Owl appeared to be the fas
 
 Vectorisation can help a lot in improving the performance, and Julia is well-known for its optimisation on vectorisation. However, there are also a lot of cases you probably need to iterate the elements one by one especially whenever side-effects (or global variables) get involved. In all cases, Owl is really fast in iterating all the elements thanks to many optimisation done in OCaml.
 
-However, 
+Last thing that I will investigate a bit further is: I actually implemented a parallel version of `map` called `pmap` in Ndarray module. `pmap` can often improve the performance if multiple cores are used. However, the improvement is not really consistent and sometimes can be even slower than serial execution. At the moment, I haven't figured out the actual reason.
 
 In general, Owl has performed very well and the future seems promising at the moment. Especially, considering the active development of multicore OCaml and the widely use of GPU, I believe Owl can be further optimised to achieve better performance.
 
