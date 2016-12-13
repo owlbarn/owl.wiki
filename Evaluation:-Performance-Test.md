@@ -5,7 +5,7 @@ In the evaluation, I focus on the performance of several operations on n-dimensi
 
 ## Evaluated Operations
 
-I evaluate eight operations with the detailed information listed as below. Each operation is performed 10 times and the average time is reported. All the ndarrays used in the evaluation are of the shape 10 x 1000 x 10000, therefore 100 million elements in each ndarray.
+I evaluate eight operations with the detailed information listed as below. Each operation is performed 10 times and the average time is reported. All the ndarrays used in the evaluation are of the shape 10 x 1000 x 10000, `Float64` type, therefore 100 million float numbers in each ndarray.
 
 * `empty` : create an empty ndarray of the shape 10 x 1000 x 10000 without initialising the elements.
 * `create` : create an empty ndarray then initialise all the elements to 3.5
