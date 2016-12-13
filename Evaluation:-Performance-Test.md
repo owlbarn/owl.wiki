@@ -21,9 +21,11 @@ Note that most operations will generate a new ndarray for saving the results exc
 
 ## Evaluation Results
 
+The table below presents the evaluation results. Simply put, Owl is the fastest regarding the operation tested.
+
 |            | Owl (OCaml)       | Numpy (Python)    | Julia (Julia)  |
 |:----------:|:-----------------:|:-----------------:|:--------------:|
-| empty      | 0.0000            | 0.0000            | 0.0001         |
+| empty      | 0.0000            | 0.0000            | 0.0000         |
 | create     | 0.4051            | 0.4155            | 0.4874         |
 | x + y      | 0.5402            | 0.5698            | 0.7514         |
 | x * y      | 0.5330            | 0.5963            | 0.8649         |
@@ -32,6 +34,16 @@ Note that most operations will generate a new ndarray for saving the results exc
 | map x      | 2.2181            | 51.4562           | 2.2582         |
 | iter x     | 0.4429            | 37.6902           | 6.4385         |
 
+Some things worth pointing out here are: Julia does not actually allocate the space for an empty ndarray whereas Owl and Numpy do. For operations like `x + y`, `x * y`, `x + y`, and etc., all three libraries (Owl, Numpy, and Julia) call the underlying BLAS/LAPACK functions, however you can still notice their performance difference. For `map` operation, Julia performs much better than Numpy because of its highly optimised vectorisation operation.
+
 
 ## Caveats & Further Investigation
+
+Before we conclude, I need to emphasise some caveats. Owl appeared to be the fastest in the aforementioned evaluation. It does not necessarily mean that Owl is always the fastest. E.g., if I replace the function `f` in `map x` test with `f x = (sin x) ** 2.`, then Julia is even faster than Owl. The reason is that the power function in Julia seems much faster than that in OCaml. So, be careful about the math function you plug in `map`, their performance may be quite different in different languages even though their appear to be equivalent. 
+
+Vectorisation can help a lot in improving the performance, and Julia is well-known for its optimisation on vectorisation. However, there are also a lot of cases you probably need to iterate the elements one by one especially whenever side-effects (or global variables) get involved. In all cases, Owl is really fast in iterating all the elements thanks to many optimisation done in OCaml.
+
+However, 
+
+In general, Owl has performed very well and the future seems promising at the moment. Especially, considering the active development of multicore OCaml and the widely use of GPU, I believe Owl can be further optimised to achieve better performance.
 
