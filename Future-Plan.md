@@ -2,12 +2,12 @@
 
 Owl aims to be a general OCaml numerical library for scientific computing. The library focuses on the following perspective:
 
-* Dense matrix operations             (95% completed)
-* Sparse matrix operations            (90% completed)
+* Dense matrix operations             (99% completed)
+* Sparse matrix operations            (99% completed)
 * Advanced mathematical functions     (90% completed)
 * Advanced statistical functions      (70% completed)
-* Linear algebra                      (30% completed)
-* Regression functions                (30% completed)
+* Linear algebra                      (40% completed)
+* Regression functions                (40% completed)
 * Machine learning                    (10% completed)
 * Basic Plotting functions            (75% completed)
 
