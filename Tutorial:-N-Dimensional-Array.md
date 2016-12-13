@@ -145,7 +145,7 @@ Dense.Ndarray.map ~axis:[|Some 0; None; None|] (fun a -> a +. 1.) x;;
 
 There are more functions to help you to iterate elements and slices in a ndarray: `iteri`, `iter`, `mapi`, `map`, `filteri`, `filter`, `foldi`, `fold`, `iteri_slice`, `iter_slice`, `iter2i`, `iter2`. Please refer to the documentation for their details.
 
-One thing to emphasise is that - when you iterate elements, *do NOT ever modify the index passed in directly!* Instead, please make a copy of the passed in index, then modify the copy if necessary. 
+One thing to emphasise is that - when you iterate elements, **do NOT ever modify the index passed in directly!** Instead, please make a copy of the passed in index, then modify the copy if necessary. 
 
 
 ## Basic Maths Functions
