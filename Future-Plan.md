@@ -17,6 +17,8 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 
 There is a list of things (either well-defined or not) in my mind to push the project forward. Bold font marks the task I am currently working on.
 
+* **Support Float32, Float64, Complex32, Complex64 in Matrix.**
+* **Provide a pure OCaml implementation of Sparse Matrix module.**
 * **Support N-dimensional view.**
 * **Support sparse N-dimensional array.**
 * Add hypothesis tests in Stats module.
