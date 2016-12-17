@@ -21,7 +21,7 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 * **Provide a pure OCaml implementation of Sparse Matrix module.**
 * **Support N-dimensional view.**
 * **Support sparse N-dimensional array.**
-* ** Add uniform error handling, e.g., check the matrix shape. **
+* **Add uniform error handling, e.g., check the matrix shape.**
 * Add hypothesis tests in Stats module.
 * A Core module for matrix without dependency on GSL.
 * Serialise matrices to standard formats such as HDF5.
