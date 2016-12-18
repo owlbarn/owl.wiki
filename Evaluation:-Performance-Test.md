@@ -38,7 +38,7 @@ The table below presents the evaluation results, i.e., the average time needed t
 
 Some things worth pointing out here are: Julia does not actually allocate the space for an empty ndarray whereas Owl and Numpy do. For operations like `x + y`, `x * y`, `x + y`, and etc., all three libraries (Owl, Numpy, and Julia) call the underlying BLAS/LAPACK functions, however you can still notice their performance difference. 
 
-For `map` operation, it is essentially implemented using `for` loops in Python. Julia performs much better than Numpy in the `map` evaluation because of its highly optimised vectorisation operation. Even though a more efficient solution in Python is calling vectorised `sin(x)` directly, the point here is when you have to plug in your own function in `map` which may not be provided as vectorised function, Python can be very slow.
+For `map` operation, it is essentially implemented using `for` loops in Python. Julia performs much better than Numpy in the `map` evaluation because of its highly optimised vectorisation operation. Even though a more efficient Python solution is to call vectorised `sin(x)` in Numpy directly, the point here is when you have to plug in your own function in `map` which may not be provided as a vectorised function, Python can be very very slow.
 
 
 ## Caveats & Further Investigation
