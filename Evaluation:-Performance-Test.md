@@ -1,6 +1,6 @@
 Performance is the key in many numerical applications, so I did one initial evaluation of Owl today. Frankly, I have been very busy in building up the whole system without spending too much time in optimising its performance, hence I was not sure how well Owl can perform. However, the initial results seem very promising. This definitely encourages me to keep developing Owl and further optimise its overall performance in the future.
 
-In the evaluation, I focus on the performance of several operations on n-dimensional arrays. I used this version of [Owl](https://github.com/ryanrhymes/owl/tree/1bb18a1012a932c54735e419dbcd58ee2dbcacc2), and compare to Numpy (version 1.8.0rcl) and Julia (version 0.5.0). The evaluation is done on my MacBook Air (1.6GHz Intel Core i5, 8GB memory). **Last, note that the evaluation is performed on 2016.12.13.**
+In the evaluation, I focus on the performance of several operations on n-dimensional arrays. I used this version of [[Owl]](https://github.com/ryanrhymes/owl/tree/1bb18a1012a932c54735e419dbcd58ee2dbcacc2), and compare to Numpy (version 1.8.0rcl) and Julia (version 0.5.0). The evaluation is done on my MacBook Air (1.6GHz Intel Core i5, 8GB memory). **Last, note that the evaluation is performed on 2016.12.13.**
 
 
 ## Evaluated Operations
