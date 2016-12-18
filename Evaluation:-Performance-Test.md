@@ -13,6 +13,7 @@ I evaluate eight operations with the detailed information listed as below. Each 
 * `x * y` : multiply two ndarrays element-wise.
 * `x + 2` : add the constant 2 to all the elements in a ndarray.
 * `abs x` : calculate the absolute value of each element in a ndarray.
+* `x < y` : check whether `x` is smaller than `y` element-wise.
 * `map x` : apply a user-defined `f` function to each element and save the result in a new ndarray. In our case, `f(x) = sin(x) + 1`.
 * `iter x` : iterate each element in a ndarray and perform some operations. Herein, we only check if the element is positive or negative.
 
@@ -30,13 +31,14 @@ The table below presents the evaluation results, i.e., the average time needed t
 | x + y      | 0.5402            | 0.5698            | 0.7514         |
 | x * y      | 0.5330            | 0.5963            | 0.8649         |
 | x + 2      | 0.4791            | 0.5246            | 0.6299         |
+| x < y      | 0.1529            | 0.2209            | 0.6248         |
 | abs x      | 0.4956            | 0.5186            | 0.5932         |
 | map x      | 2.2181            | 51.4562           | 2.2582         |
 | iter x     | 0.4429            | 37.6902           | 6.4385         |
 
 Some things worth pointing out here are: Julia does not actually allocate the space for an empty ndarray whereas Owl and Numpy do. For operations like `x + y`, `x * y`, `x + y`, and etc., all three libraries (Owl, Numpy, and Julia) call the underlying BLAS/LAPACK functions, however you can still notice their performance difference. 
 
-For `map` operation, it is essentially implemented using `for` loops in Python. Julia performs much better than Numpy in the `map` evaluation because of its highly optimised vectorisation operation.
+For `map` operation, it is essentially implemented using `for` loops in Python. Julia performs much better than Numpy in the `map` evaluation because of its highly optimised vectorisation operation. Even though a more efficient solution in Python is calling vectorised `sin(x)` directly, the point here is when you have to plug in your own function in `map` which may not be provided as vectorised function, Python can be very slow.
 
 
 ## Caveats & Further Investigation
