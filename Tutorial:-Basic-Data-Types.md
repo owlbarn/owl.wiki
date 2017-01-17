@@ -27,8 +27,8 @@ Herein, we use creation fucntion `zeros` as an example. With `zeros` function, a
 The following examples are for dense ndarrays.
 
 ```ocaml
-Dense.Ndarray.zeros float32 [|5;5|];;    (* single precision float ndarray *)
-Dense.Ndarray.zeros float64 [|5;5|];;    (* double precision float ndarray *)
+Dense.Ndarray.zeros float32 [|5;5|];;    (* single precision real ndarray *)
+Dense.Ndarray.zeros float64 [|5;5|];;    (* double precision real ndarray *)
 Dense.Ndarray.zeros complex32 [|5;5|];;  (* single precision complex ndarray *)
 Dense.Ndarray.zeros complex64 [|5;5|];;  (* double precision complex ndarray *)
 ```
@@ -36,8 +36,8 @@ Dense.Ndarray.zeros complex64 [|5;5|];;  (* double precision complex ndarray *)
 The following examples are for dense matrices.
 
 ```ocaml
-Dense.Matrix.zeros float32 5 5;;     (* single precision float matrix *)
-Dense.Matrix.zeros float64 5 5;;     (* double precision float matrix *)
+Dense.Matrix.zeros float32 5 5;;     (* single precision real matrix *)
+Dense.Matrix.zeros float64 5 5;;     (* double precision real matrix *)
 Dense.Matrix.zeros complex32 5 5;;   (* single precision complex matrix *)
 Dense.Matrix.zeros complex64 5 5;;   (* double precision complex matrix *)
 ```
@@ -45,8 +45,8 @@ Dense.Matrix.zeros complex64 5 5;;   (* double precision complex matrix *)
 The following examples are for sparse ndarrays.
 
 ```ocaml
-Sparse.Ndarray.zeros float32 [|5;5|];;    (* single precision float ndarray *)
-Sparse.Ndarray.zeros float64 [|5;5|];;    (* double precision float ndarray *)
+Sparse.Ndarray.zeros float32 [|5;5|];;    (* single precision real ndarray *)
+Sparse.Ndarray.zeros float64 [|5;5|];;    (* double precision real ndarray *)
 Sparse.Ndarray.zeros complex32 [|5;5|];;  (* single precision complex ndarray *)
 Sparse.Ndarray.zeros complex64 [|5;5|];;  (* double precision complex ndarray *)
 ```
@@ -54,8 +54,8 @@ Sparse.Ndarray.zeros complex64 [|5;5|];;  (* double precision complex ndarray *)
 The following examples are for sparse matrices.
 
 ```ocaml
-Sparse.Matrix.zeros float32 5 5;;     (* single precision float matrix *)
-Sparse.Matrix.zeros float64 5 5;;     (* double precision float matrix *)
+Sparse.Matrix.zeros float32 5 5;;     (* single precision real matrix *)
+Sparse.Matrix.zeros float64 5 5;;     (* double precision real matrix *)
 Sparse.Matrix.zeros complex32 5 5;;   (* single precision complex matrix *)
 Sparse.Matrix.zeros complex64 5 5;;   (* double precision complex matrix *)
 ```
@@ -76,6 +76,12 @@ let x = Dense.Matrix.eye complex64 5 in Dense.Matrix.sum x;;
 As we can see, no matter what kind of numbers are held in an identity matrix, we always pass it to `Dense.Matrix.sum` functions. Similarly, we can do the something for other modules (`Dense.Ndarray`, `Sparse.Matrix`, and etc.) and other functions (`add`, `mul`, `neg`, and etc.).
 
 
-## Shortcut to Double Precisio
+## Shortcut to Double Precision
 
-However, always passing type information into creation function may turn out to be a pain for some people. In reality, we often work with double precision numbers nowadays.
+However, always passing type information into creation function may turn out to be a pain for some people. In reality, we often work with double precision numbers on most platforms nowadays. Therefore, Owl provides some shortcuts to double precision matrices: `Dense.Real` is equivalent to double precision real `Dense.Matrix`; `Dense.Complex` is equivalent to double precision complex `Dense.Matrix`. Similarly, for sparse matrices, `Sparse.Real` is equivalent to double precision real `Sparse.Matrix`; `Sparse.Complex` is equivalent to double precision complex `Sparse.Matrix`.
+
+With these shortcut modules, you are no longer required to pass in type information. Here are some examples as below.
+
+```ocaml
+...
+```
