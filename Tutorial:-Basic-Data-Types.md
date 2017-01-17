@@ -2,6 +2,15 @@ Array and Matrix are the building block of Owl library. Obviously, matrix is a s
 
 For both n-dimensional array and matrix, Owl supports: both dense and sparse data structures; both single and double precisions; both real and complex number. Therefore, there are 16 basic data types which we will introduce in this short tutorial.
 
+In the following examples, I suppose you already loaded `Owl` library with `#require "owl"`, and opened `Owl` module with `open Owl` in `utop`. If you don't have `Owl` installed locally, you can still try the examples by pulling a ready-made docker images of the latest `Owl` with the following commands.
+
+```bash
+docker pull ryanrhymes/owl
+docker run -t -i ryanrhymes/owl
+```
+
+OK, let's start.
+
 
 ## Module Structure
 
