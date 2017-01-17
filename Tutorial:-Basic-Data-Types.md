@@ -59,3 +59,23 @@ Sparse.Matrix.zeros float64 5 5;;     (* double precision float matrix *)
 Sparse.Matrix.zeros complex32 5 5;;   (* single precision complex matrix *)
 Sparse.Matrix.zeros complex64 5 5;;   (* double precision complex matrix *)
 ```
+
+## Polymorphic Functions
+
+Even through you can create four different types of data structure with one module (using different precision and number types), it does not mean you need different functions to process them in Owl. Polymorphism is achieved by pattern matching and GADT.
+
+Herein I use the `sum` function in `Dense.Matrix` module as an example. `sum` function returns the summation of all the elements in a matrix.
+
+```ocaml
+let x = Dense.Matrix.eye float32 5 in Dense.Matrix.sum x;;
+let x = Dense.Matrix.eye float64 5 in Dense.Matrix.sum x;;
+let x = Dense.Matrix.eye complex32 5 in Dense.Matrix.sum x;;
+let x = Dense.Matrix.eye complex64 5 in Dense.Matrix.sum x;;
+```
+
+As we can see, no matter what kind of numbers are held in an identity matrix, we always pass it to `Dense.Matrix.sum` functions. Similarly, we can do the something for other modules (`Dense.Ndarray`, `Sparse.Matrix`, and etc.) and other functions (`add`, `mul`, `neg`, and etc.).
+
+
+## Shortcut to Double Precisio
+
+However, always passing type information into creation function may turn out to be a pain for some people. In reality, we often work with double precision numbers nowadays.
