@@ -87,7 +87,12 @@ As we can see, no matter what kind of numbers are held in an identity matrix, we
 
 ## Shortcuts to Double Precision
 
-However, always passing type information into creation function may turn out to be a pain for some people. In reality, we often work with double precision numbers on most platforms nowadays. Therefore, Owl provides some shortcuts to double precision matrices: `Dense.Real` is equivalent to double precision real `Dense.Matrix`; `Dense.Complex` is equivalent to double precision complex `Dense.Matrix`. Similarly, for sparse matrices, `Sparse.Real` is equivalent to double precision real `Sparse.Matrix`; `Sparse.Complex` is equivalent to double precision complex `Sparse.Matrix`.
+However, always passing type information into creation function may turn out to be a pain for some people. In reality, we often work with double precision numbers on most platforms nowadays. Therefore, Owl provides some shortcuts to double precision matrices:
+
+* `Dense.Real` is equivalent to double precision real `Dense.Matrix`;
+* `Dense.Complex` is equivalent to double precision complex `Dense.Matrix`;
+* `Sparse.Real` is equivalent to double precision real `Sparse.Matrix`;
+* `Sparse.Complex` is equivalent to double precision complex `Sparse.Matrix`.
 
 With these shortcut modules, you are no longer required to pass in type information (e.g., in creation functions). Here are some examples as below.
 
