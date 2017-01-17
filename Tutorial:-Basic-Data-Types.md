@@ -80,8 +80,34 @@ As we can see, no matter what kind of numbers are held in an identity matrix, we
 
 However, always passing type information into creation function may turn out to be a pain for some people. In reality, we often work with double precision numbers on most platforms nowadays. Therefore, Owl provides some shortcuts to double precision matrices: `Dense.Real` is equivalent to double precision real `Dense.Matrix`; `Dense.Complex` is equivalent to double precision complex `Dense.Matrix`. Similarly, for sparse matrices, `Sparse.Real` is equivalent to double precision real `Sparse.Matrix`; `Sparse.Complex` is equivalent to double precision complex `Sparse.Matrix`.
 
-With these shortcut modules, you are no longer required to pass in type information. Here are some examples as below.
+With these shortcut modules, you are no longer required to pass in type information (e.g., in creation functions). Here are some examples as below.
 
 ```ocaml
+Dense.Real.zeros 5 5;;      (* same as Dense.Matrix.zeros Float64 5 5 *)
+Dense.Complex.zeros 5 5;;   (* same as Dense.Matrix.zeros Complex64 5 5 *)
+Sparse.Real.eye 5;;         (* same as Sparse.Matrix.eye Float64 5 5 *)
+Sparse.Complex.eye 5;;      (* same as Sparse.Matrix.eye Complex64 5 5 *)
 ...
 ```
+
+More examples besides creation functions are as follows.
+
+```ocaml
+Dense.Real.load "data.mat";;   (* same as Dense.Matrix.load "data.mat" *)
+Dense.Real.of_arrays 5 5 x;;   (* same as Dense.Matrix.of_arrays Float64 5 5 x *)
+Dense.Real.linspace 0. 9. 10;; (* same as Dense.Matrix.linspace Float64 0. 9. 10 *)
+...
+```
+
+In general, it is recommended to use these shortcut modules to operate matrices unless you really want to control the precision by yourself. To know more about the functions provided in each module, please read the corresponding interface file.
+
+* `Dense.Ndarray`          [owl_dense_ndarray](https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_ndarray.mli)
+* `Dense.Matrix`           [owl_dense_matrix](https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_matrix.mli)
+* `Dense.Real`             [owl_dense_real](https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_real.mli)
+* `Dense.Complex`          [owl_dense_complex](https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_complex.mli)
+* `Sparse.Ndarray`         [owl_sparse_ndarray](https://github.com/ryanrhymes/owl/blob/master/lib/owl_sparse_ndarray.mli)
+* `Sparse.Matrix`          [owl_sparse_matrix](https://github.com/ryanrhymes/owl/blob/master/lib/owl_sparse_matrix.mli)
+* `Sparse.Real`            [owl_sparse_real](https://github.com/ryanrhymes/owl/blob/master/lib/owl_sparse_real.mli)
+* `Sparse.Complex`         [owl_sparse_complex](https://github.com/ryanrhymes/owl/blob/master/lib/owl_sparse_complex.mli)
+
+Enjoy Owl! Happy hacking!
