@@ -6,7 +6,7 @@ There is a series of tutorials to help you in getting familiar with Owl.
 
 * [Tutorial 2: N-dimensional Array](https://github.com/ryanrhymes/owl/wiki/Tutorial:-N-Dimensional-Array)
 
-* [Tutorial 3: Matrix Manipulation](https://github.com/ryanrhymes/owl/wiki/Manipulate-Matrices-in-Owl)
+* [Tutorial 3: Matrix Manipulation](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Matrix-Manipulation)
 
 * [Tutorial 4: How to Plot in Owl?](https://github.com/ryanrhymes/owl/wiki/Tutorial:-How-to-Plot-in-Owl%3F)
 
