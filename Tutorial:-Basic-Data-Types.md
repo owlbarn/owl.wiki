@@ -113,7 +113,12 @@ Dense.Real.linspace 0. 9. 10;; (* same as Dense.Matrix.linspace Float64 0. 9. 10
 ...
 ```
 
-In general, it is recommended to use these shortcut modules to operate matrices unless you really want to control the precision by yourself. To know more about the functions provided in each module, please read the corresponding interface file.
+In general, it is recommended to use these shortcut modules to operate matrices unless you really want to control the precision by yourself. 
+
+
+# More in Documents
+
+To know more about the functions provided in each module, please read the corresponding interface file.
 
 * `Dense.Ndarray`: [owl_dense_ndarray](https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_ndarray.mli)
 * `Dense.Matrix`: [owl_dense_matrix](https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_matrix.mli)
