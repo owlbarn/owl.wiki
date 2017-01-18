@@ -85,7 +85,7 @@ let x = Dense.Matrix.eye complex64 5 in Dense.Matrix.sum x;;
 As we can see, no matter what kind of numbers are held in an identity matrix, we always pass it to `Dense.Matrix.sum` functions. Similarly, we can do the same thing for other modules (`Dense.Ndarray`, `Sparse.Matrix`, and etc.) and other functions (`add`, `mul`, `neg`, and etc.).
 
 
-## Shortcuts to Double Precision
+## Shortcuts to Double Precision Matrix
 
 However, always passing type information into creation function may turn out to be a pain for some people. In reality, we often work with double precision numbers on most platforms nowadays. Therefore, Owl provides some shortcuts to double precision matrices:
 
