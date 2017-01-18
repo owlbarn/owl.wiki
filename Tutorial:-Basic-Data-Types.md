@@ -116,7 +116,7 @@ Dense.Real.linspace 0. 9. 10;; (* same as Dense.Matrix.linspace Float64 0. 9. 10
 In general, it is recommended to use these shortcut modules to operate matrices unless you really want to control the precision by yourself. 
 
 
-# More in Documents
+## More in Documents
 
 To know more about the functions provided in each module, please read the corresponding interface file.
 
