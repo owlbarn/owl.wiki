@@ -10,6 +10,8 @@ There is a series of tutorials to help you in getting familiar with Owl.
 
 * [Tutorial 4: How to Plot in Owl?](https://github.com/ryanrhymes/owl/wiki/Tutorial:-How-to-Plot-in-Owl%3F)
 
+* [Tutorial 5: Metric Systems](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Metric-Systems)
+
 You can find the roadmap and future plan of Owl as below.
 
 [Future Plan](https://github.com/ryanrhymes/owl/wiki/Future-Plan)
