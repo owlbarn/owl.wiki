@@ -20,7 +20,9 @@ All the metrics defined in these four systems can be found in the interface file
 
 In general, SI is much newer and recommended to use. International System of Units (French: Système international d'unités, SI), historically also called the MKSA system of units for metre–kilogram–second–ampere. The SI system of units extends the MKS system and has 7 base units, by expressing any measurement of physical quantities using fundamental units of Length, Mass, Time, Electric Current, Thermodynamic Temperature, Amount of substance and Luminous Intensity, which are Metre, Kilogram, Second, Ampere, Kelvin, Mole and Candela respectively.
 
-Here is a nice [one-page poster](http://www.npl.co.uk/upload/pdf/units-of-measurement-poster.pdf) to summarise what have talked about.
+Here is a nice [one-page poster](http://www.npl.co.uk/upload/pdf/units-of-measurement-poster.pdf) to summarise what have talked about SI.
+
+[[image/metric_001.png]](http://www.npl.co.uk/upload/pdf/units-of-measurement-poster.pdf)
 
 
 ## SI Prefix
