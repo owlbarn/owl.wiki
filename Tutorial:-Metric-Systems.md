@@ -1,4 +1,4 @@
-In many scientific computing problems, numbers are not abstract but reflects the realistic meanings. In other words, these numbers only make sense on top of a well-defined metric system.
+In many scientific computing problems, numbers are not abstract but reflect the realistic meanings. In other words, these numbers only make sense on top of a well-defined metric system.
 
 ## What Is A Metric System
 
