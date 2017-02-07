@@ -17,11 +17,9 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 
 There is a list of things (either well-defined or not) in my mind to push the project forward. Bold font marks the task I am currently working on.
 
-* Create project page for owl on github.
-* **Support Float32, Float64, Complex32, Complex64 in Matrix.**
+* **Implement algorithmic differentiation, forward mode.**
 * **Provide a pure OCaml implementation of Sparse Matrix module.**
 * **Support N-dimensional view.**
-* **Support sparse N-dimensional array.**
 * **Add uniform error handling, e.g., check the matrix shape.**
 * Add hypothesis tests in Stats module.
 * A Core module for matrix without dependency on GSL.
@@ -46,6 +44,9 @@ There is a list of things (either well-defined or not) in my mind to push the pr
 
 ## What have been DONE?
 
+* ~~Support Float32, Float64, Complex32, Complex64 in Matrix.~~
+* ~~Support sparse N-dimensional array.~~
+* ~~Create project page for owl on github.~~
 * ~~Improve the documentation and write a series of tutorials (posts) for Owl.~~
 * ~~Dense N-dimensional array (Ndarray).~~
 * ~~Add FFT functions.~~
