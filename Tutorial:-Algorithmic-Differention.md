@@ -1,0 +1,26 @@
+Algorithmic differentiation is also known as automatic differentiation. 
+
+```ocaml
+let f0 x = Maths.(tanh x.(0));;
+let f1 = derivative f0;;
+let f2 = derivative f1;;
+let f3 = derivative f2;;
+let f4 = derivative f3;;
+let f5 = derivative f4;;
+let f6 = derivative f5;;
+let x = Dense.Real.linspace (-7.) 7. 200;;
+let x0 = mat_to_t_array x;;
+let y0 = Array.map f0 x0 |> t_array_to_mat;;
+let y1 = Array.map f1 x0 |> t_array_to_mat;;
+let y2 = Array.map f2 x0 |> t_array_to_mat;;
+let y3 = Array.map f3 x0 |> t_array_to_mat;;
+let y4 = Array.map f4 x0 |> t_array_to_mat;;
+let y5 = Array.map f5 x0 |> t_array_to_mat;;
+let y6 = Array.map f6 x0 |> t_array_to_mat;;
+let h = Plot.create "" in
+Plot.plot ~h x y1;
+Plot.plot ~h x y2;
+Plot.plot ~h x y3;
+Plot.plot ~h x y4;
+Plot.output h;;
+```
