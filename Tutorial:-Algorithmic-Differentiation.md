@@ -39,7 +39,7 @@ Plot.plot ~h x y4;
 Plot.output h;;
 ```
 
-The generated figure looks like this.
+Start your `utop`, then load and open `Owl` library. Copy and past the code above, the generated figure will look like this.
 
 [[image/plot_021.png]]
 
