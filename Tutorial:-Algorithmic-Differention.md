@@ -29,6 +29,8 @@ let y4 = Array.map f4 x0 |> t_array_to_mat;;
 let y5 = Array.map f5 x0 |> t_array_to_mat;;
 let y6 = Array.map f6 x0 |> t_array_to_mat;;
 let h = Plot.create "" in
+Plot.set_foreground_color h 0 0 0;
+Plot.set_background_color h 255 255 255;
 Plot.plot ~h x y0;
 Plot.plot ~h x y1;
 Plot.plot ~h x y2;
