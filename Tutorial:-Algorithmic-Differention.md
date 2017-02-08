@@ -1,6 +1,17 @@
 Algorithmic differentiation is also known as automatic differentiation. 
 
 ```ocaml
+open Algodiff.Forward
+
+let mat_to_t_array x = 
+  Dense.Real.to_array x |> Array.map (fun a -> [|Float a|])
+;;
+
+let t_array_to_mat x =
+  let y = Array.map (function Float a -> a) x in
+  Dense.Real.of_array y 1 (Array.length y)
+;;
+
 let f0 x = Maths.(tanh x.(0));;
 let f1 = derivative f0;;
 let f2 = derivative f1;;
@@ -18,6 +29,7 @@ let y4 = Array.map f4 x0 |> t_array_to_mat;;
 let y5 = Array.map f5 x0 |> t_array_to_mat;;
 let y6 = Array.map f6 x0 |> t_array_to_mat;;
 let h = Plot.create "" in
+Plot.plot ~h x y0;
 Plot.plot ~h x y1;
 Plot.plot ~h x y2;
 Plot.plot ~h x y3;
