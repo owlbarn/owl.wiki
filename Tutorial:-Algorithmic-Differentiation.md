@@ -26,8 +26,6 @@ let y1 = Array.map f1 x0 |> t_array_to_mat;;
 let y2 = Array.map f2 x0 |> t_array_to_mat;;
 let y3 = Array.map f3 x0 |> t_array_to_mat;;
 let y4 = Array.map f4 x0 |> t_array_to_mat;;
-let y5 = Array.map f5 x0 |> t_array_to_mat;;
-let y6 = Array.map f6 x0 |> t_array_to_mat;;
 let h = Plot.create "plot_021.png" in
 Plot.set_foreground_color h 0 0 0;
 Plot.set_background_color h 255 255 255;
