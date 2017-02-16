@@ -79,4 +79,4 @@ Plot.plot ~h x y6;
 Plot.output h;;
 ```
 
-Caveat: AD is a quite experimental feature at the moment. I will keep working on this in the following weeks.
+Caveat: AD is a quite experimental feature at the moment. I will keep working on this in the following weeks/months.
