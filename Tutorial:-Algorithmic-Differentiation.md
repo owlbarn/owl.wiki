@@ -3,29 +3,23 @@ Algorithmic differentiation is also known as automatic differentiation. It is a 
 Currently I have implemented the prototype of forward mode. E.g., the following code first defines a function `f0`, then calculates from the first to the fourth derivative by calling `Algodiff.Forward.derivative` function.
 
 ```ocaml
-open Algodiff.Forward
+open Algodiff.AD;;
 
-let mat_to_t_array x =
-  Dense.Real.to_array x |> Array.map (fun a -> [|Float a|])
-;;
+let box = function x -> Float x;;
+let unbox = function Float x -> x;;
+let map f x = Dense.Real.map (fun a -> a |> box |> f |> unbox) x;;
 
-let t_array_to_mat x =
-  let y = Array.map (function Float a -> a) x in
-  Dense.Real.of_array y 1 (Array.length y)
-;;
-
-let f0 x = Maths.(tanh x.(0));;
-let f1 = derivative f0;;
-let f2 = derivative f1;;
-let f3 = derivative f2;;
-let f4 = derivative f3;;
+let f0 x = Maths.(tanh x);;
+let f1 = diff f0;;
+let f2 = diff f1;;
+let f3 = diff f2;;
+let f4 = diff f3;;
 let x = Dense.Real.linspace (-4.) 4. 200;;
-let x0 = mat_to_t_array x;;
-let y0 = Array.map f0 x0 |> t_array_to_mat;;
-let y1 = Array.map f1 x0 |> t_array_to_mat;;
-let y2 = Array.map f2 x0 |> t_array_to_mat;;
-let y3 = Array.map f3 x0 |> t_array_to_mat;;
-let y4 = Array.map f4 x0 |> t_array_to_mat;;
+let y0 = map f0 x;;
+let y1 = map f1 x;;
+let y2 = map f2 x;;
+let y3 = map f3 x;;
+let y4 = map f4 x;;
 let h = Plot.create "plot_021.png" in
 Plot.set_foreground_color h 0 0 0;
 Plot.set_background_color h 255 255 255;
