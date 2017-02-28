@@ -5,10 +5,12 @@ Currently I have implemented the prototype of both forward and backward mode. E.
 ```ocaml
 open Algodiff.AD;;
 
+(* some helper functions *)
 let box = function x -> Float x;;
 let unbox = function Float x -> x;;
 let map f x = Dense.Real.map (fun a -> a |> box |> f |> unbox) x;;
 
+(* calculate derivatives of f0 *)
 let f0 x = Maths.(tanh x);;
 let f1 = diff f0;;
 let f2 = diff f1;;
@@ -20,6 +22,8 @@ let y1 = map f1 x;;
 let y2 = map f2 x;;
 let y3 = map f3 x;;
 let y4 = map f4 x;;
+
+(* plot the values of all functions *)
 let h = Plot.create "plot_021.png" in
 Plot.set_foreground_color h 0 0 0;
 Plot.set_background_color h 255 255 255;
