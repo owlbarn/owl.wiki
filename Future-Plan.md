@@ -17,6 +17,8 @@ As you can see, Owl is still in its infancy phase. I appreciate any comments and
 
 There is a list of things (either well-defined or not) in my mind to push the project forward. Bold font marks the task I am currently working on.
 
+* **Unify all the mathematical operators (long term, need to wait for MI).**
+* **Unify the indexing and slicing operator (long term, need to wait for 4.06).**.
 * **Implement algorithmic differentiation, forward mode.**
 * **Provide a pure OCaml implementation of Sparse Matrix module.**
 * **Support N-dimensional view.**
