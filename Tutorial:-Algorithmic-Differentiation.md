@@ -6,8 +6,8 @@ Currently I have implemented the prototype of both forward and backward mode. E.
 open Algodiff.AD;;
 
 (* some helper functions *)
-let box = function x -> Float x;;
-let unbox = function Float x -> x;;
+let box = function x -> F x;;
+let unbox = function F x -> x;;
 let map f x = Dense.Real.map (fun a -> a |> box |> f |> unbox) x;;
 
 (* calculate derivatives of f0 *)
@@ -47,7 +47,7 @@ If you replace `f0` in the previous example with the following definition, then 
 ```ocaml
 let f0 x = Maths.(
   let y = exp (neg x) in
-  (Float 1. - y) / (Float 1. + y)
+  (F 1. - y) / (F 1. + y)
 );;
 ```
 
