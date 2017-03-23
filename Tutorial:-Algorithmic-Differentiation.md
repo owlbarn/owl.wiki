@@ -5,10 +5,7 @@ Currently I have implemented the prototype of both forward and backward mode. E.
 ```ocaml
 open Algodiff.AD;;
 
-(* some helper functions *)
-let box = function x -> F x;;
-let unbox = function F x -> x;;
-let map f x = Dense.Real.map (fun a -> a |> box |> f |> unbox) x;;
+let map f x = Vec.map (fun a -> a |> pack_flt |> f |> unpack_flt) x;;
 
 (* calculate derivatives of f0 *)
 let f0 x = Maths.(tanh x);;
@@ -16,7 +13,7 @@ let f1 = diff f0;;
 let f2 = diff f1;;
 let f3 = diff f2;;
 let f4 = diff f3;;
-let x = Dense.Real.linspace (-4.) 4. 200;;
+let x = Vec.linspace (-4.) 4. 200;;
 let y0 = map f0 x;;
 let y1 = map f1 x;;
 let y2 = map f2 x;;
