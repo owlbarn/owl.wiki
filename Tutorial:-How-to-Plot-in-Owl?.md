@@ -392,8 +392,8 @@ First, let's look at `mesh` and `surf` functions.
 
 ```ocaml
 let x, y = Mat.meshgrid (-2.5) 2.5 (-2.5) 2.5 100 100 in
-let z0 = Mat.(Maths.sin @@ ((x **@ 2.) +@ (y **@ 2.))) in
-let z1 = Mat.(Maths.cos @@ ((x **@ 2.) +@ (y **@ 2.))) in
+let z0 = Mat.(sin ((x **@ 2.) +@ (y **@ 2.))) in
+let z1 = Mat.(cos ((x **@ 2.) +@ (y **@ 2.))) in
 let h = Plot.create ~m:2 ~n:2 "" in
 let _ = Plot.subplot h 0 0 in
 let _ = Plot.surf ~h x y z0 in
