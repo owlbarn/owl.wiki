@@ -62,30 +62,30 @@ let f p i = match i with
   | 0 -> Stats.Rnd.gaussian ~sigma:0.5 () +. p.(1)
   | _ -> Stats.Rnd.gaussian ~sigma:0.1 () *. p.(0)
 in
-let y = Stats.gibbs_sampling f [|0.1;0.1|] 5_000 |> Dense.Real.of_arrays in
+let y = Stats.gibbs_sampling f [|0.1;0.1|] 5_000 |> Mat.of_arrays in
 let h = Plot.create ~m:2 ~n:2 "" in
 let _ = Plot.set_background_color h 255 255 255 in
 (* focus on the subplot at 0,0 *)
 let _ = Plot.subplot h 0 0 in
 let _ = Plot.set_title h "Bivariate model" in
-let _ = Plot.scatter ~h (Dense.Real.col y 0) (Dense.Real.col y 1) in
+let _ = Plot.scatter ~h (Mat.col y 0) (Mat.col y 1) in
 (* focus on the subplot at 0,1 *)
 let _ = Plot.subplot h 0 1 in
 let _ = Plot.set_title h "Distribution of y" in
 let _ = Plot.set_xlabel h "y" in
 let _ = Plot.set_ylabel h "Frequency" in
-let _ = Plot.histogram ~h ~bin:50 (Dense.Real.col y 1) in
+let _ = Plot.histogram ~h ~bin:50 (Mat.col y 1) in
 (* focus on the subplot at 1,0 *)
 let _ = Plot.subplot h 1 0 in
 let _ = Plot.set_title h "Distribution of x" in
 let _ = Plot.set_ylabel h "Frequency" in
-let _ = Plot.histogram ~h ~bin:50 (Dense.Real.col y 0) in
+let _ = Plot.histogram ~h ~bin:50 (Mat.col y 0) in
 (* focus on the subplot at 1,1 *)
 let _ = Plot.subplot h 1 1 in
 let _ = Plot.set_foreground_color h 0 50 255 in
 let _ = Plot.set_title h "Sine function" in
 let _ = Plot.plot_fun ~h ~line_style:2 Maths.sin 0. 28. in
-let _ = Plot.autocorr ~h (Dense.Real.sequential 1 28) in
+let _ = Plot.autocorr ~h (Mat.sequential 1 28) in
 (* output your final plot *)
 Plot.output h;;
 ```
@@ -119,7 +119,7 @@ Here is another example which has both histogram and line plot in one figure.
 (* generate data *)
 let f p = Stats.Pdf.gaussian p.(0) 0.5 in
 let g x = Stats.Pdf.gaussian x 0.5 *. 4000. in
-let y = Stats.metropolis_hastings f [|0.1|] 100_000 |>  Dense.Real.of_arrays in
+let y = Stats.metropolis_hastings f [|0.1|] 100_000 |>  Mat.of_arrays in
 (* plot multiple data sets *)
 let h = Plot.create "" in
 let _ = Plot.set_background_color h 255 255 255 in
@@ -147,19 +147,19 @@ Despite of its messy looking, the following example shows how to use legend in O
 
 ```ocaml
 (* generate data *)
-let x = Dense.Real.(uniform 1 20 *$ 10.) in
-let y = Dense.Real.(uniform 1 20) in
-let z = Dense.Real.gaussian 1 20 in
+let x = Mat.(uniform 1 20 *$ 10.) in
+let y = Mat.(uniform 1 20) in
+let z = Mat.gaussian 1 20 in
 (* plot multiple data sets *)
 let h = Plot.create "" in
 let _ = Plot.plot_fun ~h ~line_style:1 ~color:(0,0,255) ~marker:"*" Maths.sin 1. 8. in
 let _ = Plot.plot_fun ~h ~line_style:2 ~color:(0,255,0) ~marker:"+"  Maths.cos 1. 8. in
 let _ = Plot.scatter ~h x y in
 let _ = Plot.stem ~h x z in
-let u = Dense.Real.(abs(gaussian 1 10 *$ 0.3)) in
+let u = Mat.(abs(gaussian 1 10 *$ 0.3)) in
 let _ = Plot.bar ~h ~color:(255,255,0) ~fill_pattern:3 u in
-let v = Dense.Real.(neg u *$ 0.3) in
-let u = Dense.Real.sequential 1 10 in
+let v = Mat.(neg u *$ 0.3) in
+let u = Mat.sequential 1 10 in
 let _ = Plot.area ~h ~color:(0,255,0) ~fill_pattern:4 u v in
 (* set up legend *)
 let _ = Plot.(legend_on h ~position:NorthEast [|"test 1"; "test 2"; "scatter"; "stem"; "bar"; "area"|]) in
@@ -218,9 +218,9 @@ In the following, I will use several examples to illustrate how to use the basic
 Line plot is the most basic function. You can specify the colour, marker, and line style in the function.
 
 ```ocaml
-let x = Dense.Real.linspace 0. 2. 100 in
-let y0 = Dense.Real.sigmoid x in
-let y1 = Dense.Real.(Maths.sin @@ x) in
+let x = Mat.linspace 0. 2. 100 in
+let y0 = Mat.sigmoid x in
+let y1 = Mat.(Maths.sin @@ x) in
 let h = Plot.create "" in
 let _ = Plot.plot ~h ~color:(255,0,0) ~line_style:1 ~marker:"#[0x2299]" ~marker_size:8. x y0 in
 let _ = Plot.plot ~h ~color:(0,255,0) ~line_style:2 ~marker:"#[0x0394]" ~marker_size:8. x y1 in
@@ -236,8 +236,8 @@ Plot.output h;;
 For scatter plot, the most important thing is the markers. You can check all the possible marker symbols on [this page](http://plplot.sourceforge.net/examples.php?demo=23), they can be passed in as a parameter to `Plot.scatter` function.
 
 ```ocaml
-let x = Dense.Real.uniform 1 30 in
-let y = Dense.Real.uniform 1 30 in
+let x = Mat.uniform 1 30 in
+let y = Mat.uniform 1 30 in
 let h = Plot.create ~m:3 ~n:3 "" in
 let _ = Plot.set_background_color h 255 255 255 in
 let _ = Plot.subplot h 0 0 in
@@ -269,8 +269,8 @@ Plot.output h;;
 Instead of drawing a straight line between two points, stairs plot first moves along the x-axis then y-axis while plotting the data. The following example is self-explained.
 
 ```ocaml
-let x = Dense.Real.linspace 0. 6.5 20 in
-let y = Dense.Real.(Maths.sin @@ x) in
+let x = Mat.linspace 0. 6.5 20 in
+let y = Mat.(Maths.sin @@ x) in
 let h = Plot.create ~m:1 ~n:2 "" in
 let _ = Plot.set_background_color h 255 255 255 in
 let _ = Plot.subplot h 0 0 in
@@ -292,8 +292,8 @@ Box plots here generally refer to histogram, bar chart, and Whisker plot. You al
 Here is the example for making both bar chart and Whisker box. Just note the input to `Plot.boxplot` is a row-based matrix, each row represents multiple measurements of one variable, which correspond one box in the plot.
 
 ```ocaml
-let y1 = Dense.Real.uniform 1 10 in
-let y2 = Dense.Real.uniform 10 100 in
+let y1 = Mat.uniform 1 10 in
+let y2 = Mat.uniform 10 100 in
 let h = Plot.create ~m:1 ~n:2 "" in
 let _ = Plot.subplot h 0 0 in
 let _ = Plot.bar ~h ~color:(0,153,51) ~fill_pattern:3 y1 in
@@ -310,8 +310,8 @@ Plot.output h;;
 Stem plot is simple, as the following code shows.
 
 ```ocaml
-let x = Dense.Real.linspace 0.5 2.5 25 in
-let y = Dense.Real.(Stats.Pdf.exponential 0.1 @@ x) in
+let x = Mat.linspace 0.5 2.5 25 in
+let y = Mat.(Stats.Pdf.exponential 0.1 @@ x) in
 let h = Plot.create ~m:1 ~n:2 "" in
 let _ = Plot.set_background_color h 255 255 255 in
 let _ = Plot.subplot h 0 0 in
@@ -327,9 +327,9 @@ Plot.output h;;
 Stem plot is often used to show the autocorrelation of a variable, therefore `Plot` module already includes `autocorr` for your convenience.
 
 ```ocaml
-let x = Dense.Real.linspace 0. 8. 30 in
-let y0 = Dense.Real.(Maths.sin @@ x) in
-let y1 = Dense.Real.uniform 1 30 in
+let x = Mat.linspace 0. 8. 30 in
+let y0 = Mat.(Maths.sin @@ x) in
+let y1 = Mat.uniform 1 30 in
 let h = Plot.create ~m:1 ~n:2 "" in
 let _ = Plot.subplot h 0 0 in
 let _ = Plot.set_title h "Sine" in
@@ -351,12 +351,12 @@ Area plot is similar to line plot but also fills the space between the line and 
 
 ```ocaml
 let h = Plot.create ~m:1 ~n:2 "" in
-let x = Dense.Real.linspace 0. 8. 100 in
-let y = Dense.Real.(Maths.atan @@ x) in
+let x = Mat.linspace 0. 8. 100 in
+let y = Mat.(Maths.atan @@ x) in
 let _ = Plot.subplot h 0 0 in
 let _ = Plot.area ~h ~fill_pattern:1 x y in
-let x = Dense.Real.linspace 0. (2. *. 3.1416) 100 in
-let y = Dense.Real.(Maths.sin @@ x) in
+let x = Mat.linspace 0. (2. *. 3.1416) 100 in
+let y = Mat.(Maths.sin @@ x) in
 let _ = Plot.subplot h 0 1 in
 let _ = Plot.area ~fill_pattern:2 ~h x y in
 Plot.output h;;
@@ -370,7 +370,7 @@ Plot.output h;;
 Given a series of measurements, you can easily plot the histogram and empirical cumulative distribution of the data.
 
 ```ocaml
-let x = Dense.Real.gaussian 200 1 in
+let x = Mat.gaussian 200 1 in
 let h = Plot.create ~m:1 ~n:2 "" in
 let _ = Plot.subplot h 0 0 in
 let _ = Plot.set_title h "histogram" in
@@ -391,9 +391,9 @@ There are four functions in `Plot` module related to 3D plot. They are `surf`, `
 First, let's look at `mesh` and `surf` functions.
 
 ```ocaml
-let x, y = Dense.Real.meshgrid (-2.5) 2.5 (-2.5) 2.5 100 100 in
-let z0 = Dense.Real.(Maths.sin @@ ((x **@ 2.) +@ (y **@ 2.))) in
-let z1 = Dense.Real.(Maths.cos @@ ((x **@ 2.) +@ (y **@ 2.))) in
+let x, y = Mat.meshgrid (-2.5) 2.5 (-2.5) 2.5 100 100 in
+let z0 = Mat.(Maths.sin @@ ((x **@ 2.) +@ (y **@ 2.))) in
+let z1 = Mat.(Maths.cos @@ ((x **@ 2.) +@ (y **@ 2.))) in
 let h = Plot.create ~m:2 ~n:2 "" in
 let _ = Plot.subplot h 0 0 in
 let _ = Plot.surf ~h x y z0 in
@@ -411,8 +411,8 @@ Plot.output h;;
 Here is another similar example with different data set.
 
 ```ocaml
-let x, y = Dense.Real.meshgrid (-3.) 3. (-3.) 3. 100 100 in
-let z = Dense.Real.(
+let x, y = Mat.meshgrid (-3.) 3. (-3.) 3. 100 100 in
+let z = Mat.(
   3. $* ((1. $- x) **@ 2.) *@ exp (neg (x **@ 2.) -@ ((y +$ 1.) **@ 2.)) -@
   (10. $* (x /$ 5. -@ (x **@ 3.) -@ (y **@ 5.)) *@ (exp (neg (x **@ 2.) -@ (y **@ 2.)))) -@
   ((1./.3.) $* exp (neg ((x +$ 1.) **@ 2.) -@ (y **@ 2.)))
@@ -434,8 +434,8 @@ Plot.output h;;
 Finally, let's look at how heatmap and contour look like.
 
 ```ocaml
-let x, y = Dense.Real.meshgrid (-3.) 3. (-3.) 3. 100 100 in
-let z = Dense.Real.(
+let x, y = Mat.meshgrid (-3.) 3. (-3.) 3. 100 100 in
+let z = Mat.(
   3. $* ((1. $- x) **@ 2.) *@ exp (neg (x **@ 2.) -@ ((y +$ 1.) **@ 2.)) -@
   (10. $* (x /$ 5. -@ (x **@ 3.) -@ (y **@ 5.)) *@ (exp (neg (x **@ 2.) -@ (y **@ 2.)))) -@
   ((1./.3.) $* exp (neg ((x +$ 1.) **@ 2.) -@ (y **@ 2.)))
