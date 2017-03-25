@@ -136,6 +136,20 @@ Mat.linspace 0. 9. 10;;  (* same as Dense.Matrix.D.linspace 0. 9. 10 *)
 In general, it is recommended to use these shortcut modules to operate matrices unless you really want to control the precision by yourself. If you actually often work on other number types like Complex, you can certainly make your own alias to corresponding `S`, `D`, `C`, and `Z` module if you like.
 
 
+## Casting into Another Type
+
+As I mentioned before, there are four basic types for each module. You cast one value into another type by using the `cast_*` functions in `Generic` module. Here I only list the functions for `Ndarray` module, there are similar functions also for `Matrix` module.
+
+* `Generic.cast_s2d`: cast from `float32` to `float64`;
+* `Generic.cast_d2s`: cast from `float64` to `float32`;
+* `Generic.cast_c2z`: cast from `complex32` to `complex64`;
+* `Generic.cast_z2c`: cast from `complex64` to `complex32`;
+* `Generic.cast_s2c`: cast from `float64` to `complex64`;
+* `Generic.cast_d2z`: cast from `float64` to `complex64`;
+* `Generic.cast_s2z`: cast from `float32` to `complex64`;
+* `Generic.cast_d2c`: cast from `float64` to `complex32`;
+
+
 ## More in Documents
 
 To know more about the functions provided in each module, please read the corresponding interface file of `Generic` module. The `Generic` module contains the documentation of all the operations that the other four submodules (i.e., `S`, `D`, `C`, `Z`) can do.
