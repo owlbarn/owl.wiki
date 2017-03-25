@@ -144,7 +144,7 @@ As I mentioned before, there are four basic types for each module. You cast one 
 * `Generic.cast_d2s`: cast from `float64` to `float32`;
 * `Generic.cast_c2z`: cast from `complex32` to `complex64`;
 * `Generic.cast_z2c`: cast from `complex64` to `complex32`;
-* `Generic.cast_s2c`: cast from `float64` to `complex64`;
+* `Generic.cast_s2c`: cast from `float32` to `complex32`;
 * `Generic.cast_d2z`: cast from `float64` to `complex64`;
 * `Generic.cast_s2z`: cast from `float32` to `complex64`;
 * `Generic.cast_d2c`: cast from `float64` to `complex32`;
