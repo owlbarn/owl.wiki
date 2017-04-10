@@ -12,6 +12,8 @@ There is a series of tutorials to help you in getting familiar with Owl.
 
 * [Tutorial 5: Metric Systems](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Metric-Systems)
 
+* [Tutorial 6: Indexing and Slicing](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Indexing-and-Slicing)
+
 You can find the roadmap and future plan of Owl as below.
 
 [Future Plan](https://github.com/ryanrhymes/owl/wiki/Future-Plan)
