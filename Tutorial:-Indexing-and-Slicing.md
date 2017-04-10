@@ -19,7 +19,7 @@ The basic grammar is `Mat.slice s x` where `x` is the data (a matrix in this cas
 
 - The format of the aforementioned `int list` definition follows `[ start; stop; step ]`. Obviously, `start` specifies the starting index; `stop` specifies the stopping index; and `step` specifies the step size. You do not have to specifies all three variables in the definition, please see the following rules.
 
-- All three variable `start`, `stop`, and `step` can take both positive and negative values, but `step` is not allowed to take `0` value. Positive step indicates that indices will be visited in increasing order from `start` to `stop`; and vice versa.
+- All three variables `start`, `stop`, and `step` can take both positive and negative values, but `step` is not allowed to take `0` value. Positive step indicates that indices will be visited in increasing order from `start` to `stop`; and vice versa.
 
 - For `start` and `stop` variables, positive value refers to a specific index; whereas negative value `a` will be translated into `n + a` where `n` is the total number of indices. E.g., `[ -1; 0 ]` means from the last index to the first one.
 
@@ -73,9 +73,42 @@ let s = [ [2]; [] ] in
 let s = [ [2] ] in
   Mat.slice s x;;
 
-(* take form row 1 to 3 *)
+(* take from row 1 to 3 *)
 let s = [ [1;3] ] in
   Mat.slice s x;;
 
+(* take from row 3 to 1, same as the example above but in reverse order *)
+let s = [ [3;1] ] in
+  Mat.slice s x;;
+
+```
+
+Let' see some slightly more complicated examples.
+
+```ocaml
+
+(* take from row 1 to 3 and column 3 to 5, so a sub-matrix of x *)
+let s = [ [1;3]; [3;5] ] in
+  Mat.slice s x;;
+
+(* take from row 1 to the last row *)
+let s = [ [1;-1]; [] ] in
+  Mat.slice s x;;
+
+(* take the rows of even number indices, i.e., 0;2;4 *)
+let s = [ [0;-1;2] ] in
+  Mat.slice s x;;
+
+(* take the column of odd number indices, i.e.,1;3;5 ... *)
+let s = [ []; [1;-1;2] ] in
+  Mat.slice s x;;
+
+(* reverse all the rows of x *)
+let s = [ [-1;0] ] in
+  Mat.slice s x;;
+
+(* reverse all the elements of x, same as applying reverse function *)
+let s = [ [-1;0]; [-1;0] ] in
+  Mat.slice s x;;
 
 ```
