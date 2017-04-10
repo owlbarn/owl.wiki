@@ -30,7 +30,6 @@ The basic grammar is `Mat.slice s x` where `x` is the data (a matrix in this cas
 - If you only specify two variables then `slice` function assumes they are `[ start; stop ]` which defines the range of indices. However, how `slice` will expand this slice definition depends, as we can see in the below, `slice` will visit the indices in different orders.
   * if `start <= stop`, then it will be expanded to `[ start; stop; 1 ]`;
   * if `start > stop`, then it will be expanded to `[ start; stop; -1 ]`;
-as we can see, `slice` will visit the indices in different orders.
 
 - It is not necessary to specify all the definitions for all the dimensions, `slice` function will also expand it by assuming you will take all the data in higher dimensions. E.g., `x` has the shape `[ 2; 3; 4 ]`, if we define the slice as `[ [0] ]` then `slice` will expand the definition into `[ [0]; []; [] ]`
 
