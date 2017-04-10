@@ -148,6 +148,17 @@ slice `[ [0]; [2]; [] ]`;
 slice `[ [1]; [2]; [] ]`;
 ```
 
+Fourth example, `slice [0;1] x` will visit the slices in the following order:
+
+```bash
+slice `[ [0]; [0]; [] ]`;
+slice `[ [0]; [1]; [] ]`;
+slice `[ [0]; [2]; [] ]`;
+slice `[ [1]; [0]; [] ]`;
+slice `[ [1]; [1]; [] ]`;
+slice `[ [1]; [2]; [] ]`;
+```
+
 I think you are smart enough to figure out the order in `axis` variable indicates the order we visit each slice, the higher position indicates the higher priority of increasing the corresponding index. Here are some examples with concrete outputs.
 
 ```ocaml
