@@ -15,12 +15,67 @@ The core slicing operation is `slice` which you can find in all Dense modules. E
 
 The basic grammar is `Mat.slice s x` where `x` is the data (a matrix in this case) to be sliced, and `s` is the slice definition. The returned result is part of `x` of the same dimensionality. Briefly, the `slice` function follows the conventions below.
 
-- Slice definition is a `int list list`. Each `int list` within the `int list list` corresponds one dimension in the passed in data, and it defines how the indices along this dimension should be acessed.
+- Slice definition is a `int list list`. Each `int list` within the `int list list` corresponds one dimension in the passed in data, and it defines how the indices along this dimension should be accessed.
 
 - The format of the aforementioned `int list` definition follows `[ start; stop; step ]`. Obviously, `start` specifies the starting index; `stop` specifies the stopping index; and `step` specifies the step size. You do not have to specifies all three variables in the definition, please see the following rules.
+
+- All three variable `start`, `stop`, and `step` can take both positive and negative values, but `step` is not allowed to take `0` value. Positive step indicates that indices will be visited in increasing order from `start` to `stop`; and vice versa.
+
+- For `start` and `stop` variables, positive value refers to a specific index; whereas negative value `a` will be translated into `n + a` where `n` is the total number of indices. E.g., `[ -1; 0 ]` means from the last index to the first one.
+
+- If you pass in an empty list `[]`, this will be expanded into `[ 0; n - 1; 1 ]` which means all the indices will be visited in increasing order with step size `1`.
 
 - If you only specify one variable such as `[ start ]`, then `slice` function assumes that you will take one specific index by automatically extending it into `[ start; start; 1 ]`. As we can see, `start` and `stop` are the same, with step size 1.
 
 - If you only specify two variables then `slice` function assumes they are `[ start; stop ]` which defines the range of indices. However, how `slice` will expand this depends:
   * if `start <= stop`, then it will be expanded to `[ start; stop; 1 ]`;
-  * if `start > stop`, then it will be expanded to `[ start; stop; -1 ]`.
+  * if `start > stop`, then it will be expanded to `[ start; stop; -1 ]`;
+as we can see, `slice` will visit the indices in different orders.
+
+- It is not necessary to specify all the definitions for all the dimensions, `slice` function will also expand it by assuming you will take all the data in higher dimensions. E.g., `x` has the shape `[ 2; 3; 4 ]`, if we define the slice as `[ [0] ]` then `slice` will expand the definition into `[ [0]; []; [] ]`
+
+OK, that's all. Please make sure you understand it well before you start, but it is also fine you just learn by doing.
+
+## Some Examples
+
+I always believe that nothing is better than concrete example while learning. Note that all the following example can be equally applied to ndarray. OK, here they are.
+
+Let's first define a sequential matrix as the input data for the following examples.
+
+```ocaml
+let x = Mat.sequential 5 7;;
+```
+
+You should be able to see the following output in `utop`.
+
+```bash
+   C0 C1 C2 C3 C4 C5 C6
+R0  0  1  2  3  4  5  6
+R1  7  8  9 10 11 12 13
+R2 14 15 16 17 18 19 20
+R3 21 22 23 24 25 26 27
+R4 28 29 30 31 32 33 34
+val x : Mat.mat =
+```
+
+Now, we can finally start our experiment. It is better you play around with these code in `utop` so that you can observe the output to help you understand how `slice` function works.
+
+```ocaml
+(* simply take all the elements *)
+let s = [ ] in
+  Mat.slice s x;;
+
+(* take row 2 *)
+let s = [ [2]; [] ] in
+  Mat.slice s x;;
+
+(* same as above, take row 2, but only specify low dimension slice definition *)
+let s = [ [2] ] in
+  Mat.slice s x;;
+
+(* take form row 1 to 3 *)
+let s = [ [1;3] ] in
+  Mat.slice s x;;
+
+
+```
