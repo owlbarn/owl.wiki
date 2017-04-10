@@ -9,7 +9,7 @@ Before we start, let's clarify some things.
 - Slice can be applied to all the dense data structures such as Ndarray, Matrix, and Vector. In this tutorial, I will only use Matrix to present examples.
 
 
-## Basic Rules
+## Basic Conventions
 
 The core slicing operation is `slice` which you can find in all Dense modules. Essentially, Owl offers a slicing function very similar to that in Numpy. So if you already know how to slice n-dimensional arrays in Numpy, you should find this tutorial very easy.
 
@@ -36,7 +36,7 @@ as we can see, `slice` will visit the indices in different orders.
 
 OK, that's all. Please make sure you understand it well before you start, but it is also fine you just learn by doing.
 
-## Some Examples
+## Some Slicing Examples
 
 I always believe that nothing is better than concrete example while learning. Note that all the following example can be equally applied to ndarray. OK, here they are.
 
@@ -83,7 +83,7 @@ let s = [ [3;1] ] in
 
 ```
 
-Let' see some slightly more complicated examples.
+Let' see some slightly more complicated examples, but they should be easy to understand.
 
 ```ocaml
 
@@ -111,4 +111,55 @@ let s = [ [-1;0] ] in
 let s = [ [-1;0]; [-1;0] ] in
   Mat.slice s x;;
 
+(* take the second last row, from the first column to the last, with step size 3 *)
+let s = [ [-2]; [0;-1;3] ] in
+  Mat.slice s x;;
+
 ```
+
+## Iterate Slices
+
+You can also iterate all slices along selected axes by calling `iter_slice` or `iteri_slice` functions. E.g., in `iteri_slice axis x`, `x` is the input data, and `axis` is an `int array` containing the indices of the axes that we can want to iterate. Note that the order of the indices in `axis` can be arbitrary, not necessarily in increasing order.
+
+Again, a simple example will make everything clear. I will use a 3-dimensional array in the following example. E.g., a ndarray of dimension
+`[|2; 2; 3|]`, `slice [0] x` takes the following slices in order
+
+```bash
+slice `[ [0]; []; [] ]`;
+slice `[ [1]; []; [] ]`;
+```
+
+Another example, `slice [1] x` will visit the slices in the following order:
+
+```bash
+slice `[ []; [0]; [] ]`;
+slice `[ []; [1]; [] ]`;
+slice `[ []; [2]; [] ]`;
+```
+
+Third example, `slice [1;0] x` will visit the slices in the following order:
+
+```bash
+slice `[ [0]; [0]; [] ]`;
+slice `[ [1]; [0]; [] ]`;
+slice `[ [0]; [1]; [] ]`;
+slice `[ [1]; [1]; [] ]`;
+slice `[ [0]; [2]; [] ]`;
+slice `[ [1]; [2]; [] ]`;
+```
+
+I think you are smart enough to figure out the order in `axis` variable indicates the order we visit each slice, the higher position indicates the higher priority of increasing the corresponding index. Here are some examples with concrete outputs.
+
+```ocaml
+let x = Arr.sequential [|2;3;4|];;
+
+Arr.iter_slice [|0|] (fun a -> Arr.print a; print_endline "===") x;;
+Arr.iter_slice [|0;1|] (fun a -> Arr.print a; print_endline "===") x;;
+Arr.iter_slice [|1;0|] (fun a -> Arr.print a; print_endline "===") x;;
+Arr.iter_slice [|2;0|] (fun a -> Arr.print a; print_endline "===") x;;
+...
+```
+
+Observing the outputs of these examples should help you in understanding how iteration of slice works in Owl. In general, slice operation and iteration is easy and flexible in Owl, using `slice` properly can help you in writing elegant and concise code.
+
+Happy hacking, and enjoy Owl!
