@@ -22,5 +22,5 @@ The basic grammar is `Mat.slice s x` where `x` is the data (a matrix in this cas
 - If you only specify one variable such as `[ start ]`, then `slice` function assumes that you will take one specific index by automatically extending it into `[ start; start; 1 ]`. As we can see, `start` and `stop` are the same, with step size 1.
 
 - If you only specify two variables then `slice` function assumes they are `[ start; stop ]` which defines the range of indices. However, how `slice` will expand this depends:
-  -- if `start <= stop`, then it will be expanded to `[ start; stop; 1 ]`;
-  -- if `start > stop`, then it will be expanded to `[ start; stop; -1 ]`.
+  * if `start <= stop`, then it will be expanded to `[ start; stop; 1 ]`;
+  * if `start > stop`, then it will be expanded to `[ start; stop; -1 ]`.
