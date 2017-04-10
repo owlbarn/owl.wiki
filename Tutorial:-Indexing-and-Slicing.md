@@ -2,7 +2,7 @@ Indexing and slicing is arguably one of the most important functions in any nume
 
 Before we start, let's clarify some things.
 
-- Slicing refers to the operation that takes part of the data (e.g., ndarrays or matrices) according to the well-defined **slice definition**.
+- Slicing refers to the operation that extracts part of the data (e.g., ndarrays or matrices) according to the well-defined **slice definition**.
 
 - Slice definition is a `int list list` which clarifies what indices will be accessed and in what order for each dimension of the passed in variable.
 
