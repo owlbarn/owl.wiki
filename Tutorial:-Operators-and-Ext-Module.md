@@ -65,3 +65,12 @@ Mat.(x >. y);;
 
 
 ## Extension Module
+
+As you can see, operators above does not allow interoperation on different number types. E.g., you cannot add a `float32` matrix to `float64` matrix unless you explicitly call the `cast` functions in `Generic` module [(read this)](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Basic-Data-Types#casting-into-another-type). It may become a bit annoying when you just want to do some simple experiments in `utop` since you need to type more code.
+
+`Owl.Ext` module is specifically designed for this purpose, to make prototyping faster and easier.
+
+
+
+
+(* ends here *)
