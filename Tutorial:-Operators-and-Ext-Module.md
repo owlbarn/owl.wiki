@@ -169,7 +169,7 @@ round (F 10. * (x *@ z));;
 sin (F 5.) * cos (x + z);;
 tanh (x * F 10. - z);;
 
-....
+...
 ```
 
 Happy hacking, and enjoy Owl!
