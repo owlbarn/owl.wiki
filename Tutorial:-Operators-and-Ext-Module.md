@@ -46,3 +46,22 @@ There are a list of things worth your attention as below.
 - For comparison operators, e.g. both `=` and `=.` compare all the elements in two variables `x` and `y`. The difference is that `=` returns a boolean value whereas `=.` returns a matrix or ndarray of the same shape and same type as `x` and `y`. In the returned result, the value in a given position is `1` if the values of the corresponding position in `x` and `y` satisfy the predicate, otherwise it is `0`.
 
 Operators are easy to use, here are some examples.
+
+```ocaml
+let x = Mat.uniform 5 5;;
+let y = Mat.uniform 5 5;;
+
+Mat.(x + y);;
+Mat.(x * y);;
+Mat.(x ** y);;
+Mat.(x *@ y);;
+
+...
+
+(* please compare the returns of the following two examples *)
+Mat.(x > y);;
+Mat.(x >. y);;
+```
+
+
+## Extension Module
