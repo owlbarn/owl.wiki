@@ -97,7 +97,7 @@ As you can see, some operators (e.g., `+$`, `-$` ...) disappeared from the table
 
 Besides binary operators, `Ext` also implements most of the common math functions which can be applied to float numbers, complex numbers, matrices, and ndarray. These functions are:
 
-`im`; `re`; `abs` ...
+`im`; `re`; `conj`, `abs`, `abs2`, `neg`, `reci`, `signum`, `sqr`, `sqrt`, `cbrt`, `exp`, `exp2`, `expm1`, `log`, `log10`, `log2`, `log1p`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`
 
 
 Note that `Ext` contains its own `Ext.Dense` module which further contains the following submodules.
