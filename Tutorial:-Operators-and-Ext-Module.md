@@ -68,9 +68,77 @@ Mat.(x >. y);;
 
 As you can see, operators above does not allow interoperation on different number types. E.g., you cannot add a `float32` matrix to `float64` matrix unless you explicitly call the `cast` functions in `Generic` module [(read this)](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Basic-Data-Types#casting-into-another-type). It may become a bit annoying when you just want to do some simple experiments in `utop` since you need to type more code.
 
-`Owl.Ext` module is specifically designed for this purpose, to make prototyping faster and easier.
+`Owl.Ext` module is specifically designed for this purpose, to make prototyping faster and easier. Once you open the module, `Ext` immediately provides a set of operators to allow you to interoperate on different number types, as below. It automatically casts types for you if necessary.
+
+| Operator | Example      | Operation         |
+|:--------:|:------------:|:-----------------:|
+| `+`      | `x + y`      | add               |
+| `-`      | `x - y`      | sub               |
+| `*`      | `x * y`      | mul               |
+| `/`      | `x / y`      | div               |
+| `=`      | `x = y`      | comparison        |
+| `!=`     | `x != y`     | comparison        |
+| `<>`     | `x <> y`     | same as `!=`      |
+| `>`      | `x > y`      | comparison        |
+| `<`      | `x < y`      | comparison        |
+| `>=`     | `x >= y`     | comparison        |
+| `<=`     | `x <= y`     | comparison        |
+| `=.`     | `x =. y`     | comparison        |
+| `!=.`    | `x !=. y`    | comparison        |
+| `<>.`    | `x <>. y`    | same as `!=.`     |
+| `>.`     | `x >. y`     | comparison        |
+| `<.`     | `x <. y`     | comparison        |
+| `>=.`    | `x >=. y`    | comparison        |
+| `<=.`    | `x <=. y`    | comparison        |
+| `**`     | `x ** y`     | power function    |
+| `*@`     | `x *@ y`     | matrix multiply   |
+
+As you can see, some operators (e.g., `+$`, `-$` ...) disappeared from the table, which is simply because we can add/sub/mul/div a scalar with a matrix directly and we do not need these operators any more. Currently, the operators in `Ext` only support interoperation on dense structures.
+
+Besides binary operators, `Ext` also implements most of the common math functions which can be applied to float numbers, complex numbers, matrices, and ndarray. These functions are:
+
+`im`; `re`; `abs` ...
 
 
+Note that `Ext` contains its own `Ext.Dense` module which further contains the following submodules.
+
+- `Ext.Dense.Ndarray.S`
+- `Ext.Dense.Ndarray.D`
+- `Ext.Dense.Ndarray.C`
+- `Ext.Dense.Ndarray.Z`
+- `Ext.Dense.Matrix.S`
+- `Ext.Dense.Matrix.D`
+- `Ext.Dense.Matrix.C`
+- `Ext.Dense.Matrix.Z`
+
+These modules are simply the wrappers of the original modules in `Owl.Dense` module so they provide most of the APIs already implemented. The extra thing these wrapper modules does it to pack and unpack the raw number types for you automatically. However, you can certainly use the raw data types then use the constructors defined in [Owl_ext_types](https://github.com/ryanrhymes/owl/blob/master/lib/ext/owl_ext_types.ml) to wrap them up by yourself. The constructors are defined as below.
+
+```ocaml
+type ext_typ =
+  | F   of float
+  | C   of Complex.t
+  | DMS of dms
+  | DMD of dmd
+  | DMC of dmc
+  | DMZ of dmz
+  | DAS of das
+  | DAD of dad
+  | DAC of dac
+  | DAZ of daz
+  | SMS of sms
+  | SMD of smd
+  | SMC of sms
+  | SMZ of smd
+  | SAS of sas
+  | SAD of sad
+  | SAC of sac
+  | SAZ of saz
+```
+
+There are also corresponding `packing` and `unpacking` functions you can use, please read [owl_ext_types.ml](https://github.com/ryanrhymes/owl/blob/master/lib/ext/owl_ext_types.ml) for more details.
+
+
+Before we finish this tutorial, let's see some examples to understand how convenient it is to use `Ext` module.
 
 
 (* ends here *)
