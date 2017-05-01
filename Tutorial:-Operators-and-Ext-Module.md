@@ -35,7 +35,8 @@ The operators have been included in each `Ndarray` and `Matrix` module. The foll
 | `<=.`    | `x <=. y`    | comparison        | Dense        | both           |
 | `**`     | `x ** y`     | power function    | Dense        | both           |
 | `*@`     | `x *@ y`     | matrix multiply   | both         | Matrix         |
-
+| `min2`   | `min2 x y`   | element-wise min  | both         | only `S`, `D`  |
+| `max2`   | `max2 x y`   | element-wise max  | both         | only `S`, `D`  |
 
 There are a list of things worth your attention as below.
 
@@ -92,12 +93,14 @@ As you can see, operators above does not allow interoperation on different numbe
 | `<=.`    | `x <=. y`    | comparison        |
 | `**`     | `x ** y`     | power function    |
 | `*@`     | `x *@ y`     | matrix multiply   |
+| `min2`   | `min2 x y`   | element-wise min  |
+| `max2`   | `max2 x y`   | element-wise max  |
 
 As you can see, some operators (e.g., `+$`, `-$` ...) disappeared from the table, which is simply because we can add/sub/mul/div a scalar with a matrix directly and we do not need these operators any more. Currently, the operators in `Ext` only support interoperation on dense structures.
 
 Besides binary operators, `Ext` also implements most of the common math functions which can be applied to float numbers, complex numbers, matrices, and ndarray. These functions are:
 
-`im`; `re`; `conj`, `abs`, `abs2`, `neg`, `reci`, `signum`, `sqr`, `sqrt`, `cbrt`, `exp`, `exp2`, `expm1`, `log`, `log10`, `log2`, `log1p`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`
+`im`; `re`; `conj`, `abs`, `abs2`, `neg`, `reci`, `signum`, `sqr`, `sqrt`, `cbrt`, `exp`, `exp2`, `expm1`, `log`, `log10`, `log2`, `log1p`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`, `floor`, `ceil`, `round`, `trunc`, `erf`, `erfc`, `logistic`, `relu`, `softplus`, `softsign`, `softmax`, `sigmoid`, `log_sum_exp`, `l1norm`, `l2norm`, `l2norm_sqr`, `sum`, `prod`, `min`, `max`, `minmax`, `min_i`, `max_i`, `minmax_i`.
 
 
 Note that `Ext` contains its own `Ext.Dense` module which further contains the following submodules.
