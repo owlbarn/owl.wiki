@@ -140,5 +140,33 @@ There are also corresponding `packing` and `unpacking` functions you can use, pl
 
 Before we finish this tutorial, let's see some examples to understand how convenient it is to use `Ext` module.
 
+```ocaml
+open Owl.Ext;;
 
-(* ends here *)
+let x = Dense.Matrix.S.uniform 5 5;;
+let y = Dense.Matrix.C.uniform 5 5;;
+let z = Dense.Matrix.D.uniform 5 5;;
+
+x + F 5.;;
+x * C Complex.({re = 2.; im = 3.});;
+x - y;;
+x / y;;
+x *@ y;;
+
+...
+
+x > z;;
+x >. z;;
+(x >. z) * x;;
+(F 10. * x) + y *@ z;;
+
+...
+
+round (F 10. * (x *@ z));;
+sin (F 5.) * cos (x + z);;
+tanh (x * F 10. - z);;
+
+....
+```
+
+Happy hacking, and enjoy Owl!
