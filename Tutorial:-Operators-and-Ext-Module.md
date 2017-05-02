@@ -60,6 +60,8 @@ There are a list of things worth your attention as below.
 
 - For comparison operators, e.g. both `=` and `=.` compare all the elements in two variables `x` and `y`. The difference is that `=` returns a boolean value whereas `=.` returns a matrix or ndarray of the same shape and same type as `x` and `y`. In the returned result, the value in a given position is `1` if the values of the corresponding position in `x` and `y` satisfy the predicate, otherwise it is `0`.
 
+- For the comparison operators ended with `$`, they are used to compare a matrix/ndarray to a scalar value.
+
 Operators are easy to use, here are some examples.
 
 ```ocaml
@@ -110,7 +112,7 @@ As you can see, operators above does not allow interoperation on different numbe
 | `min2`   | `min2 x y`   | element-wise min  |
 | `max2`   | `max2 x y`   | element-wise max  |
 
-As you can see, some operators (e.g., `+$`, `-$` ...) disappeared from the table, which is simply because we can add/sub/mul/div a scalar with a matrix directly and we do not need these operators any more. Currently, the operators in `Ext` only support interoperation on dense structures.
+As you can see, the operators ended with `$` (e.g., `+$`, `-$` ...) disappeared from the table, which is simply because we can add/sub/mul/div a scalar with a matrix directly and we do not need these operators any more. Similar for comparison operators, because we can use the same `>` operator to compare a matrix to another matrix, or compare a matrix to a scalar, we do not need `>$` any longer. Currently, the operators in `Ext` only support interoperation on dense structures.
 
 Besides binary operators, `Ext` also implements most of the common math functions which can be applied to float numbers, complex numbers, matrices, and ndarray. These functions are:
 
@@ -175,6 +177,7 @@ x *@ y;;
 x > z;;
 x >. z;;
 (x >. z) * x;;
+(x >. F 0.5) * x;;
 (F 10. * x) + y *@ z;;
 
 ...
