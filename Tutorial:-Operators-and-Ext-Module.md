@@ -36,13 +36,13 @@ The operators have been included in each `Ndarray` and `Matrix` module. The foll
 | `=$`     | `x =$ y`     | comp to scalar    | Dense        | both           |
 | `!=$`    | `x !=$ y`    | comp to scalar    | Dense        | both           |
 | `<>$`    | `x <>$ y`    | same as `!=`      | Dense        | both           |
-| `>$`     | `x >$ y`     | comp to scalar    | Dense        | both           |
-| `<$`     | `x <$ y`     | comp to scalar    | Dense        | both           |
-| `>=$`    | `x >=$ y`    | comp to scalar    | Dense        | both           |
-| `<=$`    | `x <=$ y`    | comp to scalar    | Dense        | both           |
+| `>$`     | `x >$ y`     | compare to scalar | Dense        | both           |
+| `<$`     | `x <$ y`     | compare to scalar | Dense        | both           |
+| `>=$`    | `x >=$ y`    | compare to scalar | Dense        | both           |
+| `<=$`    | `x <=$ y`    | compare to scalar | Dense        | both           |
 | `=.$`    | `x =.$ y`    | element-wise cmp  | Dense        | both           |
 | `!=.$`   | `x !=.$ y`   | element-wise cmp  | Dense        | both           |
-| `<>.$`   | `x <>.$ y`   | same as `!=.`     | Dense        | both           |
+| `<>.$`   | `x <>.$ y`   | same as `!=.$`    | Dense        | both           |
 | `>.$`    | `x >.$ y`    | element-wise cmp  | Dense        | both           |
 | `<.$`    | `x <.$ y`    | element-wise cmp  | Dense        | both           |
 | `>=.$`   | `x >=.$ y`   | element-wise cmp  | Dense        | both           |
