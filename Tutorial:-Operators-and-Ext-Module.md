@@ -3,7 +3,7 @@ This tutorial will go through the operators and `Ext` module. The operators in O
 
 ## Basic Operators
 
-The operators have been included in each `Ndarray` and `Matrix` module. The following table summarises the operators currently implemented in Owl.
+The operators have been included in each `Ndarray` and `Matrix` module. The following table summarises the operators currently implemented in Owl. In the table, both `x` and `y` represent either a matrix or an ndarray while `a` represents a scalar value.
 
 | Operator | Example      | Operation         | Dense/Sparse | Ndarray/Matrix |
 |:--------:|:------------:|:-----------------:|:------------:|:--------------:|
@@ -26,13 +26,27 @@ The operators have been included in each `Ndarray` and `Matrix` module. The foll
 | `<`      | `x < y`      | comparison        | both         | both           |
 | `>=`     | `x >= y`     | comparison        | both         | both           |
 | `<=`     | `x <= y`     | comparison        | both         | both           |
-| `=.`     | `x =. y`     | comparison        | Dense        | both           |
-| `!=.`    | `x !=. y`    | comparison        | Dense        | both           |
+| `=.`     | `x =. y`     | element-wise cmp  | Dense        | both           |
+| `!=.`    | `x !=. y`    | element-wise cmp  | Dense        | both           |
 | `<>.`    | `x <>. y`    | same as `!=.`     | Dense        | both           |
-| `>.`     | `x >. y`     | comparison        | Dense        | both           |
-| `<.`     | `x <. y`     | comparison        | Dense        | both           |
-| `>=.`    | `x >=. y`    | comparison        | Dense        | both           |
-| `<=.`    | `x <=. y`    | comparison        | Dense        | both           |
+| `>.`     | `x >. y`     | element-wise cmp  | Dense        | both           |
+| `<.`     | `x <. y`     | element-wise cmp  | Dense        | both           |
+| `>=.`    | `x >=. y`    | element-wise cmp  | Dense        | both           |
+| `<=.`    | `x <=. y`    | element-wise cmp  | Dense        | both           |
+| `=$`     | `x =$ y`     | comp to scalar    | Dense        | both           |
+| `!=$`    | `x !=$ y`    | comp to scalar    | Dense        | both           |
+| `<>$`    | `x <>$ y`    | same as `!=`      | Dense        | both           |
+| `>$`     | `x >$ y`     | comp to scalar    | Dense        | both           |
+| `<$`     | `x <$ y`     | comp to scalar    | Dense        | both           |
+| `>=$`    | `x >=$ y`    | comp to scalar    | Dense        | both           |
+| `<=$`    | `x <=$ y`    | comp to scalar    | Dense        | both           |
+| `=.$`    | `x =.$ y`    | element-wise cmp  | Dense        | both           |
+| `!=.$`   | `x !=.$ y`   | element-wise cmp  | Dense        | both           |
+| `<>.$`   | `x <>.$ y`   | same as `!=.`     | Dense        | both           |
+| `>.$`    | `x >.$ y`    | element-wise cmp  | Dense        | both           |
+| `<.$`    | `x <.$ y`    | element-wise cmp  | Dense        | both           |
+| `>=.$`   | `x >=.$ y`   | element-wise cmp  | Dense        | both           |
+| `<=.$`   | `x <=.$ y`   | element-wise cmp  | Dense        | both           |
 | `**`     | `x ** y`     | power function    | Dense        | both           |
 | `*@`     | `x *@ y`     | matrix multiply   | both         | Matrix         |
 | `min2`   | `min2 x y`   | element-wise min  | both         | only `S`, `D`  |
