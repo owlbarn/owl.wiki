@@ -71,7 +71,35 @@ As you see, you can just keep calling `diff` to get higher and higher-order deri
 
 ## Example 2: Gradient Descendent Algorithm
 
+Gradient descendent (GD) is a popular numerical method for calculating the optimal value for a given function. Often you need to hand craft the derivative of your function `f` before plugging into gradient descendent algorithm. With `Algodiff`, derivation can be done easily. The following several lines of code define the skeleton of GD.
 
+```ocaml
+open Algodiff.D;;
+
+let gd f x eta epsilon =
+  let rec desc xt =
+    let g = grad f xt in
+    if (unpack_flt g) < (unpack_flt epsilon) then xt
+    else desc Maths.(xt - eta * g)
+  in
+  desc x
+;;
+```
+
+Now let's define a function we want to optimise, then plug it into `gd` function.
+
+```ocaml
+let f x = Maths.(sin x + cos x);;
+
+let x_min = gd f (F 0.) (F 0.5) (F 0.00001);;
+```
+
+Because we started searching from `0.`, the `gd` function successfully found the local minimum at `-2.35619175250552448`. You can visually verify that by plotting it out.
+
+```ocaml
+let g x = sin x +. cos x in
+Plot.plot_fun g (-5.) 5.;;
+```
 
 
 
