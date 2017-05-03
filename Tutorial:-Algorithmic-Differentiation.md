@@ -105,8 +105,29 @@ Plot.plot_fun g (-5.) 5.;;
 
 ## Example 3: Backpropagation in Neural Network
 
+Now let's talk about the hyped neural network. Backpropagation is the core of all neural networks, actually it is just a special case of reverse mode AD. Therefore, we can write up the backpropagation algorithm from scratch easily with the help of `Algodiff` module.
+
+```ocaml
+let backprop nn eta x y =
+  let t = tag () in
+  Array.iter (fun l ->
+    l.w <- make_reverse l.w t;
+    l.b <- make_reverse l.b t;
+  ) nn.layers;
+  let loss = Maths.(cross_entropy y (run_network x nn) / (F (Mat.row_num y |> float_of_int))) in
+  reverse_prop (F 1.) loss;
+  Array.iter (fun l ->
+    l.w <- Maths.((primal l.w) - (eta * (adjval l.w))) |> primal;
+    l.b <- Maths.((primal l.b) - (eta * (adjval l.b))) |> primal;
+  ) nn.layers;
+  loss |> unpack_flt
+```
+
+Yes, we just used only 13 lines of code to implement the backpropagation. Actually, with some extra coding, we can make a smart application to recognise handwritten digits. The code is included in Owl's example and you can find the complete example in [`test_mnist.ml`](https://github.com/ryanrhymes/owl/blob/master/examples/test_mnist.ml)
 
 
+
+Enjoy Owl! Happy hacking!
 
 
 Caveat: AD is a quite experimental feature at the moment. I will keep working on this in the following weeks/months.
