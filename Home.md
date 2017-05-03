@@ -16,6 +16,8 @@ There is a series of tutorials to help you in getting familiar with Owl.
 
 * [Tutorial 7: Operators and Ext Module](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Operators-and-Ext-Module)
 
+* [Tutorial 8: Algorithmic Differentiation](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Algorithmic-Differentiation)
+
 You can find the roadmap and future plan of Owl as below.
 
 [Future Plan](https://github.com/ryanrhymes/owl/wiki/Future-Plan)
