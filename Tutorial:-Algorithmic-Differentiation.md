@@ -7,7 +7,20 @@ Owl provides both numerical differentiation (in [`Algodiff.Numerical`](https://g
 - `Algodiff.S` supports `float32` precision;
 - `Algodiff.D` supoprts `float64` precision;
 
-Currently I have implemented the prototype of both forward and backward mode. E.g., the following code first defines a function `f0`, then calculates from the first to the fourth derivative by calling `Algodiff.AD.diff` function.
+`Algodiff` has implemented both forward and backward mode of AD. The complete list of APIs can be found in [`owl_algodiff_generic.mli`](https://github.com/ryanrhymes/owl/blob/master/lib/owl_algodiff_generic.mli). The core APIs are listed below.
+
+- `val diff : (t -> t) -> t -> t` : calculate derivative for `f : scalar -> scalar` functions.
+- `val grad : (t -> t) -> t -> t` : calculate gradient for `f : vector -> scalar` functions.
+- `val jacobian : (t -> t) -> t -> t` : calculate jacobian for `f : vector -> vector` functions.
+- `val hessian : (t -> t) -> t -> t` : calculate hessian for `f : scalar -> scalar` functions.
+- `val laplacian : (t -> t) -> t -> t` : calculate laplacian for `f : scalar -> scalar` functions.
+
+Besides, there are also more helper functions such as `jacobianv` for calculating jacobian vector product; `diff'` for calculating both `f x` and `diff f x`, and etc.
+
+
+## Example 1: Higher-Order Derivatives
+
+E.g., the following code first defines a function `f0`, then calculates from the first to the fourth derivative by calling `Algodiff.AD.diff` function.
 
 ```ocaml
 open Algodiff.AD;;
