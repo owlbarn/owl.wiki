@@ -127,7 +127,5 @@ Yes, we just used only 13 lines of code to implement the backpropagation. Actual
 
 [[https://3.bp.blogspot.com/-Rq2vc0tYgV8/WMR9J9aI94I/AAAAAAAANXw/HG-JRVG8D6QHaaoX_0-qkzk99fTh1zUIACLcB/s1600/Screen%2BShot%2B2017-03-11%2Bat%2B22.40.56.png]]
 
+
 Enjoy Owl! Happy hacking!
-
-
-Caveat: AD is a quite experimental feature at the moment. I will keep working on this in the following weeks/months.
