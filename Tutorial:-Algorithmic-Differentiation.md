@@ -123,7 +123,7 @@ let backprop nn eta x y =
   loss |> unpack_flt
 ```
 
-Yes, we just used only 13 lines of code to implement the backpropagation. Actually, with some extra coding, we can make a smart application to recognise handwritten digits. The code is included in Owl's example and you can find the complete example in [`test_mnist.ml`](https://github.com/ryanrhymes/owl/blob/master/examples/test_mnist.ml)
+Yes, we just used only 13 lines of code to implement the backpropagation. Actually, with some extra coding, we can make a smart application to recognise handwritten digits. E.g., running the application will give you the following prediction on handwritten digit `6`. The code has been included in Owl's example and you can find the complete example in [`test_mnist.ml`](https://github.com/ryanrhymes/owl/blob/master/examples/test_mnist.ml)
 
 [[https://3.bp.blogspot.com/-Rq2vc0tYgV8/WMR9J9aI94I/AAAAAAAANXw/HG-JRVG8D6QHaaoX_0-qkzk99fTh1zUIACLcB/s1600/Screen%2BShot%2B2017-03-11%2Bat%2B22.40.56.png]]
 
