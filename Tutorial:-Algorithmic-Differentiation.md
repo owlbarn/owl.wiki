@@ -9,11 +9,11 @@ Owl provides both numerical differentiation (in [`Algodiff.Numerical`](https://g
 
 `Algodiff` has implemented both forward and backward mode of AD. The complete list of APIs can be found in [`owl_algodiff_generic.mli`](https://github.com/ryanrhymes/owl/blob/master/lib/owl_algodiff_generic.mli). The core APIs are listed below.
 
-- `val diff : (t -> t) -> t -> t` : calculate derivative for `f : scalar -> scalar` functions.
-- `val grad : (t -> t) -> t -> t` : calculate gradient for `f : vector -> scalar` functions.
-- `val jacobian : (t -> t) -> t -> t` : calculate jacobian for `f : vector -> vector` functions.
-- `val hessian : (t -> t) -> t -> t` : calculate hessian for `f : scalar -> scalar` functions.
-- `val laplacian : (t -> t) -> t -> t` : calculate laplacian for `f : scalar -> scalar` functions.
+- `val diff : (t -> t) -> t -> t` : calculate derivative for `f : scalar -> scalar`
+- `val grad : (t -> t) -> t -> t` : calculate gradient for `f : vector -> scalar`
+- `val jacobian : (t -> t) -> t -> t` : calculate jacobian for `f : vector -> vector`
+- `val hessian : (t -> t) -> t -> t` : calculate hessian for `f : scalar -> scalar`
+- `val laplacian : (t -> t) -> t -> t` : calculate laplacian for `f : scalar -> scalar`
 
 Besides, there are also more helper functions such as `jacobianv` for calculating jacobian vector product; `diff'` for calculating both `f x` and `diff f x`, and etc.
 
