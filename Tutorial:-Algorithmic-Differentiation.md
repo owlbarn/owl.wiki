@@ -1,4 +1,11 @@
-Algorithmic differentiation is also known as automatic differentiation. It is a powerful tool in many fields, especially useful for fast prototyping in machine learning research. A couple of weeks ago, I started building a simple algorithmic differentiation module atop of Owl.
+Algorithmic differentiation (AD) is also known as automatic differentiation. It is a powerful tool in many fields, especially useful for fast prototyping in machine learning research. Comparing to numerical differentiation which can only provides approximate results, AD can calculates the exact derivative of a given function.
+
+Owl provides both numerical differentiation (in [`Algodiff.Numerical`](https://github.com/ryanrhymes/owl/blob/master/lib/owl_algodiff_numerical.mli) module) and algorithmic differentiation (in [`Algodiff.Generic`](https://github.com/ryanrhymes/owl/blob/master/lib/owl_algodiff_generic.mli) module). In this tutorial, I will only go through AD module since `Numerical` module is trivial to use.
+
+`Algodiff.Generic` is a functor which is able to support both `float32` and `float64` precision `AD`. However, you do not need to deal with `Algodiff.Generic.Make` directly since there are already two ready-made modules.
+
+- `Algodiff.S` supports `float32` precision;
+- `Algodiff.D` supoprts `float64` precision;
 
 Currently I have implemented the prototype of both forward and backward mode. E.g., the following code first defines a function `f0`, then calculates from the first to the fourth derivative by calling `Algodiff.AD.diff` function.
 
