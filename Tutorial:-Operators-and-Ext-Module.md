@@ -47,6 +47,8 @@ The operators have been included in each `Ndarray` and `Matrix` module. The foll
 | `<.$`    | `x <.$ y`    | element-wise cmp  | Dense        | both           |
 | `>=.$`   | `x >=.$ y`   | element-wise cmp  | Dense        | both           |
 | `<=.$`   | `x <=.$ y`   | element-wise cmp  | Dense        | both           |
+| `%`      | `x % y`      | mod divide        | Dense        | both           |
+| `%$`     | `x %$ a`     | mod divide scalar | Dense        | both           |
 | `**`     | `x ** y`     | power function    | Dense        | both           |
 | `*@`     | `x *@ y`     | matrix multiply   | both         | Matrix         |
 | `min2`   | `min2 x y`   | element-wise min  | both         | only `S`, `D`  |
@@ -87,30 +89,31 @@ As you can see, operators above does not allow interoperation on different numbe
 
 `Owl.Ext` module is specifically designed for this purpose, to make prototyping faster and easier. Once you open the module, `Ext` immediately provides a set of operators to allow you to interoperate on different number types, as below. It automatically casts types for you if necessary.
 
-| Operator | Example      | Operation         |
-|:--------:|:------------:|:-----------------:|
-| `+`      | `x + y`      | add               |
-| `-`      | `x - y`      | sub               |
-| `*`      | `x * y`      | mul               |
-| `/`      | `x / y`      | div               |
-| `=`      | `x = y`      | comparison        |
-| `!=`     | `x != y`     | comparison        |
-| `<>`     | `x <> y`     | same as `!=`      |
-| `>`      | `x > y`      | comparison        |
-| `<`      | `x < y`      | comparison        |
-| `>=`     | `x >= y`     | comparison        |
-| `<=`     | `x <= y`     | comparison        |
-| `=.`     | `x =. y`     | comparison        |
-| `!=.`    | `x !=. y`    | comparison        |
-| `<>.`    | `x <>. y`    | same as `!=.`     |
-| `>.`     | `x >. y`     | comparison        |
-| `<.`     | `x <. y`     | comparison        |
-| `>=.`    | `x >=. y`    | comparison        |
-| `<=.`    | `x <=. y`    | comparison        |
-| `**`     | `x ** y`     | power function    |
-| `*@`     | `x *@ y`     | matrix multiply   |
-| `min2`   | `min2 x y`   | element-wise min  |
-| `max2`   | `max2 x y`   | element-wise max  |
+| Operator | Example      | Operation               |
+|:--------:|:------------:|:-----------------------:|
+| `+`      | `x + y`      | add                     |
+| `-`      | `x - y`      | sub                     |
+| `*`      | `x * y`      | mul                     |
+| `/`      | `x / y`      | div                     |
+| `=`      | `x = y`      | comparison, return bool |
+| `!=`     | `x != y`     | comparison, return bool |
+| `<>`     | `x <> y`     | same as `!=`            |
+| `>`      | `x > y`      | comparison, return bool |
+| `<`      | `x < y`      | comparison, return bool |
+| `>=`     | `x >= y`     | comparison, return bool |
+| `<=`     | `x <= y`     | comparison, return bool |
+| `=.`     | `x =. y`     | element_wise comparison |
+| `!=.`    | `x !=. y`    | element_wise comparison |
+| `<>.`    | `x <>. y`    | same as `!=.`           |
+| `>.`     | `x >. y`     | element_wise comparison |
+| `<.`     | `x <. y`     | element_wise comparison |
+| `>=.`    | `x >=. y`    | element_wise comparison |
+| `<=.`    | `x <=. y`    | element_wise comparison |
+| `%`      | `x % y`      | element_wise mod divide |
+| `**`     | `x ** y`     | power function          |
+| `*@`     | `x *@ y`     | matrix multiply         |
+| `min2`   | `min2 x y`   | element-wise min        |
+| `max2`   | `max2 x y`   | element-wise max        |
 
 
 You may have noticed, the operators ended with `$` (e.g., `+$`, `-$` ...) disappeared from the table, which is simply because we can add/sub/mul/div a scalar with a matrix directly and we do not need these operators any more. Similar for comparison operators, because we can use the same `>` operator to compare a matrix to another matrix, or compare a matrix to a scalar, we do not need `>$` any longer. Allowing interoperation makes the operator table much shorter.
