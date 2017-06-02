@@ -186,12 +186,12 @@ let y = Mat.map (( *. ) 2.) x;;
 Then we can compare the relationship of `x` and `y` as below. Note, the relationship is derived by checking every elements in both matrices. E.g., `x` is equal to `y` means every element in `x` is equal the corresponding element in `y`.
 
 ```ocaml
-Mat.(x =@ y);;    (* is x equal to y *)
-Mat.(x <>@ y);;   (* is x unequal to y *)
-Mat.(x >@ y);;    (* is x greater to y *)
-Mat.(x <@ y);;    (* is x smaller to y *)
-Mat.(x >=@ y);;   (* is x not smaller to y *)
-Mat.(x <=@ y);;   (* is x not greater to y *)
+Mat.(x = y);;    (* is x equal to y *)
+Mat.(x <> y);;   (* is x unequal to y *)
+Mat.(x > y);;    (* is x greater to y *)
+Mat.(x < y);;    (* is x smaller to y *)
+Mat.(x >= y);;   (* is x not smaller to y *)
+Mat.(x <= y);;   (* is x not greater to y *)
 ```
 
 All aforementioned infix have their corresponding functions in the module, e.g., `=@` has `Mat.is_equal`. Please refer to the documentation.
@@ -202,11 +202,11 @@ All aforementioned infix have their corresponding functions in the module, e.g.,
 The arithmetic operation also heavily uses infix. Similar to matrix comparison, each infix has its corresponding function in the module.
 
 ```ocaml
-Mat.(x +@ y);;    (* add two matrices *)
-Mat.(x -@ y);;    (* subtract y from x *)
-Mat.(x *@ y);;    (* element-wise multiplication *)
-Mat.(x /@ y);;    (* element-wise division *)
-Mat.(x $@ y);;    (* dot product of x and y *)
+Mat.(x + y);;    (* add two matrices *)
+Mat.(x - y);;    (* subtract y from x *)
+Mat.(x * y);;    (* element-wise multiplication *)
+Mat.(x / y);;    (* element-wise division *)
+Mat.(x *@ y);;    (* dot product of x and y *)
 ```
 
 If you do match between a matrix and a scalar value, you need to be careful about their order. Please see the examples below. In the following examples, `x` is a matrix as we used before, and `a` is a `float` scalar value.
@@ -225,7 +225,7 @@ Mat.(x *$ a);;    (* mul a with every element in x *)
 Mat.(a $* x);;
 Mat.(x /$ a);;    (* div a to every element in x *)
 Mat.(a $/ x);;
-Mat.(x **@ a);;   (* power of every element in x *)
+Mat.(x ** a);;   (* power of every element in x *)
 ```
 
 There are some ready-made functions to ease your life when operating matrices.
