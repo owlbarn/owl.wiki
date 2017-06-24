@@ -408,6 +408,26 @@ Plot.output h;;
 
 [[image/plot_016.png]]
 
+It is easy to control the viewpoint with `altitude` and `azimuth` parameters. Here is an example.
+
+```ocaml
+let x, y = Mat.meshgrid (-2.5) 2.5 (-2.5) 2.5 100 100 in
+let z = Mat.(sin ((x * x) + (y * y))) in
+let h = Plot.create ~m:1 ~n:3 "test_mesh.png" in
+Plot.subplot h 0 0;
+Plot.mesh ~h ~altitude:50. ~azimuth:120. x y z;
+Plot.subplot h 0 1;
+Plot.mesh ~h ~altitude:65. ~azimuth:120. x y z;
+Plot.subplot h 0 2;
+Plot.mesh ~h ~altitude:80. ~azimuth:120. x y z;
+Plot.output h;;
+```
+
+The generated figure is as below.
+
+[[image/plot_022.png]]
+
+
 Here is another similar example with different data set.
 
 ```ocaml
