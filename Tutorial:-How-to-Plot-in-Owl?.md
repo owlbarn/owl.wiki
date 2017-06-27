@@ -220,7 +220,7 @@ Line plot is the most basic function. You can specify the colour, marker, and li
 ```ocaml
 let x = Mat.linspace 0. 2. 100 in
 let y0 = Mat.sigmoid x in
-let y1 = Mat.(Maths.sin @@ x) in
+let y1 = Mat.map Maths.sin x in
 let h = Plot.create "" in
 let _ = Plot.plot ~h ~color:(255,0,0) ~line_style:1 ~marker:"#[0x2299]" ~marker_size:8. x y0 in
 let _ = Plot.plot ~h ~color:(0,255,0) ~line_style:2 ~marker:"#[0x0394]" ~marker_size:8. x y1 in
@@ -270,7 +270,7 @@ Instead of drawing a straight line between two points, stairs plot first moves a
 
 ```ocaml
 let x = Mat.linspace 0. 6.5 20 in
-let y = Mat.(Maths.sin @@ x) in
+let y = Mat.map Maths.sin x in
 let h = Plot.create ~m:1 ~n:2 "" in
 let _ = Plot.set_background_color h 255 255 255 in
 let _ = Plot.subplot h 0 0 in
@@ -311,7 +311,7 @@ Stem plot is simple, as the following code shows.
 
 ```ocaml
 let x = Mat.linspace 0.5 2.5 25 in
-let y = Mat.(Stats.Pdf.exponential 0.1 @@ x) in
+let y = Mat.map (Stats.Pdf.exponential 0.1) x in
 let h = Plot.create ~m:1 ~n:2 "" in
 let _ = Plot.set_background_color h 255 255 255 in
 let _ = Plot.subplot h 0 0 in
@@ -328,7 +328,7 @@ Stem plot is often used to show the autocorrelation of a variable, therefore `Pl
 
 ```ocaml
 let x = Mat.linspace 0. 8. 30 in
-let y0 = Mat.(Maths.sin @@ x) in
+let y0 = Mat.map Maths.sin x in
 let y1 = Mat.uniform 1 30 in
 let h = Plot.create ~m:1 ~n:2 "" in
 let _ = Plot.subplot h 0 0 in
@@ -352,11 +352,11 @@ Area plot is similar to line plot but also fills the space between the line and 
 ```ocaml
 let h = Plot.create ~m:1 ~n:2 "" in
 let x = Mat.linspace 0. 8. 100 in
-let y = Mat.(Maths.atan @@ x) in
+let y = Mat.map Maths.atan x in
 let _ = Plot.subplot h 0 0 in
 let _ = Plot.area ~h ~fill_pattern:1 x y in
 let x = Mat.linspace 0. (2. *. 3.1416) 100 in
-let y = Mat.(Maths.sin @@ x) in
+let y = Mat.map Maths.sin x in
 let _ = Plot.subplot h 0 1 in
 let _ = Plot.area ~fill_pattern:2 ~h x y in
 Plot.output h;;
