@@ -201,7 +201,7 @@ Array.init 9 (fun i ->
   let x0, y0 = 0.5, float_of_int i +. 1.0 in
   let x1, y1 = 4.5, float_of_int i +. 0.5 in
   Plot.draw_rect ~h ~fill_pattern:i x0 y0 x1 y1;
-  Plot.text ~h ~color:(0,255,0) 2.3 (y0-.0.2) ("patter: " ^ (string_of_int i));
+  Plot.text ~h ~color:(0,255,0) 2.3 (y0-.0.2) ("pattern: " ^ (string_of_int i));
 );
 Plot.output h;;
 ```
