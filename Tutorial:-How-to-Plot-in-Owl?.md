@@ -372,12 +372,12 @@ Given a series of measurements, you can easily plot the histogram and empirical 
 ```ocaml
 let x = Mat.gaussian 200 1 in
 let h = Plot.create ~m:1 ~n:2 "" in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.set_title h "histogram" in
-let _ = Plot.histogram ~h ~bin:25 x in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.set_title h "empirical cdf" in
-let _ = Plot.ecdf ~h x in
+Plot.subplot h 0 0;
+Plot.set_title h "histogram";
+Plot.histogram ~h ~bin:25 x;
+Plot.subplot h 0 1;
+Plot.set_title h "empirical cdf";
+Plot.ecdf ~h x;
 Plot.output h;;
 ```
 
@@ -395,14 +395,14 @@ let x, y = Mat.meshgrid (-2.5) 2.5 (-2.5) 2.5 100 100 in
 let z0 = Mat.(sin ((x **$ 2.) + (y **$ 2.))) in
 let z1 = Mat.(cos ((x **$ 2.) + (y **$ 2.))) in
 let h = Plot.create ~m:2 ~n:2 "" in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.surf ~h x y z0 in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.mesh ~h x y z0 in
-let _ = Plot.subplot h 1 0 in
-let _ = Plot.surf ~h x y z1 in
-let _ = Plot.subplot h 1 1 in
-let _ = Plot.mesh ~h x y z1 in
+Plot.subplot h 0 0;
+Plot.surf ~h x y z0;
+Plot.subplot h 0 1;
+Plot.mesh ~h x y z0;
+Plot.subplot h 1 0;
+Plot.surf ~h x y z1;
+Plot.subplot h 1 1;
+Plot.mesh ~h x y z1;
 Plot.output h;;
 ```
 
@@ -415,11 +415,11 @@ let x, y = Mat.meshgrid (-2.5) 2.5 (-2.5) 2.5 100 100 in
 let z = Mat.(sin ((x * x) + (y * y))) in
 let h = Plot.create ~m:1 ~n:3 "test_mesh.png" in
 Plot.subplot h 0 0;
-Plot.mesh ~h ~altitude:50. ~azimuth:120. x y z;
+Plot.(mesh ~h ~spec:[ Altitude 50.; Azimuth 120. ] x y z);
 Plot.subplot h 0 1;
-Plot.mesh ~h ~altitude:65. ~azimuth:120. x y z;
+Plot.(mesh ~h ~spec:[ Altitude 65.; Azimuth 120. ] x y z);
 Plot.subplot h 0 2;
-Plot.mesh ~h ~altitude:80. ~azimuth:120. x y z;
+Plot.(mesh ~h ~spec:[ Altitude 80.; Azimuth 120. ] x y z);
 Plot.output h;;
 ```
 
@@ -438,14 +438,14 @@ let z = Mat.(
   ((1./.3.) $* exp (neg ((x +$ 1.) **$ 2.) - (y **$ 2.)))
   ) in
 let h = Plot.create ~m:2 ~n:2 "" in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.surf ~h x y z in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.mesh ~h x y z in
-let _ = Plot.subplot h 1 0 in
-let _ = Plot.surf ~h ~contour:true x y z in
-let _ = Plot.subplot h 1 1 in
-let _ = Plot.mesh ~h ~contour:true x y z in
+Plot.subplot h 0 0;
+Plot.surf ~h x y z;
+Plot.subplot h 0 1;
+Plot.mesh ~h x y z;
+Plot.subplot h 1 0;
+Plot.(surf ~h ~spec:[ Contour ] x y z);
+Plot.subplot h 1 1;
+Plot.(mesh ~h ~spec:[ Contour ] x y z);
 Plot.output h;;
 ```
 
@@ -461,14 +461,14 @@ let z = Mat.(
   ((1./.3.) $* exp (neg ((x +$ 1.) **$ 2.) - (y **$ 2.)))
   ) in
 let h = Plot.create ~m:2 ~n:2 "" in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.mesh ~h ~contour:true x y z in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.heatmap ~h x y z in
-let _ = Plot.subplot h 1 0 in
-let _ = Plot.mesh ~h x y z in
-let _ = Plot.subplot h 1 1 in
-let _ = Plot.contour ~h x y z in
+Plot.subplot h 0 0;
+Plot.(mesh ~h ~spec:[ Contour ] x y z);
+Plot.subplot h 0 1;
+Plot.heatmap ~h x y z;
+Plot.subplot h 1 0;
+Plot.mesh ~h x y z;
+Plot.subplot h 1 1;
+Plot.contour ~h x y z;
 Plot.output h;;
 ```
 
