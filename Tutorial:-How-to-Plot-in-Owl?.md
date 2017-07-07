@@ -64,28 +64,28 @@ let f p i = match i with
 in
 let y = Stats.gibbs_sampling f [|0.1;0.1|] 5_000 |> Mat.of_arrays in
 let h = Plot.create ~m:2 ~n:2 "" in
-let _ = Plot.set_background_color h 255 255 255 in
+Plot.set_background_color h 255 255 255;
 (* focus on the subplot at 0,0 *)
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.set_title h "Bivariate model" in
-let _ = Plot.scatter ~h (Mat.col y 0) (Mat.col y 1) in
+Plot.subplot h 0 0;
+Plot.set_title h "Bivariate model";
+Plot.scatter ~h (Mat.col y 0) (Mat.col y 1);
 (* focus on the subplot at 0,1 *)
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.set_title h "Distribution of y" in
-let _ = Plot.set_xlabel h "y" in
-let _ = Plot.set_ylabel h "Frequency" in
-let _ = Plot.histogram ~h ~bin:50 (Mat.col y 1) in
+Plot.subplot h 0 1;
+Plot.set_title h "Distribution of y";
+Plot.set_xlabel h "y";
+Plot.set_ylabel h "Frequency";
+Plot.histogram ~h ~bin:50 (Mat.col y 1);
 (* focus on the subplot at 1,0 *)
-let _ = Plot.subplot h 1 0 in
-let _ = Plot.set_title h "Distribution of x" in
-let _ = Plot.set_ylabel h "Frequency" in
-let _ = Plot.histogram ~h ~bin:50 (Mat.col y 0) in
+Plot.subplot h 1 0;
+Plot.set_title h "Distribution of x";
+Plot.set_ylabel h "Frequency";
+Plot.histogram ~h ~bin:50 (Mat.col y 0);
 (* focus on the subplot at 1,1 *)
-let _ = Plot.subplot h 1 1 in
-let _ = Plot.set_foreground_color h 0 50 255 in
-let _ = Plot.set_title h "Sine function" in
-let _ = Plot.plot_fun ~h ~line_style:2 Maths.sin 0. 28. in
-let _ = Plot.autocorr ~h (Mat.sequential 1 28) in
+Plot.subplot h 1 1;
+Plot.set_foreground_color h 0 50 255;
+Plot.set_title h "Sine function";
+Plot.(plot_fun ~h ~spec:[ LineStyle 2 ] Maths.sin 0. 28.);
+Plot.autocorr ~h (Mat.sequential 1 28);
 (* output your final plot *)
 Plot.output h;;
 ```
@@ -105,9 +105,9 @@ You can certainly plot multiple lines (or other types of plots) on the same page
 
 ```ocaml
 let h = Plot.create "" in
-let _ = Plot.plot_fun ~h ~color:(0,0,255) ~marker:"#[0x2299]" ~marker_size:8. Maths.sin 0. 9. in
-let _ = Plot.plot_fun ~h ~color:(255,0,0) ~marker:"#[0x0394]" ~marker_size:8. Maths.cos 0. 9. in
-let _ = Plot.legend_on h [|"Sine function"; "Cosine function"|] in
+Plot.(plot_fun ~h ~spec:[ RGB (0,0,255); Marker "#[0x2299]"; MarkerSize 8. ] Maths.sin 0. 9.);
+Plot.(plot_fun ~h ~spec:[ RGB (255,0,0); Marker "#[0x0394]"; MarkerSize 8. ] Maths.cos 0. 9.);
+Plot.legend_on h [|"Sine function"; "Cosine function"|];
 Plot.output h;;
 ```
 
@@ -122,10 +122,10 @@ let g x = Stats.Pdf.gaussian x 0.5 *. 4000. in
 let y = Stats.metropolis_hastings f [|0.1|] 100_000 |>  Mat.of_arrays in
 (* plot multiple data sets *)
 let h = Plot.create "" in
-let _ = Plot.set_background_color h 255 255 255 in
-let _ = Plot.histogram ~h ~color:(255,0,50) ~bin:100 y in
-let _ = Plot.plot_fun ~h ~color:(0,0,255) ~line_width:2. g (-2.) 2. in
-let _ = Plot.legend_on h [|"data"; "model"|] in
+Plot.set_background_color h 255 255 255;
+Plot.(histogram ~h ~spec:[ RGB (255,0,50) ] ~bin:100 y);
+Plot.(plot_fun ~h ~spec:[ RGB (0,0,255); LineWidth 2. ] g (-2.) 2.);
+Plot.legend_on h [|"data"; "model"|];
 Plot.output h;;
 ```
 
@@ -152,17 +152,17 @@ let y = Mat.(uniform 1 20) in
 let z = Mat.gaussian 1 20 in
 (* plot multiple data sets *)
 let h = Plot.create "" in
-let _ = Plot.plot_fun ~h ~line_style:1 ~color:(0,0,255) ~marker:"*" Maths.sin 1. 8. in
-let _ = Plot.plot_fun ~h ~line_style:2 ~color:(0,255,0) ~marker:"+"  Maths.cos 1. 8. in
-let _ = Plot.scatter ~h x y in
-let _ = Plot.stem ~h x z in
+Plot.(plot_fun ~h ~spec:[ RGB (0,0,255); LineStyle 1; Marker "*" ] Maths.sin 1. 8.);
+Plot.(plot_fun ~h ~spec:[ RGB (0,255,0); LineStyle 2; Marker "+" ] Maths.cos 1. 8.);
+Plot.scatter ~h x y;
+Plot.stem ~h x z;
 let u = Mat.(abs(gaussian 1 10 *$ 0.3)) in
-let _ = Plot.bar ~h ~color:(255,255,0) ~fill_pattern:3 u in
+Plot.(bar ~h ~spec:[ RGB (255,255,0); FillPattern 3 ] u);
 let v = Mat.(neg u *$ 0.3) in
 let u = Mat.sequential 1 10 in
-let _ = Plot.area ~h ~color:(0,255,0) ~fill_pattern:4 u v in
+Plot.(area ~h ~spec:[ RGB (0,255,0); FillPattern 4 ] u v);
 (* set up legend *)
-let _ = Plot.(legend_on h ~position:NorthEast [|"test 1"; "test 2"; "scatter"; "stem"; "bar"; "area"|]) in
+Plot.(legend_on h ~position:NorthEast [|"test 1"; "test 2"; "scatter"; "stem"; "bar"; "area"|]);
 Plot.output h;;
 ```
 
@@ -175,18 +175,18 @@ You can draw lines and rectangles in the plot. The first example actually shows 
 
 ```ocaml
 let h = Plot.create "" in
-let _ = Plot.set_background_color h 255 255 255 in
-let _ = Plot.set_pen_size h 2. in
-let _ = Plot.draw_line ~h ~line_style:1 1. 1. 9. 1. in
-let _ = Plot.draw_line ~h ~line_style:2 1. 2. 9. 2. in
-let _ = Plot.draw_line ~h ~line_style:3 1. 3. 9. 3. in
-let _ = Plot.draw_line ~h ~line_style:4 1. 4. 9. 4. in
-let _ = Plot.draw_line ~h ~line_style:5 1. 5. 9. 5. in
-let _ = Plot.draw_line ~h ~line_style:6 1. 6. 9. 6. in
-let _ = Plot.draw_line ~h ~line_style:7 1. 7. 9. 7. in
-let _ = Plot.draw_line ~h ~line_style:8 1. 8. 9. 8. in
-let _ = Plot.set_xrange h 0. 10. in
-let _ = Plot.set_yrange h 0. 9. in
+Plot.set_background_color h 255 255 255;
+Plot.set_pen_size h 2.;
+Plot.(draw_line ~h ~spec:[ LineStyle 1 ] 1. 1. 9. 1.);
+Plot.(draw_line ~h ~spec:[ LineStyle 2 ] 1. 2. 9. 2.);
+Plot.(draw_line ~h ~spec:[ LineStyle 3 ] 1. 3. 9. 3.);
+Plot.(draw_line ~h ~spec:[ LineStyle 4 ] 1. 4. 9. 4.);
+Plot.(draw_line ~h ~spec:[ LineStyle 5 ] 1. 5. 9. 5.);
+Plot.(draw_line ~h ~spec:[ LineStyle 6 ] 1. 6. 9. 6.);
+Plot.(draw_line ~h ~spec:[ LineStyle 7 ] 1. 7. 9. 7.);
+Plot.(draw_line ~h ~spec:[ LineStyle 8 ] 1. 8. 9. 8.);
+Plot.set_xrange h 0. 10.;
+Plot.set_yrange h 0. 9.;
 Plot.output h;;
 ```
 
@@ -200,8 +200,8 @@ let h = Plot.create "" in
 Array.init 9 (fun i ->
   let x0, y0 = 0.5, float_of_int i +. 1.0 in
   let x1, y1 = 4.5, float_of_int i +. 0.5 in
-  Plot.draw_rect ~h ~fill_pattern:i x0 y0 x1 y1;
-  Plot.text ~h ~color:(0,255,0) 2.3 (y0-.0.2) ("pattern: " ^ (string_of_int i));
+  Plot.(draw_rect ~h ~spec:[ FillPattern i ] x0 y0 x1 y1);
+  Plot.(text ~h ~spec:[ RGB (0,255,0) ] 2.3 (y0-.0.2) ("pattern: " ^ (string_of_int i)));
 );
 Plot.output h;;
 ```
@@ -222,9 +222,9 @@ let x = Mat.linspace 0. 2. 100 in
 let y0 = Mat.sigmoid x in
 let y1 = Mat.map Maths.sin x in
 let h = Plot.create "" in
-let _ = Plot.plot ~h ~color:(255,0,0) ~line_style:1 ~marker:"#[0x2299]" ~marker_size:8. x y0 in
-let _ = Plot.plot ~h ~color:(0,255,0) ~line_style:2 ~marker:"#[0x0394]" ~marker_size:8. x y1 in
-let _ = Plot.(legend_on h ~position:SouthEast [|"sigmoid"; "sine"|]) in
+Plot.(plot ~h ~spec:[ RGB (255,0,0); LineStyle 1; Marker "#[0x2299]"; MarkerSize 8. ] x y0);
+Plot.(plot ~h ~spec:[ RGB (0,255,0); LineStyle 2; Marker "#[0x0394]"; MarkerSize 8. ] x y1);
+Plot.(legend_on h ~position:SouthEast [|"sigmoid"; "sine"|]);
 Plot.output h;;
 ```
 
@@ -238,26 +238,26 @@ For scatter plot, the most important thing is the markers. You can check all the
 ```ocaml
 let x = Mat.uniform 1 30 in
 let y = Mat.uniform 1 30 in
-let h = Plot.create ~m:3 ~n:3 "" in
-let _ = Plot.set_background_color h 255 255 255 in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.scatter ~h ~marker:"#[0x2295]" ~marker_size:5. x y in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.scatter ~h ~marker:"#[0x229a]" ~marker_size:5. x y in
-let _ = Plot.subplot h 0 2 in
-let _ = Plot.scatter ~h ~marker:"#[0x2206]" ~marker_size:5. x y in
-let _ = Plot.subplot h 1 0 in
-let _ = Plot.scatter ~h ~marker:"#[0x229e]" ~marker_size:5. x y in
-let _ = Plot.subplot h 1 1 in
-let _ = Plot.scatter ~h ~marker:"#[0x2217]" ~marker_size:5. x y in
-let _ = Plot.subplot h 1 2 in
-let _ = Plot.scatter ~h ~marker:"#[0x2296]" ~marker_size:5. x y in
-let _ = Plot.subplot h 2 0 in
-let _ = Plot.scatter ~h ~marker:"#[0x2666]" ~marker_size:5. x y in
-let _ = Plot.subplot h 2 1 in
-let _ = Plot.scatter ~h ~marker:"#[0x22a1]" ~marker_size:5. x y in
-let _ = Plot.subplot h 2 2 in
-let _ = Plot.scatter ~h ~marker:"#[0x22b9]" ~marker_size:5. x y in
+let h = Plot.create ~m:3 ~n:3 "zzz.png" in
+Plot.set_background_color h 255 255 255;
+Plot.subplot h 0 0;
+Plot.(scatter ~h ~spec:[ Marker "#[0x2295]"; MarkerSize 5. ] x y);
+Plot.subplot h 0 1;
+Plot.(scatter ~h ~spec:[ Marker "#[0x229a]"; MarkerSize 5. ] x y);
+Plot.subplot h 0 2;
+Plot.(scatter ~h ~spec:[ Marker "#[0x2206]"; MarkerSize 5. ] x y);
+Plot.subplot h 1 0;
+Plot.(scatter ~h ~spec:[ Marker "#[0x229e]"; MarkerSize 5. ] x y);
+Plot.subplot h 1 1;
+Plot.(scatter ~h ~spec:[ Marker "#[0x2217]"; MarkerSize 5. ] x y);
+Plot.subplot h 1 2;
+Plot.(scatter ~h ~spec:[ Marker "#[0x2296]"; MarkerSize 5. ] x y);
+Plot.subplot h 2 0;
+Plot.(scatter ~h ~spec:[ Marker "#[0x2666]"; MarkerSize 5. ] x y);
+Plot.subplot h 2 1;
+Plot.(scatter ~h ~spec:[ Marker "#[0x22a1]"; MarkerSize 5. ] x y);
+Plot.subplot h 2 2;
+Plot.(scatter ~h ~spec:[ Marker "#[0x22b9]"; MarkerSize 5. ] x y);
 Plot.output h;;
 ```
 
@@ -272,13 +272,13 @@ Instead of drawing a straight line between two points, stairs plot first moves a
 let x = Mat.linspace 0. 6.5 20 in
 let y = Mat.map Maths.sin x in
 let h = Plot.create ~m:1 ~n:2 "" in
-let _ = Plot.set_background_color h 255 255 255 in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.plot_fun ~h Maths.sin 0. 6.5 in
-let _ = Plot.stairs ~h ~color:(0,128,255) x y in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.plot ~h ~color:(0,0,0) x y in
-let _ = Plot.stairs ~h ~color:(0,128,255) x y in
+Plot.set_background_color h 255 255 255;
+Plot.subplot h 0 0;
+Plot.plot_fun ~h Maths.sin 0. 6.5;
+Plot.(stairs ~h ~spec:[ RGB (0,128,255) ] x y);
+Plot.subplot h 0 1;
+Plot.(plot ~h ~spec:[ RGB (0,0,0) ] x y);
+Plot.(stairs ~h ~spec:[ RGB (0,128,255) ] x y);
 Plot.output h;;
 ```
 
@@ -295,10 +295,10 @@ Here is the example for making both bar chart and Whisker box. Just note the inp
 let y1 = Mat.uniform 1 10 in
 let y2 = Mat.uniform 10 100 in
 let h = Plot.create ~m:1 ~n:2 "" in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.bar ~h ~color:(0,153,51) ~fill_pattern:3 y1 in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.boxplot ~h ~color:(0,153,51) y2 in
+Plot.subplot h 0 0;
+Plot.(bar ~h ~spec:[ RGB (0,153,51); FillPattern 3 ] y1);
+Plot.subplot h 0 1;
+Plot.(boxplot ~h ~spec:[ RGB (0,153,51) ] y2);
 Plot.output h;;
 ```
 
@@ -313,12 +313,12 @@ Stem plot is simple, as the following code shows.
 let x = Mat.linspace 0.5 2.5 25 in
 let y = Mat.map (Stats.Pdf.exponential 0.1) x in
 let h = Plot.create ~m:1 ~n:2 "" in
-let _ = Plot.set_background_color h 255 255 255 in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.set_foreground_color h 0 0 0 in
-let _ = Plot.stem ~h x y in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.stem ~h ~marker:"#[0x2295]" ~marker_size:5. ~line_style:1 x y in
+Plot.set_background_color h 255 255 255;
+Plot.subplot h 0 0;
+Plot.set_foreground_color h 0 0 0;
+Plot.stem ~h x y;
+Plot.subplot h 0 1;
+Plot.(stem ~h ~spec:[ Marker "#[0x2295]"; MarkerSize 5.; LineStyle 1 ] x y);
 Plot.output h;;
 ```
 
@@ -331,12 +331,12 @@ let x = Mat.linspace 0. 8. 30 in
 let y0 = Mat.map Maths.sin x in
 let y1 = Mat.uniform 1 30 in
 let h = Plot.create ~m:1 ~n:2 "" in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.set_title h "Sine" in
-let _ = Plot.autocorr ~h y0 in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.set_title h "Gaussian" in
-let _ = Plot.autocorr ~h y1 in
+Plot.subplot h 0 0;
+Plot.set_title h "Sine";
+Plot.autocorr ~h y0;
+Plot.subplot h 0 1;
+Plot.set_title h "Gaussian";
+Plot.autocorr ~h y1;
 Plot.output h;;
 ```
 
@@ -353,12 +353,12 @@ Area plot is similar to line plot but also fills the space between the line and 
 let h = Plot.create ~m:1 ~n:2 "" in
 let x = Mat.linspace 0. 8. 100 in
 let y = Mat.map Maths.atan x in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.area ~h ~fill_pattern:1 x y in
+Plot.subplot h 0 0;
+Plot.(area ~h ~spec:[ FillPattern 1 ] x y);
 let x = Mat.linspace 0. (2. *. 3.1416) 100 in
 let y = Mat.map Maths.sin x in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.area ~fill_pattern:2 ~h x y in
+Plot.subplot h 0 1;
+Plot.(area ~h ~spec:[ FillPattern 2 ] x y);
 Plot.output h;;
 ```
 
