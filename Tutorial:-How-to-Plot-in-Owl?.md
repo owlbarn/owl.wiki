@@ -476,35 +476,40 @@ Plot.output h;;
 
 ### Advanced Statistical Plot
 
-Both `qqplot` and `probplot` are simple graphical tests for determining if a data set comes from a certain distribution. 
+Both `qqplot` and `probplot` are simple graphical tests for determining if a data set comes from a certain distribution.
 
-A `qqplot` displays a quantile-quantile plot of the quantiles of the sample data y versus the theoretical quantiles values from a given distribution, or the quantiles of the sample data x. Here is an example. 
+A `qqplot` displays a quantile-quantile plot of the quantiles of the sample data y versus the theoretical quantiles values from a given distribution, or the quantiles of the sample data x. Here is an example.
 
 ```ocaml
-let y = Mat.(gaussian 100 1 *$ 10.) in 
+let y = Mat.(gaussian 100 1 *$ 10.) in
 let x = Mat.gaussian 200 1 in
 let h = Plot.create ~m:2 ~n:2 "" in
-let _ = Plot.set_background_color h 28 28 28 in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.set_title h "Gaussian vs. Gaussian Sample" in 
-let _ = Plot.set_ylabel h "Quantiles of Input Sample" in 
-let _ = Plot.set_xlabel h "Normal Distribution Quantiles" in 
-let _ = Plot.qqplot ~h y ~x:x  in 
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.set_title h "Gaussian vs. Default Dist" in 
-let _ = Plot.set_ylabel h "Quantiles of Input Sample" in 
-let _ = Plot.set_xlabel h "Normal Distribution Quantiles" in 
-let _ = Plot.qqplot ~h y ~spec:[RGB (0,128,255)] in
-let _ = Plot.subplot h 1 0 in
-let _ = Plot.set_title h "Gaussian vs. Rayleigh Dist" in 
-let _ = Plot.set_ylabel h "Quantiles of Input Sample" in 
-let _ = Plot.set_xlabel h "Rayleigh Distribution (sigma=0.5) Quantiles" in 
-let _ = Plot.qqplot ~h y ~pd:(fun p -> Stats.Cdf.rayleigh_Pinv p 0.5)  in
-let _ = Plot.subplot h 1 1 in
-let _ = Plot.set_title h "Gaussian vs. Chi-Square Dist" in 
-let _ = Plot.set_ylabel h "Quantiles of Input Sample" in 
-let _ = Plot.set_xlabel h "Chi-Square Distribution (k=10) Quantiles" in 
-let _ = Plot.qqplot ~h y ~pd:(fun p ->  Stats.Cdf.chisq_Pinv p 10.) in
+Plot.set_background_color h 28 28 28;
+
+Plot.subplot h 0 0;
+Plot.set_title h "Gaussian vs. Gaussian Sample";
+Plot.set_ylabel h "Quantiles of Input Sample";
+Plot.set_xlabel h "Normal Distribution Quantiles";
+Plot.qqplot ~h y ~x:x;
+
+Plot.subplot h 0 1;
+Plot.set_title h "Gaussian vs. Default Dist";
+Plot.set_ylabel h "Quantiles of Input Sample";
+Plot.set_xlabel h "Normal Distribution Quantiles";
+Plot.qqplot ~h y ~spec:[RGB (0,128,255)];
+
+Plot.subplot h 1 0;
+Plot.set_title h "Gaussian vs. Rayleigh Dist";
+Plot.set_ylabel h "Quantiles of Input Sample";
+Plot.set_xlabel h "Rayleigh Distribution (sigma=0.5) Quantiles";
+Plot.qqplot ~h y ~pd:(fun p -> Stats.Cdf.rayleigh_Pinv p 0.5);
+
+Plot.subplot h 1 1;
+Plot.set_title h "Gaussian vs. Chi-Square Dist";
+Plot.set_ylabel h "Quantiles of Input Sample";
+Plot.set_xlabel h "Chi-Square Distribution (k=10) Quantiles";
+Plot.qqplot ~h y ~pd:(fun p ->  Stats.Cdf.chisq_Pinv p 10.);
+
 Plot.output h;;
 ```
 ![QQ-plot](https://gist.githubusercontent.com/jzstark/dec579b428c5a0109e3900d80117b627/raw/4e51ab9fec3ac90b726ee2bc1829a31b2c498498/plot_023.png)
@@ -512,19 +517,22 @@ Plot.output h;;
 `probplot` is similar to `qqplot`. It contains two special cases: `normplot` for when the given theoretical distribution is Normal distribution, and `wblplot` for Weibull Distribution. Here is an example of them.
 
 ```ocaml
-let x = Mat.empty 200 1 |> Mat.map (fun _ -> Stats.Rnd.weibull 1.2 1.5) in 
-let h = Plot.create ~m:1 ~n:2 "" in 
-let _ = Plot.set_background_color h 28 28 28 in
-let _ = Plot.subplot h 0 0 in
-let _ = Plot.set_title h "Random Weibull Sample vs. Std Normal Dist" in 
-let _ = Plot.set_xlabel h "Sample Data" in
-let _ = Plot.set_ylabel h "Theoratical Normal Dist" in
-let _ = Plot.normplot ~h x in
-let _ = Plot.subplot h 0 1 in
-let _ = Plot.set_title h "Random Weibull Sample vs. Weibull Dist" in 
-let _ = Plot.set_xlabel h "Sample Data" in
-let _ = Plot.set_ylabel h "Theoratical Weibull Dist" in
-let _ = Plot.wblplot ~h ~lambda:1.2 ~k:1.5 x in 
+let x = Mat.empty 200 1 |> Mat.map (fun _ -> Stats.Rnd.weibull 1.2 1.5) in
+let h = Plot.create ~m:1 ~n:2 "" in
+Plot.set_background_color h 28 28 28;
+
+Plot.subplot h 0 0;
+Plot.set_title h "Random Weibull Sample vs. Std Normal Dist";
+Plot.set_xlabel h "Sample Data";
+Plot.set_ylabel h "Theoratical Normal Dist";
+Plot.normplot ~h x;
+
+Plot.subplot h 0 1;
+Plot.set_title h "Random Weibull Sample vs. Weibull Dist";
+Plot.set_xlabel h "Sample Data";
+Plot.set_ylabel h "Theoratical Weibull Dist";
+Plot.wblplot ~h ~lambda:1.2 ~k:1.5 x;
+
 Plot.output h;;
 ```
 ![probplot](https://gist.githubusercontent.com/jzstark/dec579b428c5a0109e3900d80117b627/raw/6e4db4bc9e5a5630fab94bf72e44c1b0f08d9e3c/plot_024.png)
