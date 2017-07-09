@@ -606,4 +606,4 @@ Plot.output h;;
 
 ## Contribute
 
-If you have made some cool figures using Owl, please do share them with us on [Plot Gallery]()! Thanks.
+If you have made some cool figures using Owl, please do share them with us on [Plot Gallery](https://github.com/ryanrhymes/owl/wiki/Plot-Gallery)! Thanks.
