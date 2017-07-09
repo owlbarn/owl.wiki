@@ -473,3 +473,37 @@ Plot.output h;;
 ```
 
 [[image/plot_018.png]]
+
+### Advanced Statistical Plot
+
+Both `qqplot` and `probplot` are simple graphical tests for determining if a data set comes from a certain distribution. 
+
+A `qqplot` displays a quantile-quantile plot of the quantiles of the sample data y versus the theoretical quantiles values from a given distribution, or the quantiles of the sample data x. Here is an example. 
+
+```ocaml
+let y = Mat.(gaussian 100 1 *$ 10.) in 
+let x = Mat.gaussian 200 1 in
+let h = Plot.create ~m:2 ~n:2 "" in
+let _ = Plot.set_background_color h 28 28 28 in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.set_title h "Gaussian vs. Gaussian Sample" in 
+let _ = Plot.set_ylabel h "Quantiles of Input Sample" in 
+let _ = Plot.set_xlabel h "Normal Distribution Quantiles" in 
+let _ = Plot.qqplot ~h y ~x:x  in 
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.set_title h "Gaussian vs. Default Dist" in 
+let _ = Plot.set_ylabel h "Quantiles of Input Sample" in 
+let _ = Plot.set_xlabel h "Normal Distribution Quantiles" in 
+let _ = Plot.qqplot ~h y ~spec:[RGB (0,128,255)] in
+let _ = Plot.subplot h 1 0 in
+let _ = Plot.set_title h "Gaussian vs. Rayleigh Dist" in 
+let _ = Plot.set_ylabel h "Quantiles of Input Sample" in 
+let _ = Plot.set_xlabel h "Rayleigh Distribution (sigma=0.5) Quantiles" in 
+let _ = Plot.qqplot ~h y ~pd:(fun p -> Stats.Cdf.rayleigh_Pinv p 0.5)  in
+let _ = Plot.subplot h 1 1 in
+let _ = Plot.set_title h "Gaussian vs. Chi-Sqare Dist" in 
+let _ = Plot.set_ylabel h "Quantiles of Input Sample" in 
+let _ = Plot.set_xlabel h "Chi-Sqare Distribution (k=10) Quantiles" in 
+let _ = Plot.qqplot ~h y ~pd:(fun p ->  Stats.Cdf.chisq_Pinv p 10.) in
+Plot.output h;;
+```
