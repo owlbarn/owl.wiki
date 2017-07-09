@@ -501,9 +501,10 @@ let _ = Plot.set_ylabel h "Quantiles of Input Sample" in
 let _ = Plot.set_xlabel h "Rayleigh Distribution (sigma=0.5) Quantiles" in 
 let _ = Plot.qqplot ~h y ~pd:(fun p -> Stats.Cdf.rayleigh_Pinv p 0.5)  in
 let _ = Plot.subplot h 1 1 in
-let _ = Plot.set_title h "Gaussian vs. Chi-Sqare Dist" in 
+let _ = Plot.set_title h "Gaussian vs. Chi-Square Dist" in 
 let _ = Plot.set_ylabel h "Quantiles of Input Sample" in 
-let _ = Plot.set_xlabel h "Chi-Sqare Distribution (k=10) Quantiles" in 
+let _ = Plot.set_xlabel h "Chi-Square Distribution (k=10) Quantiles" in 
 let _ = Plot.qqplot ~h y ~pd:(fun p ->  Stats.Cdf.chisq_Pinv p 10.) in
 Plot.output h;;
 ```
+![QQ-plot](https://gist.githubusercontent.com/jzstark/dec579b428c5a0109e3900d80117b627/raw/4e51ab9fec3ac90b726ee2bc1829a31b2c498498/plot_023.png)
