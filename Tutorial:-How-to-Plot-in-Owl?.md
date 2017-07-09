@@ -549,18 +549,25 @@ In the following, I will provide some examples to show how to use `spec` paramet
 let x, y = Mat.meshgrid (-2.5) 2.5 (-2.5) 2.5 50 50 in
 let z = Mat.(sin ((x * x) + (y * y))) in
 let h = Plot.create ~m:2 ~n:3 "plot_023.png" in
+
 Plot.subplot h 0 0;
 Plot.(mesh ~h ~spec:[ ZLine XY ] x y z);
+
 Plot.subplot h 0 1;
 Plot.(mesh ~h ~spec:[ ZLine X ] x y z);
+
 Plot.subplot h 0 2;
 Plot.(mesh ~h ~spec:[ ZLine Y ] x y z);
+
 Plot.subplot h 1 0;
 Plot.(mesh ~h ~spec:[ ZLine Y; NoMagColor ] x y z);
+
 Plot.subplot h 1 1;
 Plot.(mesh ~h ~spec:[ ZLine Y; Contour ] x y z);
+
 Plot.subplot h 1 2;
 Plot.(mesh ~h ~spec:[ ZLine XY; Curtain ] x y z);
+
 Plot.output h;;
 ```
 
@@ -572,19 +579,31 @@ The second example shows how to tune `surf` plotting function.
 let x, y = Mat.meshgrid (-1.) 1. (-1.) 1. 50 50 in
 let z = Mat.(tanh ((x * x) + (y * y))) in
 let h = Plot.create ~m:2 ~n:3 "plot_024.png" in
+
 Plot.subplot h 0 0;
 Plot.(surf ~h ~spec:[ ] x y z);
+
 Plot.subplot h 0 1;
 Plot.(surf ~h ~spec:[ Faceted ] x y z);
+
 Plot.subplot h 0 2;
 Plot.(surf ~h ~spec:[ NoMagColor ] x y z);
+
 Plot.subplot h 1 0;
 Plot.(surf ~h ~spec:[ Contour ] x y z);
+
 Plot.subplot h 1 1;
 Plot.(surf ~h ~spec:[ Curtain ] x y z);
+
 Plot.subplot h 1 2;
 Plot.(surf ~h ~spec:[ Altitude 10.; Azimuth 125. ] x y z);
+
 Plot.output h;;
 ```
 
 [[image/plot_024.png]]
+
+
+## Contribute
+
+If you have made some cool figures using Owl, please do share them with us on [Plot Gallery]()! Thanks.
