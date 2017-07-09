@@ -474,6 +474,7 @@ Plot.output h;;
 
 [[image/plot_018.png]]
 
+
 ### Advanced Statistical Plot
 
 Both `qqplot` and `probplot` are simple graphical tests for determining if a data set comes from a certain distribution.
@@ -536,3 +537,54 @@ Plot.wblplot ~h ~lambda:1.2 ~k:1.5 x;
 Plot.output h;;
 ```
 ![probplot](https://gist.githubusercontent.com/jzstark/dec579b428c5a0109e3900d80117b627/raw/6e4db4bc9e5a5630fab94bf72e44c1b0f08d9e3c/plot_024.png)
+
+
+### Plot Specification
+
+For most high-level plotting functions in Owl, there is an optional parameter called `spec`. `spec` parameter take a list of specifications to let you finer control the appearance of the plot. Every function has a set of slightly different parameters, in case you pass in some parameters that a function cannot understand, they will be simply ignored. If you pass in the same parameter multiple times, only the last one will take effects.
+
+In the following, I will provide some examples to show how to use `spec` parameter to finer tune Owl's plots. The first example shows how to configure the `mesh` plot using `ZLine`, `Contour`, and other `spec` parameters.
+
+```ocaml
+let x, y = Mat.meshgrid (-2.5) 2.5 (-2.5) 2.5 50 50 in
+let z = Mat.(sin ((x * x) + (y * y))) in
+let h = Plot.create ~m:2 ~n:3 "plot_023.png" in
+Plot.subplot h 0 0;
+Plot.(mesh ~h ~spec:[ ZLine XY ] x y z);
+Plot.subplot h 0 1;
+Plot.(mesh ~h ~spec:[ ZLine X ] x y z);
+Plot.subplot h 0 2;
+Plot.(mesh ~h ~spec:[ ZLine Y ] x y z);
+Plot.subplot h 1 0;
+Plot.(mesh ~h ~spec:[ ZLine Y; NoMagColor ] x y z);
+Plot.subplot h 1 1;
+Plot.(mesh ~h ~spec:[ ZLine Y; Contour ] x y z);
+Plot.subplot h 1 2;
+Plot.(mesh ~h ~spec:[ ZLine XY; Curtain ] x y z);
+Plot.output h;;
+```
+
+[[image/plot_023.png]]
+
+The second example shows how to tune `surf` plotting function.
+
+```ocaml
+let x, y = Mat.meshgrid (-1.) 1. (-1.) 1. 50 50 in
+let z = Mat.(tanh ((x * x) + (y * y))) in
+let h = Plot.create ~m:2 ~n:3 "plot_024.png" in
+Plot.subplot h 0 0;
+Plot.(surf ~h ~spec:[ ] x y z);
+Plot.subplot h 0 1;
+Plot.(surf ~h ~spec:[ Faceted ] x y z);
+Plot.subplot h 0 2;
+Plot.(surf ~h ~spec:[ NoMagColor ] x y z);
+Plot.subplot h 1 0;
+Plot.(surf ~h ~spec:[ Contour ] x y z);
+Plot.subplot h 1 1;
+Plot.(surf ~h ~spec:[ Curtain ] x y z);
+Plot.subplot h 1 2;
+Plot.(surf ~h ~spec:[ Altitude 10.; Azimuth 125. ] x y z);
+Plot.output h;;
+```
+
+[[image/plot_024.png]]
