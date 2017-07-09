@@ -508,3 +508,23 @@ let _ = Plot.qqplot ~h y ~pd:(fun p ->  Stats.Cdf.chisq_Pinv p 10.) in
 Plot.output h;;
 ```
 ![QQ-plot](https://gist.githubusercontent.com/jzstark/dec579b428c5a0109e3900d80117b627/raw/4e51ab9fec3ac90b726ee2bc1829a31b2c498498/plot_023.png)
+
+`probplot` is similar to `qqplot`. It contains two special cases: `normplot` for when the given theoretical distribution is Normal distribution, and `wblplot` for Weibull Distribution. Here is an example of them.
+
+```ocaml
+let x = Mat.empty 200 1 |> Mat.map (fun _ -> Stats.Rnd.weibull 1.2 1.5) in 
+let h = Plot.create ~m:1 ~n:2 "" in 
+let _ = Plot.set_background_color h 28 28 28 in
+let _ = Plot.subplot h 0 0 in
+let _ = Plot.set_title h "Random Weibull Sample vs. Std Normal Dist" in 
+let _ = Plot.set_xlabel h "Sample Data" in
+let _ = Plot.set_ylabel h "Theoratical Normal Dist" in
+let _ = Plot.normplot ~h x in
+let _ = Plot.subplot h 0 1 in
+let _ = Plot.set_title h "Random Weibull Sample vs. Weibull Dist" in 
+let _ = Plot.set_xlabel h "Sample Data" in
+let _ = Plot.set_ylabel h "Theoratical Weibull Dist" in
+let _ = Plot.wblplot ~h ~lambda:1.2 ~k:1.5 x in 
+Plot.output h;;
+```
+![probplot](https://gist.githubusercontent.com/jzstark/dec579b428c5a0109e3900d80117b627/raw/6e4db4bc9e5a5630fab94bf72e44c1b0f08d9e3c/plot_024.png)
