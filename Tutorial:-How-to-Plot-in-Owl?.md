@@ -394,7 +394,7 @@ First, let's look at `mesh` and `surf` functions.
 let x, y = Mat.meshgrid (-2.5) 2.5 (-2.5) 2.5 100 100 in
 let z0 = Mat.(sin ((x **$ 2.) + (y **$ 2.))) in
 let z1 = Mat.(cos ((x **$ 2.) + (y **$ 2.))) in
-let h = Plot.create ~m:2 ~n:2 "" in
+let h = Plot.create ~m:2 ~n:2 "plot_016.png" in
 Plot.subplot h 0 0;
 Plot.surf ~h x y z0;
 Plot.subplot h 0 1;
