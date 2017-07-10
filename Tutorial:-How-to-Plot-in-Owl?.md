@@ -436,7 +436,8 @@ let z = Mat.(
   3. $* ((1. $- x) **$ 2.) * exp (neg (x **$ 2.) - ((y +$ 1.) **$ 2.)) -
   (10. $* (x /$ 5. - (x **$ 3.) - (y **$ 5.)) * (exp (neg (x **$ 2.) - (y **$ 2.)))) -
   ((1./.3.) $* exp (neg ((x +$ 1.) **$ 2.) - (y **$ 2.)))
-  ) in
+  )
+in
 let h = Plot.create ~m:2 ~n:3 "plot_017.png" in
 Plot.subplot h 0 0;
 Plot.surf ~h x y z;
@@ -463,8 +464,9 @@ let z = Mat.(
   3. $* ((1. $- x) **$ 2.) * exp (neg (x **$ 2.) - ((y +$ 1.) **$ 2.)) -
   (10. $* (x /$ 5. - (x **$ 3.) - (y **$ 5.)) * (exp (neg (x **$ 2.) - (y **$ 2.)))) -
   ((1./.3.) $* exp (neg ((x +$ 1.) **$ 2.) - (y **$ 2.)))
-  ) in
-let h = Plot.create ~m:2 ~n:2 "" in
+  )
+in
+let h = Plot.create ~m:2 ~n:2 "plot_018.png" in
 Plot.subplot h 0 0;
 Plot.(mesh ~h ~spec:[ Contour ] x y z);
 Plot.subplot h 0 1;
