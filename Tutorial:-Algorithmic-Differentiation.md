@@ -69,9 +69,9 @@ let f0 x = Maths.(
 As you see, you can just keep calling `diff` to get higher and higher-order derivatives. E.g., `let g = f |> diff |> diff |> diff |> diff` will give you the fourth derivative of `f`.
 
 
-## Example 2: Gradient Descendent Algorithm
+## Example 2: Gradient Descent Algorithm
 
-Gradient descendent (GD) is a popular numerical method for calculating the optimal value for a given function. Often you need to hand craft the derivative of your function `f` before plugging into gradient descendent algorithm. With `Algodiff`, derivation can be done easily. The following several lines of code define the skeleton of GD.
+Gradient Descent (GD) is a popular numerical method for calculating the optimal value for a given function. Often you need to hand craft the derivative of your function `f` before plugging into gradient descendent algorithm. With `Algodiff`, derivation can be done easily. The following several lines of code define the skeleton of GD.
 
 ```ocaml
 open Algodiff.D;;
