@@ -1,4 +1,4 @@
-This Wiki is open to the public and everyone can edit it. I encourage people to share their plot examples as well as well as the corresponding code. Each example should have a title to briefly describe it and an unique increasing identifier. Please use the example `#0` as the template.
+This Wiki is open to the public and everyone can edit it. I encourage people to share their plot examples as well as the corresponding code. Each example should have a title to briefly describe it and an unique increasing identifier. Please use the example `#0` as the template.
 
 ### `#0` Surface plot with different altitude and azimuth
 
