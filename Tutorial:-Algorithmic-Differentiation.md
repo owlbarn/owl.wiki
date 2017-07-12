@@ -5,7 +5,7 @@ Owl provides both numerical differentiation (in [`Algodiff.Numerical`](https://g
 `Algodiff.Generic` is a functor which is able to support both `float32` and `float64` precision `AD`. However, you do not need to deal with `Algodiff.Generic.Make` directly since there are already two ready-made modules.
 
 - `Algodiff.S` supports `float32` precision;
-- `Algodiff.D` supoprts `float64` precision;
+- `Algodiff.D` supports `float64` precision;
 
 `Algodiff` has implemented both forward and backward mode of AD. The complete list of APIs can be found in [`owl_algodiff_generic.mli`](https://github.com/ryanrhymes/owl/blob/master/lib/owl_algodiff_generic.mli). The core APIs are listed below.
 
