@@ -1,4 +1,4 @@
-Welcome to the owl wiki!
+Welcome to the Owl wiki! This wiki is open to the public so everyone can edit it. All kinds of contributions are welcome and highly appreciated. I hope such efforts can bring us a set of useful tutorials and update-to-date documentation. You can also suggest to open a new tutorial (or page) if you find it necessary and can benefit others.
 
 There is a series of tutorials to help you in getting familiar with Owl.
 
