@@ -383,6 +383,33 @@ Plot.output h;;
 
 [[image/plot_020.png]]
 
+### Log Plot
+
+Plot with log-scale on either or both x and y axis.
+
+```ocaml
+let x = Mat.logspace (-1.5) 2. 50 in 
+let y = Mat.map Maths.exp x in
+let h = Plot.create ~m:2 ~n:2 "log.png" in
+let _ = Plot.subplot h 0 0 in 
+let _ = Plot.set_xlabel h "Input Data X" in
+let _ = Plot.set_ylabel h "Input Data Y" in
+let _ = Plot.(loglog ~h ~spec:[ RGB (0,255,0); LineStyle 2; Marker "+" ] ~x:x y) in 
+let _ = Plot.subplot h 0 1 in 
+let _ = Plot.set_xlabel h "Index of Input Data Y" in
+let _ = Plot.set_ylabel h "Input Data Y" in
+let _ = Plot.(loglog ~h ~spec:[ RGB (0,0,255); LineStyle 1; Marker "*" ] y) in
+let _ = Plot.subplot h 1 0 in 
+let _ = Plot.set_xlabel h "Input Data X" in
+let _ = Plot.set_ylabel h "Input Data Y" in
+let _ = Plot.semilogx ~h ~x:x y in
+let _ = Plot.subplot h 1 1 in 
+let _ = Plot.set_xlabel h "Index of Input Data Y" in
+let _ = Plot.set_ylabel h "Input Data Y" in
+let _ = Plot.semilogy ~h y in
+Plot.output h;;
+```
+![logplot](https://gist.githubusercontent.com/jzstark/dec579b428c5a0109e3900d80117b627/raw/b38ddf147c72dcb54a81e07ca771fa8e519b1c8a/plot_026.png)
 
 ### 3D Plot
 
