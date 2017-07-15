@@ -388,22 +388,22 @@ Plot.output h;;
 Plot with log-scale on either or both x and y axis.
 
 ```ocaml
-let x = Mat.logspace (-1.5) 2. 50 in 
+let x = Mat.logspace (-1.5) 2. 50 in
 let y = Mat.map Maths.exp x in
 let h = Plot.create ~m:2 ~n:2 "log.png" in
-let _ = Plot.subplot h 0 0 in 
+let _ = Plot.subplot h 0 0 in
 let _ = Plot.set_xlabel h "Input Data X" in
 let _ = Plot.set_ylabel h "Input Data Y" in
-let _ = Plot.(loglog ~h ~spec:[ RGB (0,255,0); LineStyle 2; Marker "+" ] ~x:x y) in 
-let _ = Plot.subplot h 0 1 in 
+let _ = Plot.(loglog ~h ~spec:[ RGB (0,255,0); LineStyle 2; Marker "+" ] ~x:x y) in
+let _ = Plot.subplot h 0 1 in
 let _ = Plot.set_xlabel h "Index of Input Data Y" in
 let _ = Plot.set_ylabel h "Input Data Y" in
 let _ = Plot.(loglog ~h ~spec:[ RGB (0,0,255); LineStyle 1; Marker "*" ] y) in
-let _ = Plot.subplot h 1 0 in 
+let _ = Plot.subplot h 1 0 in
 let _ = Plot.set_xlabel h "Input Data X" in
 let _ = Plot.set_ylabel h "Input Data Y" in
 let _ = Plot.semilogx ~h ~x:x y in
-let _ = Plot.subplot h 1 1 in 
+let _ = Plot.subplot h 1 1 in
 let _ = Plot.set_xlabel h "Index of Input Data Y" in
 let _ = Plot.set_ylabel h "Input Data Y" in
 let _ = Plot.semilogy ~h y in
@@ -517,8 +517,7 @@ A `qqplot` displays a quantile-quantile plot of the quantiles of the sample data
 ```ocaml
 let y = Mat.(gaussian 100 1 *$ 10.) in
 let x = Mat.gaussian 200 1 in
-let h = Plot.create ~m:2 ~n:2 "" in
-Plot.set_background_color h 28 28 28;
+let h = Plot.create ~m:2 ~n:2 "plot_025.png" in
 
 Plot.subplot h 0 0;
 Plot.set_title h "Gaussian vs. Gaussian Sample";
@@ -546,14 +545,13 @@ Plot.qqplot ~h y ~pd:(fun p ->  Stats.Cdf.chisq_Pinv p 10.);
 
 Plot.output h;;
 ```
-![QQ-plot](https://gist.githubusercontent.com/jzstark/dec579b428c5a0109e3900d80117b627/raw/4e51ab9fec3ac90b726ee2bc1829a31b2c498498/plot_023.png)
+[[image/plot_025.png]]
 
 `probplot` is similar to `qqplot`. It contains two special cases: `normplot` for when the given theoretical distribution is Normal distribution, and `wblplot` for Weibull Distribution. Here is an example of them.
 
 ```ocaml
 let x = Mat.empty 200 1 |> Mat.map (fun _ -> Stats.Rnd.weibull 1.2 1.5) in
-let h = Plot.create ~m:1 ~n:2 "" in
-Plot.set_background_color h 28 28 28;
+let h = Plot.create ~m:1 ~n:2 "plot_026.png" in
 
 Plot.subplot h 0 0;
 Plot.set_title h "Random Weibull Sample vs. Std Normal Dist";
@@ -569,7 +567,7 @@ Plot.wblplot ~h ~lambda:1.2 ~k:1.5 x;
 
 Plot.output h;;
 ```
-![probplot](https://gist.githubusercontent.com/jzstark/dec579b428c5a0109e3900d80117b627/raw/6e4db4bc9e5a5630fab94bf72e44c1b0f08d9e3c/plot_024.png)
+[[image/plot_026.png]]
 
 
 ### Plot Specification
