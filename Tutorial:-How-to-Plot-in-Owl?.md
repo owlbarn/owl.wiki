@@ -531,7 +531,7 @@ Plot.subplot h 0 1;
 Plot.set_title h "Gaussian vs. Default Dist";
 Plot.set_ylabel h "Quantiles of Input Sample";
 Plot.set_xlabel h "Normal Distribution Quantiles";
-Plot.qqplot ~h y ~spec:[RGB (0,128,255)];
+Plot.(qqplot ~h y ~spec:[RGB (0,128,255)]);
 
 Plot.subplot h 1 0;
 Plot.set_title h "Gaussian vs. Rayleigh Dist";
