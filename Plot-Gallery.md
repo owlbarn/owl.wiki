@@ -33,3 +33,79 @@ Plot.spy ~h z;
 Plot.output h;;
 ```
 [[image/gallery_001.png]]
+
+### `#2` Using mesh plot to display 2D curves in different planes
+
+For large sets of 2D plots, there are too few distinguishable colors to
+differentiate curves by color, but giving each curve its own plot
+produces too many plots for convenient viewing.  It's sometimes useful
+to look at such curves both overlaid on one 2D plot, and
+also laid out as if in three dimensions, with each 2D plot
+seeming to be in its its own plane.  Whether this is useful depends on
+the curves, but if it works, it can be especially useful when you want to compare
+related families of curves.  In the example below, notice that
+overlapping curves make the 2D plots confusing in some regions.  The 3D
+plots clarify the patterns in each family. There are nevertheless
+relationships that can be seen more precisely in the 2D plots, so it's
+useful to display plots of both kinds for each family of curves.
+The code is rather long, so I'll display the plots first:
+
+![2x2 array of four plots, 2D on left, 3D on right](http://members.logical.net/~marshall/2D3Dexample.png)
+
+Here's the code:
+```ocaml
+(* Generate some contrived data that will illustrate utility of 2D/3D plotting.
+   This will require several lines of code. *)
+let num_points = 500 in
+let num_plots = 25 in
+let gauss mean sd x = Owl.Stats.Pdf.gaussian (x +. mean) sd in
+let idx_to_mean idx =
+  let i = float (num_plots - idx) in
+  if idx <= num_plots/3 then i /. 8. else (i /. 8.) +. 1.  in
+let idx_to_sd idx = 
+  let i = float (num_plots - idx) in
+  if idx <= num_plots/2 then i /. 10. else (i /. 7.) in
+let xs, ys = Mat.meshgrid (-9.) 4. 1. (float num_plots) num_points num_plots in
+(* xs: Each row (with the same values) will be input to a different function.
+   ys: Each column simply contains (ignored) indexes to different functions. *)
+let zs = Mat.mapi (fun i j e -> gauss (idx_to_mean i) (idx_to_sd i) e) xs in
+let shifts = Mat.(repeat ~axis:1 ((sequential num_plots 1) /$ 5.) num_points) in
+let zs' = Mat.(zs + shifts) in
+
+(* Plot families of 2D curves in both two (left) and three (right) dimensions *)
+let open Plot in
+(* configuration specifications: *)
+let line_color = RGB (0,25,200) in
+let mesh_spec = [NoMagColor; line_color; (* plot line color in 3D plots *)
+                 ZLine X;         (* make disconnected 2D curves in 3D plots *)
+                 Azimuth 15.; Altitude 30.] in
+let plot_spec = [line_color] in   (* plot-line color in 2D plots*)
+let font_size = 3.25 in
+
+(* create page and add plots: *)
+let h = create ~m:2 ~n:2 "2D3Dexample.png" in (* 2x2 layout of plots *)
+set_background_color h 255 255 255;
+set_pen_size h 0.5;    (* smaller lines are easier to see on the 3D plots *)
+
+(* first family of curves, using zs: *)
+subplot h 0 0;
+set_font_size h font_size;
+set_foreground_color h 90 0 20; (* gray grid and tick marks *)
+plot ~h ~spec:plot_spec xs zs;  (* note zs, not ys, gives the y-axis values *)
+subplot h 0 1;
+set_font_size h font_size;
+set_foreground_color h 90 0 20;
+mesh ~h ~spec:mesh_spec xs ys zs; (* here zs gives z-axis values. *)
+
+(* second family of curves, using zs': *)
+subplot h 1 0;
+set_font_size h font_size;
+set_foreground_color h 90 0 20;
+plot ~h ~spec:plot_spec xs zs';
+subplot h 1 1;
+set_font_size h font_size;
+set_foreground_color h 90 0 20;
+mesh ~h ~spec:mesh_spec xs ys zs';
+output h;;
+```
+-[mars0i](https://github.com/mars0i)
