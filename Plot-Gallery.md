@@ -81,7 +81,7 @@ let open Plot in
 (* configuration specifications: *)
 let line_color = RGB (0,25,200) in
 let mesh_spec = [NoMagColor; line_color; (* plot line color in 3D plots *)
-                 ZLine X;         (* make disconnected 2D curves in 3D plots *)
+                 ZLine X;   (* make disconnected 2D curves in 3D plots *)
                  Azimuth 25.; Altitude 40.] in
 let plot_spec = [line_color] in   (* plot-line color in 2D plots*)
 let font_size = 3.25 in
