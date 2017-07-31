@@ -18,6 +18,8 @@ There is a series of tutorials to help you in getting familiar with Owl.
 
 * [Tutorial 8: Algorithmic Differentiation](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Algorithmic-Differentiation)
 
+* [Tutorial 9: Scripting and Zoo System](https://github.com/ryanrhymes/owl/wiki/Tutorial-9:-Scripting-and-Zoo-System)
+
 You can find the roadmap and future plan of Owl as below.
 
 [Future Plan](https://github.com/ryanrhymes/owl/wiki/Future-Plan)
