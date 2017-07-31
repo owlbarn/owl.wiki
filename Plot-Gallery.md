@@ -42,8 +42,8 @@ produces too many plots for convenient viewing.  It's sometimes useful
 to look at such curves both overlaid on one 2D plot, and
 also laid out as if in three dimensions, with each 2D plot
 seeming to be in its its own plane.  Whether this is useful depends on
-the curves--but if it works, it can be especially useful when you want to 
-comparerelated families of curves.  In the example below, notice that
+the curves.  If it works, it can be especially useful when you want to 
+compare related families of curves.  In the example below, notice that
 overlapping curves make the 2D plots confusing in some regions.  The 3D
 plots to the right of each 2D plot present exactly the same data, with each
 curve in a separate plane.  This representation clarifies the patterns in each family 
