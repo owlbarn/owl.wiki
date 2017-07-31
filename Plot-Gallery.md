@@ -53,7 +53,10 @@ curves.) The code is rather long, so I'll display the plots first:
 
 ![2x2 array of four plots, 2D on left, 3D on right](http://members.logical.net/~marshall/2D3Dexample.png)
 
-Here's the code:
+Here's the code.  The trick that makes the `mesh` function display the curves
+without surfaces between them--so it looks like there are separate 2D curves
+in different planes--is `Zline X` in the spec parameter list for `mesh`.
+
 ```ocaml
 (* Generate some contrived data that will illustrate utility of 2D/3D plotting.
    This will require several lines. *)
