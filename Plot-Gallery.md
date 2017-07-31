@@ -56,7 +56,7 @@ curves.) The code is rather long, so I'll display the plots first:
 Here's the code:
 ```ocaml
 (* Generate some contrived data that will illustrate utility of 2D/3D plotting.
-   This will require several lines of code. *)
+   This will require several lines. *)
 let num_points = 500 in
 let num_plots = 25 in
 let gauss mean sd x = Owl.Stats.Pdf.gaussian (x +. mean) sd in
