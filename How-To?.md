@@ -1,6 +1,6 @@
 ### `#0` How to quickly try out the latest build?
 
-This is easy by simply pulling Owl's docker image.
+This can be achieved by simply pulling Owl's docker image.
 ```bash
 docker pull ryanrhymes/owl
 docker run -t -i ryanrhymes/owl
