@@ -51,7 +51,7 @@ of curves. (There are nevertheless relationships that can be seen more precisely
 in the 2D plots, so it's useful to display plots of both kinds for each family of 
 curves.) The code is rather long, so I'll display the plots first:
 
-![2x2 array of four plots, 2D on left, 3D on right](http://members.logical.net/~marshall/2D3Dexample.png?maxAge=2592000)
+![2x2 array of four plots, 2D on left, 3D on right](http://members.logical.net/~marshall/2D3Dexample.png?maxAge=2592001)
 
 Here's the code.  The trick that makes the `mesh` function display the curves
 without surfaces between them--so it looks like there are separate 2D curves
