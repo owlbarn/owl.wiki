@@ -1,4 +1,4 @@
-### `#0` How to try out the latest build quickly?
+### `#0` How to quickly try out the latest build?
 
 This is easy by simply pulling Owl's docker image.
 ```bash
