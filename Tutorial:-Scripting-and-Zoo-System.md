@@ -42,7 +42,7 @@ owl -upload myscript
 The `owl -upload` command simply uploads all the files in `myscript` as a bundle to your `gist.github.com` page.
 
 
-## Import in Script
+## Import in Another Script
 
 The bundle Alice uploaded before is assigned a unique `id`, i.e. `9f0892ab2b96f81baacd7322d73a4b08`. In order to use the `sqr_magic` function, Bob only needs to use `#zoo` directive in his script, i.e., `bob.ml`.
 
@@ -62,7 +62,6 @@ That's all. Zoo system is not complicated at all. There will be more features to
 
 ```bash
 $ owl
-
 Owl's Zoo System
 
 Usage:
