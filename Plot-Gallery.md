@@ -81,9 +81,8 @@ let open Plot in
 (* configuration specifications: *)
 let line_color = RGB (0,25,200) in
 let mesh_spec = [NoMagColor; line_color; (* plot line color in 3D plots *)
-                 ZLine X;   (* make disconnected 2D curves in 3D plots *)
-                 Azimuth 25.; Altitude 40.] in
-let plot_spec = [line_color] in   (* plot-line color in 2D plots*)
+                 ZLine X]    (* make disconnected 2D curves in 3D plots *)
+let plot_spec = [line_color] in           (* plot-line color in 2D plots*)
 let font_size = 3.25 in
 
 (* create page and add plots: *)
@@ -99,7 +98,7 @@ plot ~h ~spec:plot_spec xs zs;  (* note zs, not ys, gives the y-axis values *)
 subplot h 0 1;
 set_font_size h font_size;
 set_foreground_color h 90 0 20;
-mesh ~h ~spec:mesh_spec xs ys zs; (* here zs gives z-axis values. *)
+mesh ~h ~spec:(mesh_spec @ [Azimuth 25.; Altitude 40.] xs ys zs; (* zs = z-axis *)
 
 (* second family of curves, using zs': *)
 subplot h 1 0;
@@ -109,7 +108,7 @@ plot ~h ~spec:plot_spec xs zs';
 subplot h 1 1;
 set_font_size h font_size;
 set_foreground_color h 90 0 20;
-mesh ~h ~spec:mesh_spec xs ys zs';
+mesh ~h ~spec:(mesh_spec @ [Azimuth 15.; Altitude 15.]) xs ys zs';
 
 output h;;
 ```
