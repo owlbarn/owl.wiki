@@ -5,6 +5,7 @@ This can be achieved by simply pulling Owl's docker image.
 docker pull ryanrhymes/owl
 docker run -t -i ryanrhymes/owl
 ```
+If you want to run Owl on different platforms such as ARM, please refer [here](https://github.com/ryanrhymes/owl#run-owl-on-different-platforms) for more details.
 
 
 ### `#1` How to make toplevel automatically load Owl when it starts?
