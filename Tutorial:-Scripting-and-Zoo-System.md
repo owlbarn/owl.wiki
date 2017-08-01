@@ -10,7 +10,7 @@ Our scenario is very simple: Alice is a data analyst and uses Owl in her daily j
 Now let me demonstrate how Alice manages to do so in the following, step by step.
 
 
-## Create Script
+## Create A Script
 
 First, Alice needs to create a folder (e.g., `myscript` folder) for her shared script. She needs at least two files in this folder. The first one is of course the file (i.e., `coolmodule.ml`) implementing the function as below. The function `sqr_magic` returns the square of a magic matrix, it is quite useless in reality but serves as an example here.
 
@@ -53,7 +53,7 @@ The bundle Alice uploaded before is assigned a unique `id`, i.e. `9f0892ab2b96f8
 let _ = Coolmodule.sqr_magic 4 |> Owl.Mat.print
 ```
 
-Bob's script is very simple, but one thing worth pointing out is that Zoo system will automatically download the bundle of a given id if it is not cached locally. You may also want to use `chmod +x bob.ml` to make the script executable.
+Bob's script is very simple, but there are a couple of things worth pointing out: (1) Zoo system will automatically download the bundle of a given id if it is not cached locally; (2) All the `ml` files in the bundle will be imported as modules, so you need to use `Coolmodule.sqr_magic` to access the function. Lastly, you may also want to use `chmod +x bob.ml` to make the script executable.
 
 
 ## More Options
