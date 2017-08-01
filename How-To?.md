@@ -1,4 +1,13 @@
-### `#0` How to make toplevel automatically load Owl when it starts?
+### `#0` How to try out the latest build quickly?
+
+This is easy by simply pulling Owl's docker image.
+```bash
+docker pull ryanrhymes/owl
+docker run -t -i ryanrhymes/owl
+```
+
+
+### `#1` How to make toplevel automatically load Owl when it starts?
 
 You can edit the `.ocamlinit` file in your home directory by adding the following lines.
 ```ocaml
