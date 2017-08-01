@@ -54,7 +54,7 @@ let _ = Coolmodule.sqr_magic 4 |> Owl.Mat.print
 ```
 
 Bob's script is very simple, but there are a couple of things worth pointing out: (1) Zoo system will automatically download the bundle of a given id if it is not cached locally; (2) All the `ml` files in the bundle will be imported as modules, so you need to use `Coolmodule.sqr_magic` to access the function. Lastly, you may also want to use `chmod +x bob.ml` to make the script executable.
-
+Note that to use `#zoo` directive in `utop` you need to manually load the `owl_zoo` library with `#require "owl_zoo";;`. You may want to make `utop` load the library automatically by adding this line to `~/.ocamlinit`.
 
 ## More Options
 
