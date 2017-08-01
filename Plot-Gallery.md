@@ -51,7 +51,7 @@ of curves. (There are nevertheless relationships that can be seen more precisely
 in the 2D plots, so it's useful to display plots of both kinds for each family of 
 curves.) The code is rather long, so I'll display the plots first:
 
-![2x2 array of four plots, 2D on left, 3D on right](http://members.logical.net/~marshall/2D3Dexample.png)
+![2x2 array of four plots, 2D on left, 3D on right](http://members.logical.net/~marshall/2D3Dexample.png?maxAge=2592001)
 
 Here's the code.  The trick that makes the `mesh` function display the curves
 without surfaces between them--so it looks like there are separate 2D curves
@@ -81,9 +81,8 @@ let open Plot in
 (* configuration specifications: *)
 let line_color = RGB (0,25,200) in
 let mesh_spec = [NoMagColor; line_color; (* plot line color in 3D plots *)
-                 ZLine X;   (* make disconnected 2D curves in 3D plots *)
-                 Azimuth 25.; Altitude 40.] in
-let plot_spec = [line_color] in   (* plot-line color in 2D plots*)
+                 ZLine X]    (* make disconnected 2D curves in 3D plots *)
+let plot_spec = [line_color] in           (* plot-line color in 2D plots*)
 let font_size = 3.25 in
 
 (* create page and add plots: *)
@@ -99,7 +98,7 @@ plot ~h ~spec:plot_spec xs zs;  (* note zs, not ys, gives the y-axis values *)
 subplot h 0 1;
 set_font_size h font_size;
 set_foreground_color h 90 0 20;
-mesh ~h ~spec:mesh_spec xs ys zs; (* here zs gives z-axis values. *)
+mesh ~h ~spec:(mesh_spec @ [Azimuth 25.; Altitude 40.] xs ys zs; (* zs = z-axis *)
 
 (* second family of curves, using zs': *)
 subplot h 1 0;
@@ -109,7 +108,7 @@ plot ~h ~spec:plot_spec xs zs';
 subplot h 1 1;
 set_font_size h font_size;
 set_foreground_color h 90 0 20;
-mesh ~h ~spec:mesh_spec xs ys zs';
+mesh ~h ~spec:(mesh_spec @ [Azimuth 15.; Altitude 15.]) xs ys zs';
 
 output h;;
 ```
