@@ -39,7 +39,7 @@ Now, Alice needs to distribute the files in `myscript` folder. The distribution 
 owl -upload myscript
 ```
 
-The `owl -upload` command simply uploads all the files in `myscript` as a bundle to your `gist.github.com` page.
+The `owl -upload` command simply uploads all the files in `myscript` as a bundle to your `gist.github.com` page. The command will print out the url after a successful upload. In our case, you can check [this page](https://gist.github.com/9f0892ab2b96f81baacd7322d73a4b08).
 
 
 ## Import in Another Script
