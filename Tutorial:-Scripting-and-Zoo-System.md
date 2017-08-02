@@ -65,12 +65,13 @@ That's all. Zoo system is not complicated at all. There will be more features to
 $ owl
 Owl's Zoo System
 
-Usage:
+Usage: 
   owl [utop options] [script-file]	execute an Owl script
   owl -upload [gist-directory]		upload code snippet to gist
   owl -download [gist-id]		download code snippet from gist
   owl -remove [gist-id]			remove a cached gist
   owl -update [gist-ids]		update (all if not specified) gists
+  owl -run [gist-id]			run a self-contained gist
   owl -info [gist-ids]			show the basic information of a gist
   owl -list				list all the cached gists
   owl -help				print out help information
