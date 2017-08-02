@@ -17,3 +17,8 @@ You can edit the `.ocamlinit` file in your home directory by adding the followin
 open Owl
 ```
 If you don't want to open Owl module, please remove the `open Owl`. If you use `utop` rather than OCaml's default toplevel, remove the redundant `#use "topfind"`.
+
+
+### `#2` How to check the performance of Linalg module?
+
+Calling the `Linalg.Generic.peakflops ()` function will return you the number of float operations per second (flops). This number is derived by calculating the amount of time spent in multiplying two `2000 x 2000` matrices. Julia provides the same function and you can use this to compare two.
