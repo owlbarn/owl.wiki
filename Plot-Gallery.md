@@ -55,7 +55,12 @@ curves.) The code is rather long, so I'll display the plots first:
 
 Here's the code.  The trick that makes the `mesh` function display the curves
 without surfaces between them--so it looks like there are separate 2D curves
-in different planes--is `Zline X` in the spec parameter list for `mesh`.
+in different planes--is `Zline X` in the spec parameter list for `mesh`.  Notice that
+the values in the `zs` and `zs'` matrices--i.e. the heights of the curves--are displayed 
+as *y* values in the 2D plots but as *z* values in the 3D plots.  These are values of
+the functions at coordinates given in the `xs` matrix.  Those coordinates are the same
+in every row of `xs`.  The values in the `ys` matrix have no real meaning; they are the 
+same in every column and are arbitrary integers that index the 2D curves.)
 
 ```ocaml
 (* Generate some contrived data that will illustrate utility of 2D/3D plotting.
