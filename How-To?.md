@@ -33,3 +33,8 @@ let x = Mat.uniform 1000 1000 in
 let f () = Mat.sum x in
 Owl.Utils.time f;;
 ```
+
+### `#4` How to concatenate a list of ndarrays/matrice?
+
+
+### `#5` How to split an ndarray?
