@@ -166,14 +166,14 @@ let s = [ [-2]; [0;-1;3] ] in
 You can also iterate all slices along selected axes by calling `iter_slice` or `iteri_slice` functions. E.g., in `iteri_slice axis x`, `x` is the input data, and `axis` is an `int array` containing the indices of the axes that we can want to iterate. Note that the order of the indices in `axis` can be arbitrary, not necessarily in increasing order.
 
 Again, a simple example will make everything clear. I will use a 3-dimensional array in the following example. E.g., a ndarray of dimension
-`[|2; 2; 3|]`, `slice [0] x` takes the following slices in order
+`[|2; 2; 3|]`, `iter_slice [0] x` takes the following slices in order
 
 ```bash
 slice `[ [0]; []; [] ]`;
 slice `[ [1]; []; [] ]`;
 ```
 
-Another example, `slice [1] x` will visit the slices in the following order:
+Another example, `iter_slice [1] x` will visit the slices in the following order:
 
 ```bash
 slice `[ []; [0]; [] ]`;
@@ -181,7 +181,7 @@ slice `[ []; [1]; [] ]`;
 slice `[ []; [2]; [] ]`;
 ```
 
-Third example, `slice [1;0] x` will visit the slices in the following order:
+Third example, `iter_slice [1;0] x` will visit the slices in the following order:
 
 ```bash
 slice `[ [0]; [0]; [] ]`;
@@ -192,7 +192,7 @@ slice `[ [0]; [2]; [] ]`;
 slice `[ [1]; [2]; [] ]`;
 ```
 
-Fourth example, `slice [0;1] x` will visit the slices in the following order:
+Fourth example, `iter_slice [0;1] x` will visit the slices in the following order:
 
 ```bash
 slice `[ [0]; [0]; [] ]`;
