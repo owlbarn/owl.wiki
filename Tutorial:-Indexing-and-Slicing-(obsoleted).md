@@ -1,3 +1,5 @@
+**This is tutorial is obsoleted. The content on this page is only valid for Owl < 0.2.7**
+
 Indexing and slicing is arguably one of the most important functions in any numerical library. The flexible design can significantly reduce the code and enable us to write concise algorithms. In this tutorial, I will present how to use `slice` function in Owl.
 
 Before we start, let's clarify some things.
