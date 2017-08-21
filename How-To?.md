@@ -41,7 +41,7 @@ Owl.Utils.time f;;
 
 
 
-### `#5` How to make one-hot vectors?
+### `#6` How to make one-hot vectors?
 
 ```ocaml
 let x = Mat.zeros 4 4;;
