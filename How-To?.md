@@ -38,3 +38,12 @@ Owl.Utils.time f;;
 
 
 ### `#5` How to split an ndarray?
+
+
+
+### `#5` How to make one-hot vectors?
+
+```ocaml
+let x = Mat.zeros 4 4;;
+Mat.set_index x [| Utils.range 0 3; [|3;2;1;0|] |] [|1.|];;
+```
