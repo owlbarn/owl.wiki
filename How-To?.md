@@ -36,9 +36,15 @@ Owl.Utils.time f;;
 
 ### `#4` How to concatenate a list of ndarrays?
 
+```ocaml
+Arr.concatenate ~axis:0 [|x; y; z|];;
+```
 
 ### `#5` How to split an ndarray?
 
+```ocaml
+Arr.split ~axis:0 [|2;4;2|] x;;
+```
 
 
 ### `#6` How to make one-hot vectors?
