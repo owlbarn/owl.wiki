@@ -53,5 +53,5 @@ Mat.set_index x [| Utils.range 0 3; [|3;2;1;0|] |] [|1.|];;
 ### `#7` How to circular shift the columns/rows of a matrix?
 
 ```ocaml
-Mat.get_slice [ R []; [1;2;3;0] ] x;;
+Mat.get_slice [ R []; L [1;2;3;0] ] x;;
 ```
