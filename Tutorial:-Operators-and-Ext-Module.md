@@ -47,6 +47,10 @@ The operators have been included in each `Ndarray` and `Matrix` module. The foll
 | `<.$`    | `x <.$ y`    | element-wise cmp  | Dense        | both           |
 | `>=.$`   | `x >=.$ y`   | element-wise cmp  | Dense        | both           |
 | `<=.$`   | `x <=.$ y`   | element-wise cmp  | Dense        | both           |
+| `=~`     | `x =~ y`     | approx `=`        | Dense        | both           |
+| `=~$`    | `x =~$ y`    | approx `=$`       | Dense        | both           |
+| `=~.`    | `x =~. y`    | approx `=.`       | Dense        | both           |
+| `=~.$`   | `x =~.$ y`   | approx `=.$`      | Dense        | both           |
 | `%`      | `x % y`      | mod divide        | Dense        | both           |
 | `%$`     | `x %$ a`     | mod divide scalar | Dense        | both           |
 | `**`     | `x ** y`     | power function    | Dense        | both           |
