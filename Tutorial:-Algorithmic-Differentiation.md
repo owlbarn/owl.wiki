@@ -221,11 +221,19 @@ let make_network wndsz vocabsz =
   |> get_network
 ```
 
-However, the generated computation graph is way more complicated due to LSTM's internal recurrent structure. You can download the [PDF file](image/plot_029.pdf) for better image quality.
+However, the generated computation graph is way more complicated due to LSTM's internal recurrent structure. You can download the [PDF file](image/plot_30.pdf) for better image quality.
 
 [[image/plot_030.png]]
 
 
+
+## Example 8: Computation Graph of Google's Inception
+
+If the computation graph above hasn't scared you yet, here is another one generated from Google's Inception network for image classification. I will not paste the code here since the definition of the network per se is already quite complicated. You can use Owl's zoo system `#zoo "6dfed11c521fb2cd286f2519fb88d3bf"`.
+
+The image below is too small to check details, please download the [PDF file here](image/plot_31.pdf).
+
+[[image/plot_031.png]]
 
 
 
