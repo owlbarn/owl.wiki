@@ -223,7 +223,7 @@ let make_network wndsz vocabsz =
 
 However, the generated computation graph is way more complicated due to LSTM's internal recurrent structure.
 
-[[image/plot_030.pdf]]
+[[image/plot_030.png]]([[image/plot_029.pdf]])
 
 
 
