@@ -221,7 +221,7 @@ let make_network wndsz vocabsz =
   |> get_network
 ```
 
-However, the generated computation graph is way more complicated due to LSTM's internal recurrent structure. You can download the [PDF file](https://raw.githubusercontent.com/wiki/ryanrhymes/owl/image/plot_030.pdf) for better image quality.
+However, the generated computation graph is way more complicated due to LSTM's internal recurrent structure. You can download the [PDF file here](https://raw.githubusercontent.com/wiki/ryanrhymes/owl/image/plot_030.pdf) for better image quality.
 
 [[image/plot_030.png]]
 
