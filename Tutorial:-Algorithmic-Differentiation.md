@@ -204,4 +204,29 @@ The computation graph for this neural network become a bit more complicated now.
 
 
 
+## Example 7: Computation Graph of LSTM Network
+
+How about LSTM network? The following definition seems much lighter than convolutional neural network in the previous example.
+
+```ocaml
+open Neural.S
+open Neural.S.Graph
+
+let make_network wndsz vocabsz =
+  input [|wndsz|]
+  |> embedding vocabsz 40
+  |> lstm 128
+  |> linear 512 ~act_typ:Activation.Relu
+  |> linear vocabsz ~act_typ:Activation.Softmax
+  |> get_network
+```
+
+However, the generated computation graph is way more complicated due to LSTM's internal recurrent structure.
+
+[[image/plot_030.pdf]]
+
+
+
+
+
 Enjoy Owl! Happy hacking!
