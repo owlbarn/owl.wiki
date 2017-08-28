@@ -74,27 +74,23 @@ As you see, you can just keep calling `diff` to get higher and higher-order deri
 Gradient Descent (GD) is a popular numerical method for calculating the optimal value for a given function. Often you need to hand craft the derivative of your function `f` before plugging into gradient descendent algorithm. With `Algodiff`, derivation can be done easily. The following several lines of code define the skeleton of GD.
 
 ```ocaml
-open Algodiff.D;;
+open Algodiff.D
 
-let gd f x eta epsilon =
-  let rec desc xt =
-    let g = grad f xt in
-    if (unpack_flt g) < (unpack_flt epsilon) then xt
-    else desc Maths.(xt - eta * g)
-  in
-  desc x
-;;
+let rec desc ?(eta=F 0.01) ?(eps=1e-6) f x =
+  let g = (diff f) x in
+  if (unpack_flt g) < eps then x
+  else desc ~eta ~eps f Maths.(x - eta * g);;
 ```
 
-Now let's define a function we want to optimise, then plug it into `gd` function.
+Now let's define a function we want to optimise, then plug it into `desc` function.
 
 ```ocaml
 let f x = Maths.(sin x + cos x);;
 
-let x_min = gd f (F 0.) (F 0.5) (F 0.00001);;
+let x_min = desc f (F 0.1);;
 ```
 
-Because we started searching from `0.`, the `gd` function successfully found the local minimum at `-2.35619175250552448`. You can visually verify that by plotting it out.
+Because we started searching from `0.`, the `desc` function successfully found the local minimum at `-2.35619175250552448`. You can visually verify that by plotting it out.
 
 ```ocaml
 let g x = sin x +. cos x in
@@ -103,7 +99,31 @@ Plot.plot_fun g (-5.) 5.;;
 
 
 
-## Example 3: Backpropagation in Neural Network
+## Example 3: Newton's Algorithm
+
+Newton's method is a root-finding algorithm by successively searching for better approximation of the root. The Newton's method converges faster than gradient descent. The following implementation calculates the exact hessian of `f` which in practice is very expensive operation.
+
+```ocaml
+open Algodiff.D
+
+let rec newton ?(eta=F 0.01) ?(eps=1e-6) f x =
+  let g, h = (gradhessian f) x in
+  if (Maths.l2norm g |> unpack_flt) < eps then x
+  else newton ~eta ~eps f Maths.(x - eta * g *@ (inv h));;
+```
+
+Now we can apply `newton` to find the extreme value of `Maths.(cos x |> sum)`.
+
+```ocaml
+let _ =
+  let f x = Maths.(cos x |> sum) in
+  let y = newton f (Mat.uniform 1 2) in
+  Mat.print y;;
+```
+
+
+
+## Example 4: Backpropagation in Neural Network
 
 Now let's talk about the hyped neural network. Backpropagation is the core of all neural networks, actually it is just a special case of reverse mode AD. Therefore, we can write up the backpropagation algorithm from scratch easily with the help of `Algodiff` module.
 
@@ -126,6 +146,32 @@ let backprop nn eta x y =
 Yes, we just used only 13 lines of code to implement the backpropagation. Actually, with some extra coding, we can make a smart application to recognise handwritten digits. E.g., running the application will give you the following prediction on handwritten digit `6`. The code has been included in Owl's example and you can find the complete example in [`test_mnist.ml`](https://github.com/ryanrhymes/owl/blob/master/examples/test_mnist.ml)
 
 [[https://3.bp.blogspot.com/-Rq2vc0tYgV8/WMR9J9aI94I/AAAAAAAANXw/HG-JRVG8D6QHaaoX_0-qkzk99fTh1zUIACLcB/s1600/Screen%2BShot%2B2017-03-11%2Bat%2B22.40.56.png]]
+
+
+## Example 5: Computation Graph of Simple Functions
+
+Backward mode generates and maintains a computation graph in order to back propagate the error. The computation graph is very helpful in both debugging and understanding the characteristic of your numerical functions. Owl provides two functions to facilitate you in generating computation graphs.
+
+```ocaml
+val to_trace: t list -> string  (* print out the trace in human-readable format *)
+
+val to_dot : tlist -> string    (* print out the computation graph in dot format *)
+```
+
+`to_trace` is useful when the graph is small and you can print it out on the terminal then observe it directly. `to_dot` is more useful when the graph grows bigger since you can use specialised visualisation tools to generate professional figures, such as Graphviz.
+
+In the following, I will showcase several computation graphs. However, I will skip the details of how to generate these graphs since you can find out in the [Owl's examples](https://github.com/ryanrhymes/owl/blob/master/examples/computation_graph.ml).
+
+Let's start with a simple function as below.
+
+```ocaml
+let f x y = Maths.((x * sin (x + x) + ( F 1. * sqrt x) / F 7.) * (relu y) |> sum)
+```
+
+The generated computation graph looks like this.
+
+[[image/gallery_028.png]]
+
 
 
 Enjoy Owl! Happy hacking!
