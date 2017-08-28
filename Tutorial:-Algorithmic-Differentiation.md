@@ -170,7 +170,8 @@ let f x y = Maths.((x * sin (x + x) + ( F 1. * sqrt x) / F 7.) * (relu y) |> sum
 
 The generated computation graph looks like this.
 
-[[image/gallery_028.png]]
+[[image/plot_028.png]]
+
 
 
 
