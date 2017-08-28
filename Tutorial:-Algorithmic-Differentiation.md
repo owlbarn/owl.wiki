@@ -174,5 +174,34 @@ The generated computation graph looks like this.
 
 
 
+## Example 6: Computation Graph of VGG-like Neural Network
+
+Let's define a VGG-like neural network as below.
+
+```ocaml
+open Neural.S
+open Neural.S.Graph
+
+let make_network input_shape =
+  input input_shape
+  |> normalisation ~decay:0.9
+  |> conv2d [|3;3;3;32|] [|1;1|] ~act_typ:Activation.Relu
+  |> conv2d [|3;3;32;32|] [|1;1|] ~act_typ:Activation.Relu ~padding:VALID
+  |> max_pool2d [|2;2|] [|2;2|] ~padding:VALID
+  |> dropout 0.1
+  |> conv2d [|3;3;32;64|] [|1;1|] ~act_typ:Activation.Relu
+  |> conv2d [|3;3;64;64|] [|1;1|] ~act_typ:Activation.Relu ~padding:VALID
+  |> max_pool2d [|2;2|] [|2;2|] ~padding:VALID
+  |> dropout 0.1
+  |> fully_connected 512 ~act_typ:Activation.Relu
+  |> linear 10 ~act_typ:Activation.Softmax
+  |> get_network
+```
+
+The computation graph for this neural network become a bit more complicated now.
+
+[[image/plot_029.png]]
+
+
 
 Enjoy Owl! Happy hacking!
