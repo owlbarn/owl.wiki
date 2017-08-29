@@ -116,7 +116,7 @@ let train () =
   Graph.train_cnn ~params network x y |> ignore
 ```
 
-After the training is finished, you can call `Graph.model_cnn` to generate a functional model to perform inference.
+After the training is finished, you can call `Graph.model_cnn` to generate a functional model to perform inference. Moreover, `Graph` module also provides functions such as `save`, `load`, `print`, `to_string` and so on to help you in manipulating the neural network.
 
 ```ocaml
 let model = Graph.model_cnn network;;
