@@ -83,6 +83,35 @@ The `Linalg` has the following module structure.
 
 
 
-## Examples
+## Example 1 - Simple Linear Regression
 
-TODO ...
+The code snippet below first generates some random data, then using `linreg` function to perform a simple linear regression and plots the data as well as the regression line.
+
+```ocaml
+let generate_data () =
+  let x = Mat.uniform 500 1 in
+  let p = Mat.uniform 1 1 in
+  let y = Mat.(x *@ p + gaussian ~sigma:0.05 500 1) in
+  x, y
+
+let t1_sol () =
+  let x, y = generate_data () in
+  let h = Plot.create "plot_t1.png" in
+  let a, b = Linalg.D.linreg x y in
+  let y' = Mat.(x *$ b +$ a) in
+  Plot.scatter ~h x y;
+  Plot.plot ~h ~spec:[ RGB (0,255,0) ] x y';
+  Plot.output h
+```
+
+
+## Example 2 - LU Factorisation
+
+
+## Example 3 - Singular Value Decomposition
+
+
+## Example 4 - Eigenvalues
+
+
+## Example 5 - Inverse of Matrices
