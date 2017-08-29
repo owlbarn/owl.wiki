@@ -133,6 +133,16 @@ You can have a look at Owl's [MNIST CNN example](https://github.com/ryanrhymes/o
 In the following, I will present several neural networks defined in Owl. All have been included in Owl's [examples](https://github.com/ryanrhymes/owl/tree/master/examples) and can be run separately. If you are interested in the computation graph Owl generated for these networks, you can also have a look at [this tutorial on `Algodiff`](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Algorithmic-Differentiation).
 
 
+### Multilayer Perceptron (MLP) for MNIST
+
+```ocaml
+let make_network input_shape =
+  input input_shape
+  |> linear 300 ~act_typ:Activation.Tanh
+  |> linear 10 ~act_typ:Activation.Softmax
+  |> get_network
+```
+
 ### Simple Convolutional Neural Network for MNIST
 
 ```ocaml
