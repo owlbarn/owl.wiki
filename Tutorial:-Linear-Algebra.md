@@ -1,6 +1,7 @@
 This tutorial will briefly cover the linear algebra in Owl. Specifically, I will introduce: 1) low-level interface to CBLAS and LAPACKE; 2) high-level wrapper functions in `Linalg` module; 3) some simple examples.
 
 
+
 ## Low-level Interface to CBLAS & LAPACKE
 
 Owl has implemented the full interface to CBLAS and LAPACKE. Comparing to Julia which chooses to interface to BLAS/LAPACK, you might notice the extra `C` in `CBLAS` and `E` in `LAPACKE` since they are the corresponding C-interface. It is often believed that C-interface can lead to degraded performance due to the extra overhead. However, it turns out you cannot really notice any difference at all in practice when dealing with medium or large problems.
@@ -10,6 +11,7 @@ Owl has implemented the full interface to CBLAS and LAPACKE. Comparing to Julia 
 - [Owl_lapacke_generated module](https://github.com/ryanrhymes/owl/blob/master/lib/owl_lapacke_generated.mli) provides the raw interface to LAPACKE functions (over 1,000) which also have the same names defined in [lapacke.h](https://raw.githubusercontent.com/ryanrhymes/owl/master/lib/lapacke.h).
 
 - [Owl_lapacke module](https://github.com/ryanrhymes/owl/blob/master/lib/owl_lapacke.ml) is a very thin layer of interface between [Owl_lapacke_generated module](https://github.com/ryanrhymes/owl/blob/master/lib/owl_lapacke_generated.mli) and [Linalg module](https://github.com/ryanrhymes/owl/blob/master/lib/owl_linalg_generic.mli). The purpose is to provide a unified function to make generic functions over different number types.
+
 
 
 ## High-level Wrappers in Linalg Module
@@ -34,4 +36,53 @@ The `Linalg` has the following module structure.
 
 - `val inv : ('a, 'b) t -> ('a, 'b) t` : inverse of a square matrix.
 - `val pinv : ?tol:float -> ('a, 'b) t -> ('a, 'b) t` : Moore-Penrose pseudoinverse of a matrix.
--
+- `val det : ('a, 'b) t -> 'a`: determinant of a square matrix.
+- `val logdet : ('a, 'b) t -> 'a` : log of the determinant of a square matrix.
+- `val rank : ?tol:float -> ('a, 'b) t -> int` : rank of a rectangular matrix.
+- `val norm : ?p:float -> ('a, 'b) t -> float` : p-norm of a matrix.
+- `val cond : ?p:float -> ('a, 'b) t -> float` : p-norm condition number of a matrix.
+- `val rcond : ('a, 'b) t -> float` : estimate for the reciprocal condition of a matrix in 1-norm.
+- `val is_triu : ('a, 'b) t -> bool` : check if a matrix is upper triangular.
+- `val is_tril : ('a, 'b) t -> bool` : check if a matrix is lower triangular.
+- `val is_symmetric : ('a, 'b) t -> bool` : check if a matrix is symmetric.
+- `val is_hermitian : ('a, 'b) t -> bool` : check if a matrix is hermitian.
+- `val is_diag : ('a, 'b) t -> bool` : check if a matrix is diagonal.
+- `val is_posdef : ('a, 'b) t -> bool` : check if a matrix is positive semi-definite.
+
+### Factorisation
+
+- `val lu : ('a, 'b) t -> ('a, 'b) t * ('a, 'b) t * (int32, int32_elt) t` : LU factorisation.
+- `val lq : ?thin:bool -> ('a, 'b) t -> ('a, 'b) t * ('a, 'b) t` : LQ factorisation.
+- `val qr : ?thin:bool -> ?pivot:bool -> ('a, 'b) t -> ('a, 'b) t * ('a, 'b) t * (int32, int32_elt) t` : QR factorisation.
+- `val chol : ?upper:bool -> ('a, 'b) t -> ('a, 'b) t` : Cholesky factorisation.
+- `val svd : ?thin:bool -> ('a, 'b) t -> ('a, 'b) t * ('a, 'b) t * ('a, 'b) t` : singular value decomposition.
+- `val svdvals : ('a, 'b) t -> ('a, 'b) t` : only singular values of SVD.
+- `val gsvd : ('a, 'b) t -> ('a, 'b) t -> ('a, 'b) t * ('a, 'b) t * ('a, 'b) t * ('a, 'b) t * ('a, 'b) t * ('a, 'b) t` : generalised singular value decomposition.
+- `val gsvdvals : ('a, 'b) t -> ('a, 'b) t -> ('a, 'b) t` : only singular values of generalised SVD
+- `val schur : otyp:('c, 'd) kind -> ('a, 'b) t -> ('a, 'b) t * ('a, 'b) t * ('c, 'd) t` : Schur factorisation.
+- `val hess : ('a, 'b) t -> ('a, 'b) t * ('a, 'b) t` : Hessenberg form of a given matrix.
+
+### Eigenvalues & eigenvectors
+
+- `val eig : ?permute:bool -> ?scale:bool -> otyp:('a, 'b) kind -> ('c, 'd) t -> ('a, 'b) t * ('a, 'b) t` : right eigenvectors and eigenvalues of an arbitrary square matrix.
+- `val eigvals : ?permute:bool -> ?scale:bool -> otyp:('a, 'b) kind -> ('c, 'd) t -> ('a, 'b) t` : only computes the eigenvalues of an arbitrary square matrix.
+
+
+### Linear system of equations
+
+- `val null : ('a, 'b) t -> ('a, 'b) t` : an orthonormal basis for the null space of a matrix.
+- `val linsolve : ?trans:bool -> ('a, 'b) t -> ('a, 'b) t -> ('a, 'b) t` : solves `A * x = b` linear equation system.
+- `val linreg : ('a, 'b) t -> ('a, 'b) t -> 'a * 'a` : simple linear regression using OLS.
+
+### Low-level factorisation and Helper functions
+
+- `val lufact : ('a, 'b) t -> ('a, 'b) t * (int32, int32_elt) t`
+- `val qrfact : ?pivot:bool -> ('a, 'b) t -> ('a, 'b) t * ('a, 'b) t * (int32, int32_elt) t`
+- `val bkfact : ?upper:bool -> ?symmetric:bool -> ?rook:bool -> ('a, 'b) t -> ('a, 'b) t * (int32, int32_elt) t`
+- `val peakflops : ?n:int -> unit -> float` : peak number of float point operations using [Owl_cblas.dgemm] function.
+
+
+
+## Examples
+
+TODO ...
