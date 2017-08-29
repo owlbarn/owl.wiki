@@ -4,7 +4,7 @@ I will cover the neural network module in this tutorial. My original purpose of 
 
 - To validate my research argument on how to structure modern (distributed) analytical libraries. Namely, the high-level analytical functionality (ML, DNN, optimisation, regression, and etc.) should be "glued" to the classic numerical functions via algorithmic differentiation, and the computation should be distributed via a specialised engine providing several well-defined distribution abstractions.
 
-In the end, I only used less than 3.5k lines of code to implement a quite full-featured neural network module. Now let's go through what this module offers.
+In the end, I only used less than 3.5k lines of code to implement a quite full-featured neural network module. Now let's go through what `Neural` module offers.
 
 
 
@@ -32,9 +32,9 @@ The [`Owl.Neural`](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_
 
 I have implemented a set of commonly used neurons in [Owl.Neural.Neuron](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_neural_neuron.ml). Each neuron is a standalong module and adding a new type of neuron is much easier than adding a new one in Tensorflow or other framework thanks to Owl's [`Algodiff`](https://github.com/ryanrhymes/owl/blob/master/lib/owl_algodiff_generic.mli) module.
 
-`Algodiff` is the most powerful part of Owl and offers great benefits to the modules built atop of it. In neural network case, we only need to describe the logic of the forward pass without worrying about the backward propagation at all, because the `Algodiff` figures it out automatically for us thus reduces the potential errors. This explains why a full-featured neural network module only requires less than 3.5k lines of code.
+`Algodiff` is the most powerful part of Owl and offers great benefits to the modules built atop of it. In neural network case, we only need to describe the logic of the forward pass without worrying about the backward propagation at all, because the `Algodiff` figures it out automatically for us thus reduces the potential errors. This explains why a full-featured neural network module only requires less than 3.5k lines of code. Actually, if you are really interested, you can have a look at Owl's [Feedforward](https://github.com/ryanrhymes/owl/blob/master/examples/feedforward.ml) which only uses a couple of hundreds lines of code to implement a complete Feedforward network.
 
-In practice, you do not need to use the modules in [Owl.Neural.Neuron](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_neural_neuron.ml) directly. Instead, you should call the functions in [`Graph`](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_neural_graph.ml) module to create a new neuron and add it to the network. Currently, [`Graph`](https://github.com/ryanrhymes/owl/blob/6371774fa48318e7011f0d0e4bed702c1bcf0c94/lib/neural/owl_neural_graph.ml#L277) contains the following neurons.
+In practice, you do not need to use the modules defined in [Owl.Neural.Neuron](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_neural_neuron.ml) directly. Instead, you should call the functions in [`Graph`](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_neural_graph.ml) module to create a new neuron and add it to the network. Currently, [`Graph`](https://github.com/ryanrhymes/owl/blob/6371774fa48318e7011f0d0e4bed702c1bcf0c94/lib/neural/owl_neural_graph.ml#L277) contains the following neurons.
 
 - `input`
 - `activation`
@@ -75,7 +75,7 @@ These neurons should be sufficient for creating from simple MLP to the most comp
 
 
 
-## Train & Inference
+## Training & Inference
 
 Owl provides a very functional way to construct a neural network. You only need to provide the shape of the date in the first node (often `input` neuron), then Owl will automatically infer the shape for you in the downstream nodes which saves us a lot of efforts and significantly reduces the potential bugs.
 
@@ -116,7 +116,64 @@ let train () =
   Graph.train_cnn ~params network x y |> ignore
 ```
 
+After the training is finished, you can call `Graph.model_cnn` to generate a functional model to perform inference.
+
+```ocaml
+let model = Graph.model_cnn network;;
+let predication = model data;;
+...
+```
+
 You can have a look at Owl's [MNIST CNN example](https://github.com/ryanrhymes/owl/blob/master/examples/mnist_cnn.ml) for more details and run the code by yourself.
 
 
+
 ## Examples
+
+In the following, I will present several neural networks defined in Owl. All have been included in Owl's [examples](https://github.com/ryanrhymes/owl/tree/master/examples) and can be run separately. If you are interested in the computation graph Owl generated for these networks, you can also have a look at [this tutorial on `Algodiff`](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Algorithmic-Differentiation).
+
+
+### Simple Convolutional Neural Network for MNIST
+
+```ocaml
+let make_network input_shape =
+  input input_shape
+  |> lambda (fun x -> Maths.(x / F 256.))
+  |> conv2d [|5;5;1;32|] [|1;1|] ~act_typ:Activation.Relu
+  |> max_pool2d [|2;2|] [|2;2|]
+  |> dropout 0.1
+  |> fully_connected 1024 ~act_typ:Activation.Relu
+  |> linear 10 ~act_typ:Activation.Softmax
+  |> get_network
+```
+
+### VGG-like Neural Network for CIFAR10
+
+```ocaml
+let make_network input_shape =
+  input input_shape
+  |> normalisation ~decay:0.9
+  |> conv2d [|3;3;3;32|] [|1;1|] ~act_typ:Activation.Relu
+  |> conv2d [|3;3;32;32|] [|1;1|] ~act_typ:Activation.Relu ~padding:VALID
+  |> max_pool2d [|2;2|] [|2;2|] ~padding:VALID
+  |> dropout 0.1
+  |> conv2d [|3;3;32;64|] [|1;1|] ~act_typ:Activation.Relu
+  |> conv2d [|3;3;64;64|] [|1;1|] ~act_typ:Activation.Relu ~padding:VALID
+  |> max_pool2d [|2;2|] [|2;2|] ~padding:VALID
+  |> dropout 0.1
+  |> fully_connected 512 ~act_typ:Activation.Relu
+  |> linear 10 ~act_typ:Activation.Softmax
+  |> get_network
+```
+
+### Simple LSTM Network for Text Generation
+
+```ocaml
+let make_network wndsz vocabsz =
+  input [|wndsz|]
+  |> embedding vocabsz 40
+  |> lstm 128
+  |> linear 512 ~act_typ:Activation.Relu
+  |> linear vocabsz ~act_typ:Activation.Softmax
+  |> get_network
+````
