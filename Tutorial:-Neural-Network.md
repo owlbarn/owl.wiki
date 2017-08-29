@@ -143,7 +143,7 @@ let make_network input_shape =
   |> get_network
 ```
 
-### Simple Convolutional Neural Network for MNIST
+### Convolutional Neural Network for MNIST
 
 ```ocaml
 let make_network input_shape =
