@@ -105,13 +105,47 @@ let t1_sol () =
 ```
 
 
-## Example 2 - LU Factorisation
+## Example 2 - LQ Factorisation
+
+The following code performs an LQ decomposition on a random square matrix. Note that in the last step we used `=~` rather than `=` to check the equality due to float number precision. You can check the difference with `Mat.(l *@ q - x)`.
+
+```ocaml
+let x = Mat.uniform 8 8;;    (* generate a random matrix *)
+let l, q = Linalg.D.lq x;;   (* perform lq decomposition *)
+Mat.(l *@ q =~ x);;          (* check the approx equality *)
+```
 
 
 ## Example 3 - Singular Value Decomposition
 
+The following code performs an SVD on a random matrix then check the equality.
+
+```ocaml
+let x = Mat.uniform 8 16;;        (* generate a random matrix *)
+let u, s, vt = Linalg.D.svd x;;   (* perform lq decomposition *)
+let s = Mat.diagm s;;             (* exapand to diagonal matrix *)
+Mat.(u *@ s *@ vt =~ x);;         (* check the approx equality *)
+```
+
 
 ## Example 4 - Eigenvalues
 
+The following code calculates the right eigenvalues and eigenvectors of a positive-definite matrix `x`.
+
+```ocaml
+let x = Mat.semidef 8;;                                  (* generate a random matrix *)
+let v, w = Linalg.D.eig ~permute:false ~scale:false x;;  (* calculate eigenvalues and vectors *)
+let v = Dense.Matrix.Z.re v;;                            (* only real part since [x] is semidef *)
+let w = Dense.Matrix.Z.re w;;                            (* only real part since [x] is semidef *)
+Mat.((x *@ v) =~ (w * v));;                              (* check the approx equality *)
+```
 
 ## Example 5 - Inverse of Matrices
+
+The following code calculates the inverse of a square matrix `x`.
+
+```ocaml
+let x = Mat.semidef 8;;    (* generate a random semidef matrix *)
+let y = Linalg.D.inv x;;   (* calculate the matrix inverse *)
+Mat.(x *@ y =~ eye 8);;    (* check the approx equality *)
+```
