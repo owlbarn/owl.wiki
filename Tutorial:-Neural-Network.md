@@ -191,3 +191,10 @@ let make_network wndsz vocabsz =
 ### Google's Inception for Image Classification
 
 Coming very soon ...
+
+
+## Future Work
+
+There is a great space for optimisation. There are also some new neurons need to be added, e.g., upsampling, transposed convolution, and etc. Anyway, things will get better and better.
+
+Enjoy Owl! Happy hacking!
