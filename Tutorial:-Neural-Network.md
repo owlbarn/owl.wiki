@@ -34,7 +34,7 @@ I have implemented a set of commonly used neurons in [Owl.Neural.Neuron](https:/
 
 `Algodiff` is the most powerful part of Owl and offers great benefits to the modules built atop of it. In neural network case, we only need to describe the logic of the forward pass without worrying about the backward propagation at all, because the `Algodiff` figures it out automatically for us thus reduces the potential errors. This explains why a full-featured neural network module only requires less than 3.5k lines of code.
 
-In practice, you do not need to use the modules in [Owl.Neural.Neuron](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_neural_neuron.ml) directly. Instead, you should call the functions in [`Graph`](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_neural_graph.ml) module to create a new neuron and add it to the network. Currently, `Graph` contains the following neurons.
+In practice, you do not need to use the modules in [Owl.Neural.Neuron](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_neural_neuron.ml) directly. Instead, you should call the functions in [`Graph`](https://github.com/ryanrhymes/owl/blob/master/lib/neural/owl_neural_graph.ml) module to create a new neuron and add it to the network. Currently, [`Graph`](https://github.com/ryanrhymes/owl/blob/6371774fa48318e7011f0d0e4bed702c1bcf0c94/lib/neural/owl_neural_graph.ml#L277) contains the following neurons.
 
 - `input`
 - `activation`
@@ -77,7 +77,46 @@ These neurons should be sufficient for creating from simple MLP to the most comp
 
 ## Train & Inference
 
+Owl provides a very functional way to construct a neural network. You only need to provide the shape of the date in the first node (often `input` neuron), then Owl will automatically infer the shape for you in the downstream nodes which saves us a lot of efforts and significantly reduces the potential bugs.
 
+Let's use the single precision neural network as an example. To work with single precision networks, you need to use/open the following modules
+
+```ocaml
+open Owl
+open Neural.S
+open Neural.S.Graph
+open Algodiff.S
+```
+
+The code below creates a small convolutional neural network of six layers. Usually, the network definition always starts with `input` neuron and ends with `get_network` function which finalises and returns the constructed network. We can also see the input shape is reserved as a passed in parameter so the shape of the data and the parameters will be inferred later whenever the `input_shape` is determined.
+
+```ocaml
+let make_network input_shape =
+  input input_shape
+  |> lambda (fun x -> Maths.(x / F 256.))
+  |> conv2d [|5;5;1;32|] [|1;1|] ~act_typ:Activation.Relu
+  |> max_pool2d [|2;2|] [|2;2|]
+  |> dropout 0.1
+  |> fully_connected 1024 ~act_typ:Activation.Relu
+  |> linear 10 ~act_typ:Activation.Softmax
+  |> get_network
+```
+
+Next, I will show you how the `train` function looks like. The first three lines in the `train` function is for loading the `MNIST` dataset and print out the network structure on the terminal. The rest lines defines a `params` which contains the training parameters such as batch size, learning rate, number of epochs to run. In the end, we call `Graph.train_cnn` to kick off the training process.
+
+```ocaml
+let train () =
+  let x, _, y = Dataset.load_mnist_train_data_arr () in
+  let network = make_network [|28;28;1|] in
+  Graph.print network;
+
+  let params = Params.config
+    ~batch:(Batch.Mini 100) ~learning_rate:(Learning_Rate.Adagrad 0.005) 2.
+  in
+  Graph.train_cnn ~params network x y |> ignore
+```
+
+You can have a look at Owl's [MNIST CNN example](https://github.com/ryanrhymes/owl/blob/master/examples/mnist_cnn.ml) for more details and run the code by yourself.
 
 
 ## Examples
