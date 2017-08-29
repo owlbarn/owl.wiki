@@ -176,7 +176,7 @@ let make_network input_shape =
   |> get_network
 ```
 
-### Simple LSTM Network for Text Generation
+### LSTM Network for Text Generation
 
 ```ocaml
 let make_network wndsz vocabsz =
@@ -187,3 +187,7 @@ let make_network wndsz vocabsz =
   |> linear vocabsz ~act_typ:Activation.Softmax
   |> get_network
 ````
+
+### Google's Inception for Image Classification
+
+Coming very soon ...
