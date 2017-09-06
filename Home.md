@@ -18,7 +18,7 @@ There is a series of tutorials to help you in getting familiar with Owl.
 
 * [Tutorial 6: Indexing and Slicing](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Indexing-and-Slicing)
 
-* [Tutorial 7: Broadcasting operation](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Broadcast-Operation)
+* [Tutorial 7: Broadcasting Operation](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Broadcasting-Operation)
 
 * [Tutorial 8: Operators and Ext Module](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Operators-and-Ext-Module)
 
