@@ -18,6 +18,17 @@ Owl provides both numerical differentiation (in [`Algodiff.Numerical`](https://g
 Besides, there are also more helper functions such as `jacobianv` for calculating jacobian vector product; `diff'` for calculating both `f x` and `diff f x`, and etc.
 
 
+
+## Forward or Backward?
+
+There are two modes in algorithmic differentiation - forward mode and backward mode. Owl has implemented both. Since both can be used to differentiate a function then the natural question is which mode we should choose in practice. The short answer is: it depends on your function :)
+
+TODO ....
+
+In reality, you don't really need to worry about forward or backward mode if you simply use high-level APIs such as `diff`, `grad`, `hessian`, and etc. However, there might be cases you do need to operate these low-level functions to write up your own applications (e.g., implementing a neural network), then knowing the mechanisms behind the scene is definitely a big plus.
+
+
+
 ## Example 1: Higher-Order Derivatives
 
 The following code first defines a function `f0`, then calculates from the first to the fourth derivative by calling `Algodiff.AD.diff` function.
@@ -146,6 +157,7 @@ let backprop nn eta x y =
 Yes, we just used only 13 lines of code to implement the backpropagation. Actually, with some extra coding, we can make a smart application to recognise handwritten digits. E.g., running the application will give you the following prediction on handwritten digit `6`. The code has been included in Owl's example and you can find the complete example in [`test_mnist.ml`](https://github.com/ryanrhymes/owl/blob/master/examples/test_mnist.ml)
 
 [[https://3.bp.blogspot.com/-Rq2vc0tYgV8/WMR9J9aI94I/AAAAAAAANXw/HG-JRVG8D6QHaaoX_0-qkzk99fTh1zUIACLcB/s1600/Screen%2BShot%2B2017-03-11%2Bat%2B22.40.56.png]]
+
 
 
 ## Example 5: Computation Graph of Simple Functions
