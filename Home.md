@@ -18,15 +18,17 @@ There is a series of tutorials to help you in getting familiar with Owl.
 
 * [Tutorial 6: Indexing and Slicing](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Indexing-and-Slicing)
 
-* [Tutorial 7: Operators and Ext Module](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Operators-and-Ext-Module)
+* [Tutorial 7: Broadcasting operation](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Broadcast-Operation)
 
-* [Tutorial 8: Linear Algebra](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Linear-Algebra)
+* [Tutorial 8: Operators and Ext Module](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Operators-and-Ext-Module)
 
-* [Tutorial 9: Algorithmic Differentiation](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Algorithmic-Differentiation)
+* [Tutorial 9: Linear Algebra](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Linear-Algebra)
 
-* [Tutorial 10: Neural Network](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Neural-Network)
+* [Tutorial 10: Algorithmic Differentiation](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Algorithmic-Differentiation)
 
-* [Tutorial 11: Scripting and Zoo System](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Scripting-and-Zoo-System)
+* [Tutorial 11: Neural Network](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Neural-Network)
+
+* [Tutorial 12: Scripting and Zoo System](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Scripting-and-Zoo-System)
 
 You can find the roadmap and future plan of Owl as below.
 
