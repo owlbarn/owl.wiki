@@ -2,6 +2,10 @@ Algorithmic differentiation (AD) is also known as automatic differentiation. It 
 
 Owl provides both numerical differentiation (in [`Algodiff.Numerical`](https://github.com/ryanrhymes/owl/blob/master/lib/owl_algodiff_numerical.mli) module) and algorithmic differentiation (in [`Algodiff.Generic`](https://github.com/ryanrhymes/owl/blob/master/lib/owl_algodiff_generic.mli) module). In this tutorial, I will only go through AD module since `Numerical` module is trivial to use.
 
+
+
+## High-level APIs
+
 `Algodiff.Generic` is a functor which is able to support both `float32` and `float64` precision `AD`. However, you do not need to deal with `Algodiff.Generic.Make` directly since there are already two ready-made modules.
 
 - `Algodiff.S` supports `float32` precision;
@@ -62,30 +66,39 @@ let x = Mat.uniform 1 3;;           (* generate random input *)
 let x' = make_reverse x (tag ());;  (* init the backward mode *)
 let y = f x';;                      (* forward pass to build computation graph *)
 reverse_prop (F 1.) y;;             (* backward pass to propagate error *)
+let y' = adjval x';;                (* get the gradient value of f *)
 ```
 
-`make_reverse` function does two things for us: 1) wrap `x` into type `t` that Algodiff can process using type constructor `DF`; 2) generate a unique tag for the input so that input numbers can have nested structure. By calling `f x'`, we construct the computation graph of `f` and the graph structure is maintained in the returned result `y`. Finally,
+`make_reverse` function does two things for us: 1) wrap `x` into type `t` that Algodiff can process using type constructor `DF`; 2) generate a unique tag for the input so that input numbers can have nested structure. By calling `f x'`, we construct the computation graph of `f` and the graph structure is maintained in the returned result `y`. Finally, `reverse_prop` function propagates the error back to the inputs.
 
+In the end, the gradient of `f` is stored in the adjacent value of `x'`, and we can retrieve that with `adjval` function.
+
+How about function `g` then, the function represents those having a small amount of inputs but a large amount of outputs. According to the rule of thumb, we are suppose to use the forward pass to calculate the derivatives of the outputs w.r.t its inputs.
 
 ```ocaml
-let x = make_forward (F 1.) (F 1.) (tag ());;
-g x;;
+let x = make_forward (F 1.) (F 1.) (tag ());;  (* seed the input *)
+let y = g x;;                                  (* forward pass *)
+let y' = tangent y;;                           (* get all derivatives *)
 ```
 
-What if we use different way of doing the same thing.
+Forward mode appears much simpler than the backward mode. `make_forward` function does almost the same thing as `make_reverse` does for us, the only exception is that `make_forward` uses `DF` type constructor to wrap up the input. All the derivatives are ready whenever the forward pass is finished, and they are stored as tangent values in `y`. We can retrieve the derivatives using `tangent` function, as we used `adjval` in the backward mode.
+
+OK, how about we abandon the rule of thumb? In other words, let's use forward mode to differentiate `f` rather than using backward mode. Please check the solution below.
 
 ```ocaml
-let x = Mat.uniform 1 3;;
-let x0 = make_forward x (Mat Vec.(unit_basis 3 0)) (tag ());;
-let t0 = tangent (f x0);;
+let x0 = make_forward x (Mat Vec.(unit_basis 3 0)) (tag ());;  (* seed the first input variable *)
+let t0 = tangent (f x0);;                                      (* forward pass for the first variable *)
 
-let x1 = make_forward x (Mat Vec.(unit_basis 3 1)) (tag ());;
-let t1 = tangent (f x1);;
+let x1 = make_forward x (Mat Vec.(unit_basis 3 1)) (tag ());;  (* seed the second input variable *)
+let t1 = tangent (f x1);;                                      (* forward pass for the second variable *)
 
-let x2 = make_forward x (Mat Vec.(unit_basis 3 2)) (tag ());;
-let t2 = tangent (f x2);;
+let x2 = make_forward x (Mat Vec.(unit_basis 3 2)) (tag ());;  (* seed the third input variable *)
+let t2 = tangent (f x2);;                                      (* forward pass for the third variable *)
 ```
 
+As we can see, for each input variable, we need to seed individual variable and perform one forward pass. The number of forward passes increase linearly as the number of inputs increases. However, for backward mode, no matter how many inputs there are, one backward pass can give us all the derivatives of the inputs. I guess now you understand why we need to use backward mode for `f`. One real-world example of `f` is machine learning and neural network algorithms, wherein there are many inputs but the output is often one scalar value from loss function.
+
+Similarly, you can try to use backward mode to differentiate `g`. I will just this as an exercise for you. One last thing I want to mention is: backward mode needs to maintain a directed computation graph in the memory so that the errors can propagate back; whereas the forward mode does not have to do that due to the algebra of dual numbers.
 
 In reality, you don't really need to worry about forward or backward mode if you simply use high-level APIs such as `diff`, `grad`, `hessian`, and etc. However, there might be cases you do need to operate these low-level functions to write up your own applications (e.g., implementing a neural network), then knowing the mechanisms behind the scene is definitely a big plus.
 
@@ -140,6 +153,7 @@ let f0 x = Maths.(
 ```
 
 As you see, you can just keep calling `diff` to get higher and higher-order derivatives. E.g., `let g = f |> diff |> diff |> diff |> diff` will give you the fourth derivative of `f`.
+
 
 
 ## Example 2: Gradient Descent Algorithm
