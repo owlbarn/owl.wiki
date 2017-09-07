@@ -23,7 +23,69 @@ Besides, there are also more helper functions such as `jacobianv` for calculatin
 
 There are two modes in algorithmic differentiation - forward mode and backward mode. Owl has implemented both. Since both can be used to differentiate a function then the natural question is which mode we should choose in practice. The short answer is: it depends on your function :)
 
-TODO ....
+In general, given a function that you want to differentiate, the rule of thumb is:
+
+- if input variables >> output variables, then use backward mode;
+- if input variables << output variables, then use forward mode.
+
+E.g., let's look at the two simple functions `f` and `g` defined below. `f` falls into the first category we mentioned before, i.e., inputs is more than outputs; whilst `g` falls into the second category.
+
+```ocaml
+open Algodiff.D;;
+
+(* f : vector -> scalar *)
+let f x =
+  let a = Mat.get x 0 0 in
+  let b = Mat.get x 0 1 in
+  let c = Mat.get x 0 2 in
+  Maths.((sin a) + (cos b) + (sqr c))
+;;
+
+(* g : scalar -> vector *)
+let g x =
+  let a = Maths.sin x in
+  let b = Maths.cos x in
+  let c = Maths.sqr x in
+
+  let y = Mat.zeros 1 3 in
+  let y = Mat.set y 0 0 a in
+  let y = Mat.set y 0 1 b in
+  let y = Mat.set y 0 2 c in
+  y
+;;
+```
+
+According to the rule of thumb, we need to use backward mode to differentiate `f`, i.e., calculate the gradient of `f`. How to do that then? Let's look at the code snippet below.
+
+```ocaml
+let x = Mat.uniform 1 3;;           (* generate random input *)
+let x' = make_reverse x (tag ());;  (* init the backward mode *)
+let y = f x';;                      (* forward pass to build computation graph *)
+reverse_prop (F 1.) y;;             (* backward pass to propagate error *)
+```
+
+`make_reverse` function does two things for us: 1) wrap `x` into type `t` that Algodiff can process using type constructor `DF`; 2) generate a unique tag for the input so that input numbers can have nested structure. By calling `f x'`, we construct the computation graph of `f` and the graph structure is maintained in the returned result `y`. Finally,
+
+
+```ocaml
+let x = make_forward (F 1.) (F 1.) (tag ());;
+g x;;
+```
+
+What if we use different way of doing the same thing.
+
+```ocaml
+let x = Mat.uniform 1 3;;
+let x0 = make_forward x (Mat Vec.(unit_basis 3 0)) (tag ());;
+let t0 = tangent (f x0);;
+
+let x1 = make_forward x (Mat Vec.(unit_basis 3 1)) (tag ());;
+let t1 = tangent (f x1);;
+
+let x2 = make_forward x (Mat Vec.(unit_basis 3 2)) (tag ());;
+let t2 = tangent (f x2);;
+```
+
 
 In reality, you don't really need to worry about forward or backward mode if you simply use high-level APIs such as `diff`, `grad`, `hessian`, and etc. However, there might be cases you do need to operate these low-level functions to write up your own applications (e.g., implementing a neural network), then knowing the mechanisms behind the scene is definitely a big plus.
 
