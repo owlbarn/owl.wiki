@@ -172,7 +172,7 @@ Arr.mul_scalar x 2.;;
 ...
 ```
 
-For the complete list of maths functions, please refer to the [Ndarray documentation] (https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_ndarray.mli). You can certainly implement your own functions then apply it to the ndarray elements by calling `map` function.
+For the complete list of maths functions, please refer to the [Ndarray documentation](https://github.com/ryanrhymes/owl/blob/master/src/owl/owl_dense_matrix_generic.mli). You can certainly implement your own functions then apply it to the ndarray elements by calling `map` function.
 
 
 ## Examine Elements and Compare Ndarrays
