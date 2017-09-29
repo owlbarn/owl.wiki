@@ -154,9 +154,9 @@ As I mentioned before, there are four basic types for each module. You cast one 
 
 To know more about the functions provided in each module, please read the corresponding interface file of `Generic` module. The `Generic` module contains the documentation of all the operations that the other four submodules (i.e., `S`, `D`, `C`, `Z`) can do.
 
-* `Dense.Ndarray.Generic`: [owl_dense_ndarray_generic](https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_ndarray_generic.mli)
-* `Dense.Matrix.Generic`: [owl_dense_matrix_generic](https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_matrix_generic.mli)
-* `Sparse.Ndarray.Generic`: [owl_sparse_ndarray_generic](https://github.com/ryanrhymes/owl/blob/master/lib/owl_dense_ndarray_generic.mli)
-* `Sparse.Matrix.Generic`: [owl_sparse_matrix_generic](https://github.com/ryanrhymes/owl/blob/master/lib/owl_sparse_matrix_generic.mli)
+* `Dense.Ndarray.Generic`: [owl_dense_ndarray_generic](https://github.com/ryanrhymes/owl/blob/master/src/owl/owl_dense_ndarray_generic.mli)
+* `Dense.Matrix.Generic`: [owl_dense_matrix_generic](https://github.com/ryanrhymes/owl/blob/master/src/owl/owl_dense_matrix_generic.mli)
+* `Sparse.Ndarray.Generic`: [owl_sparse_ndarray_generic](https://github.com/ryanrhymes/owl/blob/master/src/owl/owl_sparse_ndarray_generic.mli)
+* `Sparse.Matrix.Generic`: [owl_sparse_matrix_generic](https://github.com/ryanrhymes/owl/blob/master/src/owl/owl_sparse_matrix_generic.mli)
 
 Enjoy Owl! Happy hacking!
