@@ -87,7 +87,7 @@ Sparse.Matrix.Z.zeros 5 5;;     (* double precision complex matrix *)
 
 ## Polymorphic Functions
 
-Even through you can create four different types of data structure with one module (using different precision and number types), it does not mean you need different functions to process them in Owl. Polymorphism is achieved by pattern matching and GADT.
+Even though you can create four different types of data structure with one module (using different precision and number types), it does not mean you need different functions to process them in Owl. Polymorphism is achieved by pattern matching and GADT.
 
 Herein I use the `sum` function in `Dense.Matrix.Generic` module as an example. `sum` function returns the summation of all the elements in a matrix.
 
