@@ -63,16 +63,22 @@ Arr.shape y';;  (* returns [|1;1;4;5|] *)
 
 The broadcasting operation is transparent to users, which means it will be automatically applied if the shapes of two operators do not match (given the aforementioned conventions are met of course). In other words, you do not need to worry about broadcasting yourself and Owl will take care of it. Currently, four operations in Owl support broadcasting:
 
-- `add`
-- `sub`
-- `mul`
-- `div`
-- `pow`
+- `add` `+`
+- `sub` `-`
+- `mul` `*`
+- `div` `/`
+- `pow` `**`
 - `min2`
 - `max2`
 - `atan2`
 - `hypot`
 - `fmod`
+- `elt_equal` `=.`
+- `elt_not_equal` `!=.` `<>.`
+- `elt_less` `<.`
+- `elt_greater` `>.`
+- `elt_less_equal` `<=.`
+- `elt_greater_equal` `>=.`
 
 
 Enjoy Owl! Happy hacking!
