@@ -1,4 +1,4 @@
-Owl supports eight kinds of matrices as blow, all the elements in a matrix are (real/complex) numbers.
+Owl supports eight kinds of matrices as below, all the elements in a matrix are (real/complex) numbers.
 
 * `Dense.Matrix.S` : Dense matrices of single precision float numbers. [`api doc`](https://github.com/ryanrhymes/owl/blob/master/src/owl/owl_dense_matrix_s.mli)
 * `Dense.Matrix.D` : Dense matrices of double precision float numbers. [`api doc`](https://github.com/ryanrhymes/owl/blob/master/src/owl/owl_dense_matrix_d.mli)
