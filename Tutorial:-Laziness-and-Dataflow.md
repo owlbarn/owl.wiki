@@ -10,11 +10,11 @@ The examples used in this tutorial can be found in [lazy_eval.ml](https://github
 The Lazy functor in Owl is specifically designed for numerical computing which uses ndarray as its core data structure. It does not aim to provide a general framework beyond aforementioned numerical scope. To generate a new module, you need to pass in Owl's ndarray module.
 
 ```ocaml
-module M = Owl.Lazy.Make (Dense.Ndarray.S);;
-module N = Owl.Lazy.Make (Dense.Ndarray.D);;
+module M = Owl.Lazy.Make (Dense.Ndarray.D);;
+module N = Owl.Lazy.Make (Dense.Ndarray.S);;
 ```
 
-The code above generates a lazy module supporting both single and double precision float numbers. In the generated module, there are several core APIs I want you to know before you start playing with it.
+The code above generates two lazy modules supporting both single and double precision float numbers respectively. In the generated module, there are several core APIs I want you to know before you start playing with it.
 
 - `val var : unit -> t` : this function creates a placeholder for a variable in the computation graph. This is where you can start constructing a computation graph. The variables are the inputs of the graph, and you can plug in actual values later.
 - `val assign_arr : t -> A.arr -> unit` : this function assigns a specific ndarray value to the variable previously defined by `variable` function.
