@@ -1,13 +1,13 @@
 This tutorial is about lazy evaluation and dataflow programming in Owl. Different from Haskell, we know that OCaml eagerly evaluates the expressions in a program. However, laziness can be very helpful in numerical applications which often involve complicated computation graphs and large data chunks such as matrices. Laziness allows us to reduce the memory allocation, optimise computation graph, incrementally update results, and etc.
 
-Owl is able to simulate the lazy evaluation atop of OCaml using it [`Lazy functor`](https://github.com/ryanrhymes/owl/blob/master/src/owl/owl_lazy.mli). The functor has been optimised for memory allocation. Moreover, Lazy functor also provides a dataflow programming model to allow us explicitly constructing a computation graph.
+Owl is able to simulate the lazy evaluation atop of OCaml using it [`Lazy functor`](https://github.com/ryanrhymes/owl/blob/master/src/owl/owl_lazy.mli). The functor has been optimised for memory allocation. Moreover, `Lazy` functor also provides a dataflow programming model to allow us explicitly constructing a computation graph.
 
 The examples used in this tutorial can be found in [lazy_eval.ml](https://github.com/ryanrhymes/owl/blob/master/examples/lazy_eval.ml).
 
 
 ## Core APIs
 
-The Lazy functor in Owl is specifically designed for numerical computing which uses ndarray as its core data structure. It does not aim to provide a general framework beyond aforementioned numerical scope. To generate a new module, you need to pass in Owl's ndarray module.
+The `Lazy` functor in Owl is specifically designed for numerical computing which uses ndarray as its core data structure. It does not aim to provide a general framework beyond aforementioned numerical scope. To generate a new module, you need to pass in Owl's ndarray module.
 
 ```ocaml
 module M = Owl.Lazy.Make (Dense.Ndarray.D);;
@@ -16,7 +16,7 @@ module N = Owl.Lazy.Make (Dense.Ndarray.S);;
 
 The code above generates two lazy modules supporting both single and double precision float numbers respectively. In the generated module, there are several core APIs I want you to know before you start playing with it.
 
-- `val var : unit -> t` : this function creates a placeholder for a variable in the computation graph. This is where you can start constructing a computation graph. The variables are the inputs of the graph, and you can plug in actual values later.
+- `val variable : unit -> t` : this function creates a placeholder for a variable in the computation graph. This is where you can start constructing a computation graph. The variables are the inputs of the graph, and you can plug in actual values later.
 - `val assign_arr : t -> A.arr -> unit` : this function assigns a specific ndarray value to the variable previously defined by `variable` function.
 - `val assign_elt : t -> A.elt -> unit` : similar to `assign_arr`, this function assigns a value of type `A.elt` to a variable. `A.elt` depends on the module you plug into `Lazy` functor, but it refers to a float number in our current context.
 - `val eval : t -> unit` : this function evaluates the associated computation graph for a given variable of type [t].
@@ -52,7 +52,7 @@ We did not really extract the final value from `z`, but it is trivial if you wan
 
 ## Visualise Computation Graph
 
-Lazy functor provides two APIs that help you to visualise the computation graph corresponding to an expression.
+`Lazy` functor provides two APIs that help you to visualise the computation graph corresponding to an expression.
 
 - `val to_trace : t list -> string` : the function returns a string which can be printed out on the terminal directly.
 - `val to_dot : t list -> string` : the function also returns a dot-formatted string to represent the graph structure.  Because it is dot format, you can save it to a file and use another tool to produce the figure such as GraphViz.
@@ -70,7 +70,7 @@ let print_trace a =
   M.to_trace [z] |> print_endline
 ```
 
-You can probably see similar output on your screen if you try it out in `utop`. "valid" and "invalid" states relate to the internal mechanism of Lazy functor and we can simply ignore them at the moment.
+You can probably see similar output on your screen if you try it out in `utop`. "valid" and "invalid" states relate to the internal mechanism of `Lazy` functor and we can simply ignore them at the moment.
 
 ```text
 [ #5 name:abs state:invalid ] -> [ #6 name:log state:valid ]
