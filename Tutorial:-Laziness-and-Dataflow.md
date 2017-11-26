@@ -134,6 +134,6 @@ In this section, I want to show you something under the hood. It is not critical
 
 Regarding incremental computation, every time you re-assign a new value on a variable, `Lazy` functor will invalidate all the nodes in the subgraph that depends on this variable, i.e. its descendant nodes. When you evaluate an expression, only the nodes in the subgraph this expression depends on will be evaluated, i.e. its ancestor nodes.
 
-All right, I think you have known enough in order to be `Lazy` in Owl :)
+All right, I think you have learnt enough today in order to be `Lazy` in Owl :)
 
 Enjoy Owl! Happy hacking!
