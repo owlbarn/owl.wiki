@@ -30,6 +30,8 @@ There is a series of tutorials to help you in getting familiar with Owl.
 
 * [Tutorial 12: Scripting and Zoo System](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Scripting-and-Zoo-System)
 
+* [Tutorial 13: Laziness and Dataflow](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Scripting-and-Zoo-System)
+
 You can find the roadmap and future plan of Owl as below.
 
 [Future Plan](https://github.com/ryanrhymes/owl/wiki/Future-Plan)
