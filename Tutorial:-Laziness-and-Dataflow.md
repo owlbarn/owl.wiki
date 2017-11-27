@@ -99,7 +99,7 @@ With the code above, you can generate a nice figure as below. Note you need to i
 
 ## Incremental Computation
 
-What is incremental computation? Many realistic numerical applications involve calculations on many variables which further creates complicated computation graph. Quite often, we only change a couple of variables and we need to re-evaluate the graph. However, re-evaluating the whole computation graph is very expensive and is not necessary in many case.
+What is incremental computation? Many realistic numerical applications involve calculations on many variables which further creates complicated computation graph. Quite often, we only change a couple of variables and we need to re-evaluate the graph. However, re-evaluating the whole computation graph is very expensive and is not necessary in many cases.
 
 Incremental computation refers to the situation we only re-evaluate the subgraph depending on the updated variables. This can also be referred to Self-Adjusted Computing (SAC), or dataflow programming. It has many names but the general idea is the same.
 
