@@ -17,7 +17,7 @@ module N = Owl.Lazy.Make (Dense.Ndarray.S);;
 The code above generates two lazy modules supporting both single and double precision float numbers respectively. In the generated module, there are several core APIs I want you to know before you start playing with it.
 
 - `val variable : unit -> t` : this function creates a placeholder for a variable in the computation graph. This is where you can start constructing a computation graph. The variables are the inputs of the graph, and you can plug in actual values later.
-- `val assign_arr : t -> A.arr -> unit` : this function assigns a specific ndarray value to the variable previously defined by `variable` function.
+- `val assign_arr : t -> A.arr -> unit` : this function assigns a specific ndarray value to the variable previously created by `variable` function. Note that you can only assign values to those created by `variable` function, otherwise an exception will be thrown.
 - `val assign_elt : t -> A.elt -> unit` : similar to `assign_arr`, this function assigns a value of type `A.elt` to a variable. `A.elt` depends on the module you plug into `Lazy` functor, but it refers to a float number in our current context.
 - `val eval : t -> unit` : this function evaluates the associated computation graph for a given variable of type [t].
 - `val to_arr : t -> A.arr` : this function unpacks the value of an ndarray from a variable of type `t`. You can only use this function after you call `eval`.
