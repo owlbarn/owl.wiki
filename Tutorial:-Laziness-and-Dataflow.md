@@ -123,7 +123,7 @@ In the code, `a` and `b` are variables and `c` represents the expression we want
 
 Because of the capability of incremental computation, Owl does not have to re-calculate everything in the latter evaluations. In fact, as we can see in the following figure, only the part of the computation graph in the red-dotted rectangular will be re-evaluated if we update variable `b`. This mechanism can significantly reduce the computation time. On my computer, the first full evaluation took about `275ms` whereas the latter two incremental ones took only `30ms` each, a big win!
 
-[[image/plot_033.png]]
+[[image/plot_033.png | width=300]]
 
 
 ## Behind the Scene
