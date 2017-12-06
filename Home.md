@@ -32,6 +32,8 @@ There is a series of tutorials to help you in getting familiar with Owl.
 
 * [Tutorial 13: Laziness and Dataflow](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Laziness-and-Dataflow)
 
+* [Tutorial 14: Naming Conventions](https://github.com/ryanrhymes/owl/wiki/Tutorial:-Naming-Conventions)
+
 You can find the roadmap and future plan of Owl as below.
 
 [Future Plan](https://github.com/ryanrhymes/owl/wiki/Future-Plan)
