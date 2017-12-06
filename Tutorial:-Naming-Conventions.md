@@ -38,4 +38,54 @@ Corresponding to `Arr.(x + y)` which returns the result in a new ndarray, you ca
 
 ## Ndarray vs. Scalar
 
-There are many functions can be categorised into reduction operations, such as `Arr.sum`, `Arr.prod`, `Arr.min`, `Arr.mean`, and etc.
+There are many functions can be categorised into reduction operations, such as `Arr.sum`, `Arr.prod`, `Arr.min`, `Arr.mean`, and etc. However, when you apply these reduction operations on a multi-dimensional array, you have two options:
+
+* reduce along one specified axis;
+* flatten the ndarray into a vector then reduce all the elements.
+
+The first option explain why all the reduction function in Owl has a name parameter called `axis`. The second option is more nuance: the function still returns an ndarray as result but the returned ndarray only contains one element. You can understand this by trying the following code snippet then compare the returns.
+
+```ocaml
+let x = Arr.sequential [|3;3;3|];;
+Arr.sum ~axis:1 x;;
+Arr.sum x;;
+```
+
+When we reduce all the elements in an ndarray, we often want a scalar value as return so we don't have extract it out from the returned ndarray. This is not a problem for the languages like Python and Julia since the return type is dynamically determined. However, for OCaml, this turns out to be challenging: we either use a unified type; or we implement different functions. In the end, we chose the latter in Owl's design. As a result, every reduction operation has two versions:
+
+* one allows you to reduce along the specified axis, or reduce all the elements, but always returns an ndarray;
+* one only reduces all the elements and always returns a scalar value.
+
+The difference between the two is that the functions returning a scalar ends up with a prime "`''`" in their names. For example, for the first type of functions that return an ndarray, their names look like these.
+
+```ocaml
+Arr.sum;;
+Arr.min;;
+Arr.prod;;
+Arr.mean;;
+```
+
+For the second type of functions that return a scalar, their name looks like these.
+
+```ocaml
+Arr.sum';;
+Arr.min';;
+Arr.prod';;
+Arr.mean';;
+```
+
+Let's extend the previous code snippet, and test it in OCaml's toplevel. Then you will understand the difference immediately.
+
+```ocaml
+let x = Arr.sequential [|3;3;3|];;
+let a = Arr.sum ~axis:1 x;;
+let b = Arr.sum x;;
+let c = Arr.sum' x;;
+```
+
+
+## Before Finishing
+
+Rules and conventions often represent the tradeoffs in a design. By clarifying the restrictions, we hope the programmers can choose the right functions to use in a specific scenario. This tutorial may be updated in future to reflect the recent changes in Owl's design. But for now, you just need to ...
+
+Enjoy Owl! Happy hacking!

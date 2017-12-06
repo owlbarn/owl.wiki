@@ -92,7 +92,7 @@ let print_graph () =
   Sys.command "dot -Tpdf plot_lazy.dot -o plot_lazy.pdf"
 ```
 
-With the code above, you can generate a nice figure as below. Note you need to install GraphViz on you local computer becuase `Sys.command` calls `dot` command which is a tool in GraphViz.
+With the code above, you can generate a nice figure as below. Note you need to install GraphViz on you local computer because `Sys.command` calls `dot` command which is a tool in GraphViz.
 
 [[image/plot_032.png]]
 
