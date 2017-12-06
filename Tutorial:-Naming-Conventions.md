@@ -30,3 +30,12 @@ Arr.abs_;;
 Arr.add_;;
 Arr.mul_;;
 ```
+
+For unary operators such as `Arr.sin x`, the situation is rather straightforward, `x` will be modified in place. However, for binary operates such as `Arr.add_scalar_ x a` and `Arr.add_ x y`, the situation needs some clarification. For `Arr.add_scalar x a`, `x` will be modified in place and stores the final result. For `Arr.add_ x y`, the first argument `x` will be modified in place. Because the binary operators in Owl support broadcasting operations by default, this indicates when using impure functions every dimension of the first argument `x` must not be smaller than that of the second argument `y`. In other words, impure function only allows broadcasting smaller `y` onto `x`.
+
+Corresponding to `Arr.(x + y)` which returns the result in a new ndarray, you can write `Arr.(x += y)` which adds up `x` and `y` and saves the result into `x`.
+
+
+## Ndarray vs. Scalar
+
+There are many functions can be categorised into reduction operations, such as `Arr.sum`, `Arr.prod`, `Arr.min`, `Arr.mean`, and etc.
