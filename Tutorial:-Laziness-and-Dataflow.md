@@ -23,6 +23,14 @@ The code above generates two lazy modules supporting both single and double prec
 - `val to_arr : t -> A.arr` : this function unpacks the value of an ndarray from a variable of type `t`. You can only use this function after you call `eval`.
 - `val to_elt : t -> A.elt` : Similarly, `to_elt` is used for unpacking the value of float number out of a variable.
 
+What I want to emphasis here is: `assign_arr` and `assign_elt` can only be applied to those variables previously created by the `variable` function. There are other ways to plug in the inputs into a computation graph, e.g. the following two functions.
+
+- `val of_arr : A.arr -> t` : pack an ndarray and return it as a constant of type `t`.
+- `val of_elt : A.elt -> t` : pack an element and return it as a constant of type `t`.
+
+The difference is that inputs created by `of_arr` and `of_elt` are treated as constants and their values cannot be changed in the evaluation of a computation graph. Therefore, you cannot use `assign_arr` and `assign_elt` to change the value of inputs created by these two functions.
+
+
 
 ## A Simple Example
 
