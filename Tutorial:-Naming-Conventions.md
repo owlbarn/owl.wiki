@@ -56,7 +56,7 @@ When we reduce all the elements in an ndarray, we often want a scalar value as r
 * one allows you to reduce along the specified axis, or reduce all the elements, but always returns an ndarray;
 * one only reduces all the elements and always returns a scalar value.
 
-The difference between the two is that the functions returning a scalar ends up with a prime "`''`" in their names. For example, for the first type of functions that return an ndarray, their names look like these.
+The difference between the two is that the functions returning a scalar ends up with a prime "`'`" in their names. For example, for the first type of functions that return an ndarray, their names look like these.
 
 ```ocaml
 Arr.sum;;
