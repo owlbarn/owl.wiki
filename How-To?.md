@@ -61,3 +61,14 @@ Mat.set_index x [| Utils.range 0 3; [|3;2;1;0|] |] [|1.|];;
 ```ocaml
 Mat.get_slice [ R []; L [1;2;3;0] ] x;;
 ```
+
+### `#8` Save & Load Matrices
+
+All matrices can be serialised to storage by using `save`. Later, you can load a matrix using `load` function.
+
+```ocaml
+Mat.save x "m0.mat";;    (* save x to m0.mat file *)
+Mat.load "m0.mat";;      (* load m0.mat back to the memory *)
+```
+
+There are also corresponding `save_txt` and `load_txt` functions for a simple tab-delimited, human-readable format.  Note the performance is much worse than the corresponding `save` and `load`.
