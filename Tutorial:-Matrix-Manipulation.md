@@ -264,7 +264,7 @@ Mat.save x "m0.mat";;    (* save x to m0.mat file *)
 Mat.load "m0.mat";;      (* load m0.mat back to the memory *)
 ```
 
-I also made corresponding `save_txt` and `load_txt` two functions for human-reading format. Note the performance is much worse than the corresponding `save` and `load`.
+I also made corresponding `save_txt` and `load_txt` functions for a simple tab-delimited, human-readable format. Note the performance is much worse than the corresponding `save` and `load`.
 
 
 ## Other Operations
