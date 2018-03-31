@@ -90,7 +90,7 @@ Plot.autocorr ~h (Mat.sequential 1 28);
 Plot.output h;;
 ```
 
-The code will generate the following plot. You can control the configuration of each individual subplot once you have "focused" on it by calling `Plot.subplot`. Besides teh figure handle `h`, `Plot.subplot` uses the two-dimensional index you pass in to locate the subplot.
+The code will generate the following plot. You can control the configuration of each individual subplot once you have "focused" on it by calling `Plot.subplot`. Besides the figure handle `h`, `Plot.subplot` uses the two-dimensional index you pass in to locate the subplot.
 
 [[image/plot_004.png]]
 
